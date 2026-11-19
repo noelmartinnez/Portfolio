@@ -4,6 +4,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useLanguage } from "./context/LanguageContext";
 import {
+  About,
   Contact,
   Experience,
   Hero,
@@ -18,10 +19,8 @@ import BgController from "./components/fx/BgController";
 import LanguageScrollKeeper from "./components/fx/LanguageScrollKeeper";
 import Grain from "./components/fx/Grain";
 import Intro from "./components/Intro";
-import ParallaxFocus from "./components/fx/ParallaxFocus";
 import ErrorBoundary from "./components/fx/ErrorBoundary";
 
-const SpheresCanvas = lazy(() => import("./components/canvas/SpheresCanvas"));
 const StarsCanvas = lazy(() => import("./components/canvas/Stars"));
 const Demos = lazy(() => import("./components/Demos"));
 
@@ -84,28 +83,19 @@ const App = () => {
       <div ref={pageRef} className="relative z-0 flow-root" style={{ backgroundColor: "var(--paper)" }}>
         <Grain />
         <Intro />
-        <div>
-          <div className="relative z-10">
-            <ErrorBoundary>
-              <Suspense fallback={null}>
-                <SpheresCanvas />
-              </Suspense>
-            </ErrorBoundary>
-            <Navbar />
-            <Hero />
-          </div>
-        </div>
+        <Navbar />
 
-        <Experience />
+        <Hero />
+        <About />
         <Skills />
+        <Works />
+        <Freelance />
         <ErrorBoundary>
           <Suspense fallback={null}>
             <Demos />
           </Suspense>
         </ErrorBoundary>
-        <ParallaxFocus />
-        <Works />
-        <Freelance />
+        <Experience />
         <Formacion />
         <div className="relative z-0">
           <Contact />

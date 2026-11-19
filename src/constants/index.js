@@ -30,6 +30,23 @@ export const navLinks = [
   { id: "contact", titleKey: "nav.contact" },
 ];
 
+// Enlaces públicos (Contacto, Sobre mí, Hero).
+export const socials = {
+  email: "noelmartinezpomares@gmail.com",
+  linkedin: "https://www.linkedin.com/in/noelmartinezpomares",
+  github: "https://github.com/noelmartinnez",
+  instagram: "https://www.instagram.com/noelmartinnez/",
+  whatsapp: "https://wa.link/xzujgs",
+};
+
+// Vídeo del hero (versionado .v1 → caché immutable). Mientras no existan los
+// archivos, el hero se ve con el nombre de contorno y el texto, sin vídeo.
+export const HERO_VIDEO = {
+  webm: "/hero/noel.v1.webm",
+  mp4: "/hero/noel.v1.mp4",
+  poster: "/hero/noel-poster.v1.webp",
+};
+
 // Core stack shown as 3D balls (names not translated).
 const technologies = [
   { name: "Java", icon: java },
