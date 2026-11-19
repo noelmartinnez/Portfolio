@@ -1,17 +1,13 @@
-import React, { lazy, Suspense, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { styles } from "../styles";
 import { technologies } from "../constants";
 import { useLanguage } from "../context/LanguageContext";
-import { useInView } from "../hooks/useInView";
 import { useMediaQuery } from "../hooks/useResponsive";
 import { gsap, useGSAP, DESKTOP_MOTION } from "../utils/gsap";
+import SectionLabel from "./fx/SectionLabel";
 import SplitHeading from "./fx/SplitHeading";
-import ErrorBoundary from "./fx/ErrorBoundary";
 import { useCarousel, CarouselDots } from "./fx/Carousel";
 import SkillArt from "./fx/SkillArt";
-
-const BallCanvas = lazy(() => import("./canvas/Ball"));
 
 const SkillPills = ({ skills }) => (
   <div className="flex flex-wrap gap-2.5 max-[500px]:justify-center">
@@ -21,7 +17,7 @@ const SkillPills = ({ skills }) => (
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 * i, duration: 0.35 }}
-        className="bg-black-100 text-secondary border border-white/15 rounded-lg px-3 py-1.5 text-[13px] font-medium"
+        className="bg-soft text-mute border border-[var(--line-strong)] rounded-lg px-3 py-1.5 text-[13px] font-medium"
       >
         {skill}
       </motion.span>
@@ -172,8 +168,7 @@ const SkillCarousel = ({ groups }) => {
   );
 };
 
-// Táctil: los mismos iconos, en 2D. Las bolas 3D cargan three.js y siete
-// lienzos WebGL, demasiado para un móvil.
+// Fila de iconos en 2D (sin WebGL), en escritorio y en táctil.
 const TechRow = () => (
   <div className="tech-row">
     {technologies.map((technology, index) => (
@@ -194,39 +189,14 @@ const TechRow = () => (
 
 const Skills = () => {
   const { t, data } = useLanguage();
-  const { ref: ballsRef, inView: ballsInView, seen: ballsSeen } = useInView("600px");
   const isPinned = useMediaQuery(DESKTOP_MOTION);
 
   return (
-    <section id="skills" data-bg="#050816" className="relative">
-      <div className={`${styles.padding} max-w-7xl mx-auto skills-intro`}>
-        <p className={`${styles.sectionSubText} text-center select-none`}>{t("skills.subtitle")}</p>
-        <SplitHeading
-          text={t("skills.title")}
-          className={`${styles.sectionHeadText} text-center select-none`}
-        />
-
-        {isPinned ? (
-          <div ref={ballsRef} className="flex flex-row flex-wrap justify-center gap-10 mt-14">
-            {technologies.map((technology) => (
-              <div className="w-28 h-28" key={technology.name}>
-                {/* Los lienzos se crean al acercarse y luego solo se pausan. */}
-                {ballsSeen && (
-                  <ErrorBoundary>
-                    <Suspense fallback={null}>
-                      <BallCanvas icon={technology.icon} active={ballsInView} />
-                    </Suspense>
-                  </ErrorBoundary>
-                )}
-                <p className="flex items-center justify-center text-white text-[14px] font-bold select-none">
-                  {technology.name}
-                </p>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <TechRow />
-        )}
+    <section id="skills" data-bg="paper" className="relative">
+      <div className="sec-head">
+        <SectionLabel index={2} label={t("sections.skills")} />
+        <SplitHeading as="h2" text={t("skills.title")} className="display sec-title" />
+        <TechRow />
       </div>
 
       {isPinned ? <SkillsCoverflow groups={data.skills} /> : <SkillCarousel groups={data.skills} />}

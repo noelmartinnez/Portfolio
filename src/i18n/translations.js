@@ -92,8 +92,7 @@ export const translations = {
       title: "Work Experience",
     },
     skills: {
-      subtitle: "What I work with",
-      title: "Skills",
+      title: "What I work *with.*",
     },
     demos: {
       subtitle: "See it live",
@@ -242,8 +241,7 @@ export const translations = {
       title: "Experiencia Laboral",
     },
     skills: {
-      subtitle: "Con lo que trabajo",
-      title: "Skills",
+      title: "Con lo que *trabajo.*",
     },
     demos: {
       subtitle: "Pruébalo en directo",

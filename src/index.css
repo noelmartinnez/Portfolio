@@ -884,17 +884,16 @@ button.fcard-plus:focus-visible {
 
 /* --- Skills (coverflow) ------------------------------------------------ */
 
-.skills-intro {
-  padding-top: 7rem;
+/* Cabecera común de sección: etiqueta numerada + título grande. */
+.sec-head {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: var(--pad-y) var(--gutter) 0;
 }
 
-@media (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
-  /* Sin alto mínimo: el coverflow se ancla centrado y queda justo debajo
-     de las bolas, sin medio viewport vacío entre ambos. */
-  .skills-intro {
-    padding-top: calc(var(--nav-h) + 2rem);
-    padding-bottom: 0;
-  }
+.sec-title {
+  margin-top: 1.4rem;
+  font-size: clamp(2.6rem, 5vw, 5rem);
 }
 
 .cf-pin {
@@ -1466,6 +1465,7 @@ button.fcard-plus:focus-visible {
 
 .tech-row {
   display: flex;
+  justify-content: safe center;
   gap: 1rem;
   margin-top: 2.5rem;
   padding-bottom: 0.5rem;
