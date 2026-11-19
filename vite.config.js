@@ -9,12 +9,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        // React y los helpers compartidos van a `vendor`; three a su chunk; el
-        // resto del 3D (fiber, drei, maath…) lo agrupa Rollup en los chunks
-        // lazy de los lienzos, así nada 3D se precarga antes del primer render.
+        // React y los helpers compartidos van a `vendor`; framer-motion a su chunk.
         manualChunks(id) {
           if (id.startsWith('\0') || /node_modules[\\/](react|react-dom|scheduler|@babel[\\/]runtime)[\\/]/.test(id)) return 'vendor'
-          if (/node_modules[\\/]three[\\/]/.test(id)) return 'three'
           if (/node_modules[\\/]framer-motion[\\/]/.test(id)) return 'motion'
         },
       },

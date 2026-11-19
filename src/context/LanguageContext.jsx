@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- proveedor y hook useLanguage comparten el contexto */
 import {
   createContext,
   useContext,

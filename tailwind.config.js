@@ -12,13 +12,6 @@ module.exports = {
         mute: "var(--mute)",
         faint: "var(--faint)",
         soft: "var(--soft)",
-        // Alias temporales hasta la Fase 9 (apuntan a los tokens nuevos).
-        primary: "var(--paper)",
-        secondary: "var(--mute)",
-        tertiary: "var(--soft)",
-        "black-100": "var(--soft)",
-        "black-200": "var(--soft)",
-        "white-100": "var(--ink)",
       },
       fontFamily: {
         sans: "var(--font-sans)",

@@ -33,19 +33,16 @@ const CamTile = ({ clip, site, index, now, hasClip, state, onEnter, onLeave, kin
         <img src={site.image} alt="" loading="lazy" />
       )}
       <span className="cam-scan" aria-hidden="true" />
-      <span className="cam-rec" aria-hidden="true">
+      {/* Rótulos decorativos del monitor: texto generado por CSS (data-t) para que el
+          nombre accesible del enlace coincida con el texto visible (nombre + «Visitar»). */}
+      <span className="cam-rec" data-t="REC" aria-hidden="true">
         <i />
-        REC
       </span>
-      <span className="cam-id" aria-hidden="true">
-        {`CAM-${pad(index + 1)} // REC//${pad(index + 1)}`}
-      </span>
+      <span className="cam-id" data-t={`CAM-${pad(index + 1)} // REC//${pad(index + 1)}`} aria-hidden="true" />
       <span className="cam-name" aria-hidden="true">
         {name}
       </span>
-      <span className="cam-ts" aria-hidden="true">
-        {now}
-      </span>
+      <span className="cam-ts" data-t={now} aria-hidden="true" />
       <span className="cam-led" aria-hidden="true" />
       <span className="cam-cta" aria-hidden="true">
         {visitLabel}

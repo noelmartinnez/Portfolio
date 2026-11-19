@@ -1,9 +1,5 @@
 import cara from "./cara.webp";
 
-import logo from "./logo.svg";
-import menu from "./menu.svg";
-import close from "./close.svg";
-
 import js from "./js.webp";
 import diploma_jenkins from "./diploma-jenkins.webp";
 import anthropic_ai_fluency from "./anthropic-ai-fluency.webp";
@@ -27,9 +23,6 @@ import anabelperez from "./freelance/anabelperez.webp";
 export {
   python,
   java,
-  logo,
-  menu,
-  close,
   js,
   spring,
   docker,

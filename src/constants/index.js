@@ -186,8 +186,8 @@ const educacionBase = [{ id: "ua", image: UA }];
 // Real-time demos: invariant metadata only. Title/concept/ui text live in
 // src/i18n/data.js keyed by the same `id`; `file` is the path shown in the window bar.
 const demosBase = [
-  { id: "ner", widgetKey: "ner", file: "privacyshield/ner.demo", accent: "#915eff" },
-  { id: "tokenizer", widgetKey: "tokenizer", file: "playground/tokenizer.demo", accent: "#a78bfa" },
+  { id: "ner", widgetKey: "ner", file: "privacyshield/ner.demo" },
+  { id: "tokenizer", widgetKey: "tokenizer", file: "playground/tokenizer.demo" },
 ];
 
 // Full skill set shown as category badges (tech names not translated; category titles are).

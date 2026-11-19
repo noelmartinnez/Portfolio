@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- el hook y sus puntos de posición viven juntos a propósito */
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "../../utils/gsap";
 

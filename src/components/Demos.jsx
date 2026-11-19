@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- el componente se exporta envuelto en un HOC (SectionWrapper) */
 import { SectionWrapper } from "../hoc";
 import { useLanguage } from "../context/LanguageContext";
 import DemoPanel from "./demos/DemoPanel";

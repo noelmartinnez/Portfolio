@@ -9,12 +9,28 @@
       name="description"
       content="Portfolio de Noel Martínez Pomares, Backend Software Engineer especializado en IA y LLMs: proyectos, experiencia y webs para clientes."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Noel Martínez — Backend Engineer" />
+    <meta
+      property="og:description"
+      content="Backend Software Engineer especializado en IA y LLMs: proyectos, experiencia y webs para clientes."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Las fuentes no bloquean el primer pintado: se piden con preload y se activan al cargar.
+         El hero espera a que estén listas (src/utils/fonts.js) para evitar el salto de tipografía. -->
     <link
-      rel="stylesheet"
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
     <title>Noel Martínez — Backend Engineer</title>
   </head>
   <body>

@@ -1,4 +1,3 @@
-import React from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { HCol } from "./fx/HorizontalSection";
 import FCard from "./fx/FCard";

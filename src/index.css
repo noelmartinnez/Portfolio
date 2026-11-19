@@ -29,11 +29,6 @@
   /* solo en el muro CCTV */
   --rec: #e5382b;
   --led: #2fbf71;
-  /* ALIAS TEMPORALES para que las reglas viejas no queden sin valor hasta la Fase 9 (borrar entonces) */
-  --accent: var(--ink);
-  --accent-soft: var(--ink-2);
-  --muted: var(--mute);
-  --mono: var(--font-mono);
 }
 
 * {
@@ -66,16 +61,6 @@ body {
   margin-top: -100px;
   padding-bottom: 100px;
   display: block;
-}
-
-.violet-gradient {
-  background: #804dee;
-  background: linear-gradient(-90deg, #804dee 0%, rgba(60, 51, 80, 0) 100%);
-  background: -webkit-linear-gradient(
-    -90deg,
-    #804dee 0%,
-    rgba(60, 51, 80, 0) 100%
-  );
 }
 
 /* ==========================================================================
@@ -354,22 +339,35 @@ section[id] {
   .h-dots {
     display: flex;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0;
     margin-top: 0.25rem;
   }
 
+  /* Zona táctil de 24 px; el punto visible es el pseudo-elemento. */
   .h-dots button {
-    width: 0.5rem;
-    height: 0.5rem;
+    position: relative;
+    width: 1.5rem;
+    height: 1.5rem;
     padding: 0;
     border: 0;
+    background: none;
+  }
+
+  .h-dots button::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0.5rem;
+    height: 0.5rem;
     border-radius: 50%;
     background: var(--faint);
+    transform: translate(-50%, -50%);
     transition: background 0.3s, width 0.3s;
   }
 
-  .h-dots button.is-active {
-    width: 1.5rem;
+  .h-dots button.is-active::after {
+    width: 1.4rem;
     border-radius: 999px;
     background: var(--ink);
   }
@@ -716,6 +714,11 @@ button.fcard-plus:focus-visible {
 
 /* --- Experiencia (story) ---------------------------------------------- */
 
+/* Los paneles que esperan fuera de pantalla (xPercent) no deben ensanchar el documento. */
+.story {
+  overflow-x: clip;
+}
+
 .story-stage {
   max-width: 80rem;
   margin: 0 auto;
@@ -1023,7 +1026,7 @@ button.fcard-plus:focus-visible {
   padding: 0.3rem 0.65rem;
   font-size: 0.76rem;
   font-weight: 500;
-  color: var(--mute);
+  color: var(--ink-2);
   border: 1px solid var(--line-strong);
   border-radius: 0.5rem;
   background: var(--soft);
@@ -1578,6 +1581,11 @@ button.fcard-plus:focus-visible {
   padding: var(--nav-h) var(--gutter) 4rem;
   background: var(--paper);
   overflow: clip;
+}
+
+/* Hasta que cargan las tipografías no se pinta (el salto de fuente movía el contenido). */
+.hero.is-waiting {
+  visibility: hidden;
 }
 
 .hero-name {
@@ -2840,6 +2848,12 @@ button.fcard-plus:focus-visible {
   border-radius: 50%;
   background: var(--rec);
   animation: cam-blink 1.2s steps(2, start) infinite;
+}
+
+.cam-rec::after,
+.cam-id::after,
+.cam-ts::after {
+  content: attr(data-t);
 }
 
 .cam-id {

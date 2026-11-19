@@ -1,9 +1,8 @@
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
 import { technologies } from "../constants";
 import { useLanguage } from "../context/LanguageContext";
 import { useMediaQuery } from "../hooks/useResponsive";
-import { gsap, useGSAP, DESKTOP_MOTION } from "../utils/gsap";
+import { gsap, useGSAP, DESKTOP_MOTION, ANY_MOTION, reveal } from "../utils/gsap";
 import SectionLabel from "./fx/SectionLabel";
 import SplitHeading from "./fx/SplitHeading";
 import { useCarousel, CarouselDots } from "./fx/Carousel";
@@ -11,16 +10,13 @@ import SkillArt from "./fx/SkillArt";
 
 const SkillPills = ({ skills }) => (
   <div className="flex flex-wrap gap-2.5 max-[500px]:justify-center">
-    {skills.map((skill, i) => (
-      <motion.span
+    {skills.map((skill) => (
+      <span
         key={skill}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.05 * i, duration: 0.35 }}
-        className="bg-soft text-mute border border-[var(--line-strong)] rounded-lg px-3 py-1.5 text-[13px] font-medium"
+        className="bg-soft text-ink-2 border border-[var(--line-strong)] rounded-lg px-3 py-1.5 text-[13px] font-medium"
       >
         {skill}
-      </motion.span>
+      </span>
     ))}
   </div>
 );
@@ -157,7 +153,7 @@ const SkillCarousel = ({ groups }) => {
           <div className="sk-col" key={group.id}>
             <article className={`sk-card${index === carousel.active ? " is-active" : ""}`}>
               <span className="p-kind">/{String(index + 1).padStart(2, "0")}</span>
-              <h4 className="sk-title">{group.category}</h4>
+              <h3 className="sk-title">{group.category}</h3>
               <SkillPills skills={group.skills} />
             </article>
           </div>
@@ -169,23 +165,35 @@ const SkillCarousel = ({ groups }) => {
 };
 
 // Fila de iconos en 2D (sin WebGL), en escritorio y en táctil.
-const TechRow = () => (
-  <div className="tech-row">
-    {technologies.map((technology, index) => (
-      <motion.div
-        key={technology.name}
-        initial={{ opacity: 0, y: 24, scale: 0.9 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ delay: index * 0.06, duration: 0.45, ease: "easeOut" }}
-        className="tech-chip"
-      >
-        <img src={technology.icon} alt="" width={48} height={48} loading="lazy" />
-        <span>{technology.name}</span>
-      </motion.div>
-    ))}
-  </div>
-);
+const TechRow = () => {
+  const ref = useRef(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(ANY_MOTION, () => {
+        reveal(
+          ref.current.querySelectorAll(".tech-chip"),
+          { y: 24, autoAlpha: 0, scale: 0.9 },
+          { y: 0, autoAlpha: 1, scale: 1, duration: 0.6, ease: "power3.out", stagger: 0.06 },
+          { trigger: ref.current, start: "top 90%" }
+        );
+      });
+    },
+    { scope: ref }
+  );
+
+  return (
+    <div ref={ref} className="tech-row">
+      {technologies.map((technology) => (
+        <div key={technology.name} className="tech-chip">
+          <img src={technology.icon} alt="" width={48} height={48} loading="lazy" />
+          <span>{technology.name}</span>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 const Skills = () => {
   const { t, data } = useLanguage();

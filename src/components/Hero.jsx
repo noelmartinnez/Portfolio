@@ -3,6 +3,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { HERO_VIDEO } from "../constants";
 import { useInView } from "../hooks/useInView";
 import { useIntroDone } from "../utils/intro";
+import { useFontsReady } from "../utils/fonts";
 import { gsap, useGSAP, ANY_MOTION } from "../utils/gsap";
 
 // Con reduced-motion o ahorro de datos se muestra solo el póster, sin <video>.
@@ -12,7 +13,10 @@ const prefersStill = () =>
 
 const Hero = () => {
   const { t, cvUrl } = useLanguage();
-  const ready = useIntroDone();
+  const introDone = useIntroDone();
+  // El hero no se pinta hasta tener las tipografías (evita el salto al cambiar de fuente).
+  const fontsReady = useFontsReady();
+  const ready = introDone && fontsReady;
   const { ref: sectionRef, inView } = useInView("0px");
   const stageRef = useRef(null);
   const videoRef = useRef(null);
@@ -50,7 +54,7 @@ const Hero = () => {
       id="top"
       ref={sectionRef}
       data-bg="paper"
-      className={`hero${ready ? " is-ready" : ""}`}
+      className={`hero${ready ? " is-ready" : ""}${fontsReady ? "" : " is-waiting"}`}
     >
       <p className="hero-name" aria-hidden="true">
         NOEL

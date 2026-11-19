@@ -14,7 +14,7 @@ const LangSwitch = ({ lang, setLanguage, t }) => (
           type="button"
           onClick={() => setLanguage(code)}
           aria-pressed={lang === code}
-          aria-label={t(`lang.${code}`)}
+          aria-label={`${code.toUpperCase()} · ${t(`lang.${code}`)}`}
           title={t(`lang.${code}`)}
           className={lang === code ? "is-active" : ""}
         >

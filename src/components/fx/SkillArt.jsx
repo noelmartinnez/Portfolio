@@ -1,4 +1,3 @@
-import React from "react";
 
 // Dibujos de línea para las tarjetas del coverflow de skills, uno por
 // categoría (mismo `id` que skillsBase). Trazo fino + nodos rellenos.
