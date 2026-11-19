@@ -17,6 +17,7 @@ import {
 import BgController from "./components/fx/BgController";
 import LanguageScrollKeeper from "./components/fx/LanguageScrollKeeper";
 import Grain from "./components/fx/Grain";
+import Intro from "./components/Intro";
 import ParallaxFocus from "./components/fx/ParallaxFocus";
 import ErrorBoundary from "./components/fx/ErrorBoundary";
 
@@ -82,6 +83,7 @@ const App = () => {
     <BrowserRouter>
       <div ref={pageRef} className="relative z-0 flow-root" style={{ backgroundColor: "var(--paper)" }}>
         <Grain />
+        <Intro />
         <div>
           <div className="relative z-10">
             <ErrorBoundary>

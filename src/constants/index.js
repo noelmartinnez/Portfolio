@@ -17,35 +17,17 @@ import {
 } from "../assets";
 
 // Nav links: `id` = section anchor; `titleKey` points at the translated label.
+// El orden es el de la página: Hero → Sobre mí → Skills → Proyectos → Webs →
+// Demos → Experiencia → Formación → Contacto.
 export const navLinks = [
-  {
-    id: "experience",
-    titleKey: "nav.experience",
-  },
-  {
-    id: "skills",
-    titleKey: "nav.skills",
-  },
-  {
-    id: "demos",
-    titleKey: "nav.demos",
-  },
-  {
-    id: "proyects",
-    titleKey: "nav.proyects",
-  },
-  {
-    id: "freelance",
-    titleKey: "nav.freelance",
-  },
-  {
-    id: "formacion",
-    titleKey: "nav.formacion",
-  },
-  {
-    id: "contact",
-    titleKey: "nav.contact",
-  },
+  { id: "about", titleKey: "nav.about" },
+  { id: "skills", titleKey: "nav.skills" },
+  { id: "projects", titleKey: "nav.projects" },
+  { id: "webs", titleKey: "nav.webs" },
+  { id: "demos", titleKey: "nav.demos" },
+  { id: "experience", titleKey: "nav.experience" },
+  { id: "formacion", titleKey: "nav.formacion" },
+  { id: "contact", titleKey: "nav.contact" },
 ];
 
 // Core stack shown as 3D balls (names not translated).

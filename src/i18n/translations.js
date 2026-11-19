@@ -10,12 +10,13 @@ export const translations = {
   en: {
     meta: { cvUrl: CV_URL_EN },
     nav: {
-      experience: "Experience",
+      about: "About",
       skills: "Skills",
+      projects: "Projects",
+      webs: "Websites",
       demos: "Demos",
-      proyects: "Proyects",
-      freelance: "Freelance",
-      formacion: "Background",
+      experience: "Experience",
+      formacion: "Education",
       contact: "Contact",
     },
     hero: {
@@ -116,11 +117,12 @@ export const translations = {
   es: {
     meta: { cvUrl: CV_URL_ES },
     nav: {
-      experience: "Experiencia",
+      about: "Sobre mí",
       skills: "Skills",
+      projects: "Proyectos",
+      webs: "Webs",
       demos: "Demos",
-      proyects: "Proyectos",
-      freelance: "Freelance",
+      experience: "Experiencia",
       formacion: "Formación",
       contact: "Contacto",
     },
