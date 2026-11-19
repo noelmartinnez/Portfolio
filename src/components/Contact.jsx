@@ -1,41 +1,53 @@
-import React, { useRef, useState, useEffect, lazy, Suspense } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
-import { styles } from "../styles";
-import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
 import { useLanguage } from "../context/LanguageContext";
-import SplitHeading from "./fx/SplitHeading";
-import ErrorBoundary from "./fx/ErrorBoundary";
-import { useMediaQuery } from "../hooks/useResponsive";
-import { useInView } from "../hooks/useInView";
+import { socials } from "../constants";
+import SectionLabel from "./fx/SectionLabel";
+import LetterJump from "./fx/LetterJump";
 
-const EarthCanvas = lazy(() => import("./canvas/Earth"));
+const TOAST_OPTS = {
+  position: "top-right",
+  autoClose: 5000,
+  hideProgressBar: false,
+  closeOnClick: true,
+  pauseOnHover: true,
+  draggable: true,
+  progress: undefined,
+};
+
+// Copia al portapapeles; si la API no existe o falla (http, permisos), usa un textarea.
+const copyText = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand("copy");
+    } finally {
+      document.body.removeChild(area);
+    }
+  }
+};
 
 const Contact = () => {
-  const { t } = useLanguage();
-  const formRef = useRef();
-  const { ref: globeRef, inView: globeInView, seen: globeSeen } = useInView("600px");
+  const { t, cvUrl } = useLanguage();
+  const formRef = useRef(null);
+  const copyTimer = useRef(null);
   const [form, setForm] = useState({
     name: "",
     email: "",
     message: "",
   });
-
   const [loading, setLoading] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  // El globo 3D es lo más pesado de la página: fuera en móvil.
-  const showGlobe = useMediaQuery("(min-width: 701px)");
+  const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 1100px)");
-    setIsMobile(mobileQuery.matches);
-
-    const handleMobileChange = (event) => setIsMobile(event.matches);
-    mobileQuery.addEventListener("change", handleMobileChange);
-
-    return () => mobileQuery.removeEventListener("change", handleMobileChange);
-  }, []);
+  useEffect(() => () => clearTimeout(copyTimer.current), []);
 
   const handleChange = (e) => {
     const { target } = e;
@@ -47,20 +59,26 @@ const Contact = () => {
     });
   };
 
+  const handleCopy = async () => {
+    await copyText(socials.email);
+    setCopied(true);
+    clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopied(false), 1800);
+  };
+
+  // El sello lleva al formulario y enfoca el primer campo.
+  const focusForm = (e) => {
+    e.preventDefault();
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    formRef.current?.querySelector("input")?.focus({ preventScroll: true });
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     // Validación de los campos
     if (!form.name || !form.email || !form.message) {
-      toast.error(t("contact.errorFields"), {
-        position: "top-right",
-        autoClose: 5000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-      });
+      toast.error(t("contact.errorFields"), TOAST_OPTS);
       return;
     }
 
@@ -88,15 +106,7 @@ const Contact = () => {
       .then(
         () => {
           setLoading(false);
-          toast.success(t("contact.success"), {
-            position: "top-right",
-            autoClose: 5000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-          });
+          toast.success(t("contact.success"), TOAST_OPTS);
 
           setForm({
             name: "",
@@ -107,115 +117,97 @@ const Contact = () => {
         (error) => {
           setLoading(false);
           console.error(error);
-          toast.error(t("contact.errorGeneric"), {
-            position: "top-right",
-            autoClose: 5000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-          });
+          toast.error(t("contact.errorGeneric"), TOAST_OPTS);
         }
       );
   };
 
   return (
-    <div className="xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden">
-      <motion.div
-        variants={slideIn("left", "tween", 0.2, 1)}
-        className="flex-[0.75] bg-black-100 p-8 rounded-2xl"
-      >
-        <p className={`${styles.sectionSubText} text-center xl:text-left select-none`}>{t("contact.subtitle")}</p>
-        <SplitHeading as="h3" text={t("contact.title")} className={`${styles.sectionHeadText} text-center xl:text-left select-none`} />
+    <section id="contact" data-bg="paper" className="contact">
+      <div className="contact-inner">
+        <SectionLabel index={8} label={t("sections.contact")} />
+        <LetterJump as="h2" text={t("contact.title")} className="display contact-title" />
 
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className="mt-12 flex flex-col gap-8"
-        >
-          {/* Campos de entrada */}
-          <label className="flex flex-col">
-            <span className={`text-white font-medium mb-4 select-none ${isMobile ? "text-center" : ""}`}>
-              {t("contact.nameLabel")}
-            </span>
-            <input
-              type="text"
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              placeholder=""
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium text-[16px]"
-            />
-          </label>
-          <label className="flex flex-col">
-            <span className={`text-white font-medium mb-4 select-none ${isMobile ? "text-center" : ""}`}>
-              {t("contact.emailLabel")}
-            </span>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                <svg
-                  aria-hidden="true"
-                  className="w-5 h-5 text-gray-500 dark:text-gray-400"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
-                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
-                </svg>
-              </div>
-              <input
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                placeholder=""
-                className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium block w-full pl-10 p-2.5"
-              />
+        <div className="contact-direct">
+          <div>
+            <p className="eyebrow">{t("contact.write")}</p>
+            <div className="contact-mail-row">
+              <a className="contact-mail" href={`mailto:${socials.email}`}>
+                {socials.email}
+              </a>
+              <button type="button" className="contact-copy" onClick={handleCopy}>
+                {copied ? t("contact.copied") : t("contact.copy")}
+              </button>
+              <span className="sr-only" role="status" aria-live="polite">
+                {copied ? t("contact.copied") : ""}
+              </span>
             </div>
-          </label>
-          <label className="flex flex-col">
-            <span className={`text-white font-medium mb-4 select-none ${isMobile ? "text-center" : ""}`}>
-              {t("contact.messageLabel")}
+
+            <div className="contact-links">
+              <a className="pill" href={socials.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn <span aria-hidden="true">↗</span>
+              </a>
+              <a className="pill" href={socials.github} target="_blank" rel="noopener noreferrer">
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+              <a className="pill" href={socials.instagram} target="_blank" rel="noopener noreferrer">
+                Instagram <span aria-hidden="true">↗</span>
+              </a>
+              <a className="pill" href={socials.whatsapp} target="_blank" rel="noopener noreferrer">
+                WhatsApp <span aria-hidden="true">↗</span>
+              </a>
+              <a className="pill" href={cvUrl} target="_blank" rel="noopener noreferrer">
+                CV <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+
+          <a className="seal" href="#contact-form" onClick={focusForm} aria-label={t("contact.sealLabel")}>
+            <svg className="seal-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <path id="seal-path" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" />
+              </defs>
+              <text>
+                <textPath href="#seal-path" textLength="289" lengthAdjust="spacing">
+                  {t("contact.seal")}
+                </textPath>
+              </text>
+            </svg>
+            <span className="seal-core" aria-hidden="true">
+              ↗
             </span>
+          </a>
+        </div>
+
+        <form id="contact-form" ref={formRef} onSubmit={handleSubmit} className="cform">
+          <div className="cform-row">
+            <label>
+              <span>{t("contact.nameLabel")}</span>
+              <input type="text" name="name" value={form.name} onChange={handleChange} autoComplete="name" />
+            </label>
+            <label>
+              <span>{t("contact.emailLabel")}</span>
+              <input type="email" name="email" value={form.email} onChange={handleChange} autoComplete="email" />
+            </label>
+          </div>
+          <label>
+            <span>{t("contact.messageLabel")}</span>
             <textarea
-              rows={7}
+              rows={3}
               name="message"
               value={form.message}
               onChange={handleChange}
-              placeholder={isMobile ? "" : t("contact.messagePlaceholder")}
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium text-[16px]"
-              style={{ resize: "none" }}
+              placeholder={t("contact.messagePlaceholder")}
             />
           </label>
 
-          <button
-            type="submit"
-            className="bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary select-none mx-auto xl:mx-0"
-          >
-            {loading ? t("contact.sending") : t("contact.send")}
+          <button type="submit" className="btn btn-ink cform-send" disabled={loading}>
+            {loading ? t("contact.sending") : t("contact.send")} <span aria-hidden="true">↗</span>
           </button>
         </form>
-      </motion.div>
-      {showGlobe && (
-        <motion.div
-          ref={globeRef}
-          variants={slideIn("right", "tween", 0.2, 1)}
-          className="xl:flex-1 xl:h-auto md:h-[550px] h-[350px]"
-        >
-          {/* El planeta (modelo de ~3 MB) solo se carga al acercarse. */}
-          {globeSeen && (
-            <ErrorBoundary>
-              <Suspense fallback={null}>
-                <EarthCanvas active={globeInView} />
-              </Suspense>
-            </ErrorBoundary>
-          )}
-        </motion.div>
-      )}
-    </div>
+      </div>
+    </section>
   );
 };
 
-export default SectionWrapper(Contact, "contact", "#050816");
+export default Contact;
