@@ -80,7 +80,7 @@ const App = () => {
 
   return (
     <BrowserRouter>
-      <div ref={pageRef} className="relative z-0 flow-root" style={{ backgroundColor: "#050816" }}>
+      <div ref={pageRef} className="relative z-0 flow-root" style={{ backgroundColor: "var(--paper)" }}>
         <Grain />
         <div>
           <div className="relative z-10">

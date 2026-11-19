@@ -2,12 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   Tokens de diseño: tema claro (hueso / negro / grises), sin modo oscuro.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --paper: #f4f2ee;
+  --card: #fff;
+  --ink: #0d0d0d;
+  --ink-2: #3a3a3a;
+  --mute: #6e6c66; /* texto secundario: ≈4,7:1 sobre --paper (AA) */
+  --faint: #a9a6a0; /* SOLO decorativo, no para texto (no llega a AA) */
+  --soft: #e9e6e0;
+  --line: rgba(13, 13, 13, 0.1);
+  --line-strong: rgba(13, 13, 13, 0.16);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(18px, 4vw, 64px);
+  --maxw: 1320px;
+  --pad-y: clamp(96px, 14vh, 160px);
+  --nav-h: 76px;
+  --lift: 0 40px 80px -40px rgba(13, 13, 13, 0.28), 0 16px 32px -20px rgba(13, 13, 13, 0.14);
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  /* solo en el muro CCTV */
+  --rec: #e5382b;
+  --led: #2fbf71;
+  /* ALIAS TEMPORALES para que las reglas viejas no queden sin valor hasta la Fase 9 (borrar entonces) */
+  --accent: var(--ink);
+  --accent-soft: var(--ink-2);
+  --muted: var(--mute);
+  --mono: var(--font-mono);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
-  color-scheme: dark;
 }
 
 /* El scroll suave solo en la raíz: aplicado a todos los elementos interfiere
@@ -20,11 +52,14 @@ body {
   overflow-x: clip;
 }
 
-/* Fondo base del documento: sin él, con color-scheme dark el navegador pinta
-   un gris que asoma bajo el navbar mientras vuelve a crecer. */
+/* Fondo base del documento: evita que asome el blanco del navegador bajo el
+   navbar mientras la página vuelve a crecer. */
 html,
 body {
-  background-color: #050816;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 .hash-span {
@@ -49,15 +84,6 @@ body {
    DESKTOP_MOTION en src/utils/gsap.js.
    ========================================================================== */
 
-:root {
-  --accent: #915eff;
-  --accent-soft: #c9a6ff;
-  --muted: #aaa6c3;
-  --line: rgba(255, 255, 255, 0.1);
-  --nav-h: 5.5rem;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -74,20 +100,104 @@ section[id] {
   scroll-margin-top: var(--nav-h);
 }
 
+/* --- Clases base -------------------------------------------------------- */
+
+.display {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+.serif-em,
+.split .sw-em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--mute);
+}
+
 .eyebrow {
   display: flex;
   align-items: center;
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
+  gap: 0.9rem;
+  font: 500 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--mute);
+}
+
+.eyebrow .num {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.eyebrow .rule {
+  width: 2rem;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.4s var(--ease), background 0.3s, color 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-ink:hover {
+  background: var(--ink-2);
+}
+
+.btn-line {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.btn-line:hover {
+  background: var(--card);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: background 0.3s;
+}
+
+.pill:hover {
+  background: var(--card);
 }
 
 .fx-h2 {
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   font-weight: 900;
   line-height: 1.1;
-  color: #fff;
+  color: var(--ink);
 }
 
 /* --- Titulares por palabras ------------------------------------------- */
@@ -102,10 +212,6 @@ section[id] {
 
 .split .sw-i {
   display: inline-block;
-}
-
-.split .sw-em {
-  color: var(--accent);
 }
 
 /* --- Pistas horizontales ---------------------------------------------- */
@@ -131,7 +237,7 @@ section[id] {
   font-size: clamp(2.4rem, 4vw, 3.6rem);
   font-weight: 900;
   line-height: 1.05;
-  color: #fff;
+  color: var(--ink);
 }
 
 .h-text {
@@ -139,14 +245,14 @@ section[id] {
   max-width: 24rem;
   font-size: 1rem;
   line-height: 1.7;
-  color: var(--muted);
+  color: var(--mute);
 }
 
 .h-hint {
   margin-top: 1.6rem;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--accent-soft);
+  color: var(--ink-2);
 }
 
 .h-divider {
@@ -258,14 +364,14 @@ section[id] {
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.25);
+    background: var(--faint);
     transition: background 0.3s, width 0.3s;
   }
 
   .h-dots button.is-active {
     width: 1.5rem;
     border-radius: 999px;
-    background: var(--accent);
+    background: var(--ink);
   }
 
   /* La pista de uso desaparece en cuanto se desliza por primera vez. */
@@ -299,17 +405,17 @@ section[id] {
   overflow: hidden;
   isolation: isolate;
   border-radius: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #fff;
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  box-shadow: var(--lift);
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.6s, border-color 0.6s;
 }
 
 .fcard-media:hover,
 .fcard-media:focus-visible {
   transform: translateY(-6px);
-  border-color: rgba(145, 94, 255, 0.55);
-  box-shadow: 0 40px 80px -30px rgba(145, 94, 255, 0.45);
+  border-color: var(--line-strong);
+  box-shadow: var(--lift);
   outline: none;
 }
 
@@ -349,12 +455,12 @@ section[id] {
 
 /* Con imagen, la capa base pasa a ser un velo para que el texto se lea. */
 .has-image .fcard-base {
-  background: linear-gradient(180deg, rgba(5, 8, 22, 0.05) 25%, rgba(5, 8, 22, 0.92));
+  background: linear-gradient(180deg, rgba(13, 13, 13, 0.05) 25%, rgba(13, 13, 13, 0.92));
 }
 
 /* Tarjeta limpia: sin texto encima, la captura se ve casi sin velo. */
 .is-plain .has-image .fcard-base {
-  background: linear-gradient(180deg, rgba(5, 8, 22, 0) 60%, rgba(5, 8, 22, 0.35));
+  background: linear-gradient(180deg, rgba(13, 13, 13, 0) 60%, rgba(13, 13, 13, 0.35));
 }
 
 .fcard-art {
@@ -389,7 +495,7 @@ section[id] {
 }
 
 .has-image .fcard-reveal {
-  background: linear-gradient(160deg, rgba(145, 94, 255, 0.92), rgba(30, 20, 80, 0.96));
+  background: linear-gradient(160deg, rgba(13, 13, 13, 0.94), rgba(13, 13, 13, 0.98));
 }
 
 .fcard.is-open .fcard-reveal {
@@ -440,7 +546,7 @@ section[id] {
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 166, 255, 0.24), transparent 45%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22), transparent 45%);
   opacity: 0;
   transition: opacity 0.4s;
 }
@@ -452,8 +558,8 @@ section[id] {
 /* Tarjeta solo informativa: sin efectos al pasar el ratón. */
 .fcard.is-inert .fcard-media:hover {
   transform: none;
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  border-color: var(--line);
+  box-shadow: var(--lift);
 }
 
 .fcard.is-inert .fcard-media:hover .fcard-glow {
@@ -482,7 +588,7 @@ section[id] {
   border-radius: 50%;
   font-size: 1.1rem;
   line-height: 1;
-  color: #fff;
+  color: var(--ink);
   transition: transform 0.5s, background 0.3s, border-color 0.3s;
 }
 
@@ -511,7 +617,7 @@ button.fcard-plus:focus-visible {
 }
 
 .fcard-inner .sub {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -533,16 +639,16 @@ button.fcard-plus:focus-visible {
   gap: 1rem;
   margin-top: 0.9rem;
   font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--mute);
 }
 
 .fcard-caption .t {
-  color: #fff;
+  color: var(--ink);
   font-weight: 600;
 }
 
 .fcard-caption a.is-link {
-  color: #fff;
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -606,7 +712,7 @@ button.fcard-plus:focus-visible {
   font-size: clamp(2.4rem, 4vw, 3.4rem);
   font-weight: 900;
   line-height: 1.1;
-  color: #fff;
+  color: var(--ink);
 }
 
 .story-panels {
@@ -620,7 +726,7 @@ button.fcard-plus:focus-visible {
   padding: 2rem;
   border: 1px solid var(--line);
   border-radius: 1.5rem;
-  background: rgba(21, 16, 48, 0.6);
+  background: var(--card);
 }
 
 .story-logo {
@@ -647,13 +753,13 @@ button.fcard-plus:focus-visible {
   font-size: clamp(1.6rem, 2.6vw, 2.5rem);
   font-weight: 900;
   line-height: 1.1;
-  color: #fff;
+  color: var(--ink);
 }
 
 .story-company {
   margin-top: 0.5rem;
   font-weight: 600;
-  color: var(--accent-soft);
+  color: var(--ink-2);
 }
 
 .mono-line {
@@ -662,9 +768,9 @@ button.fcard-plus:focus-visible {
   padding: 0.35rem 0.75rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--muted);
+  color: var(--mute);
 }
 
 .story-points {
@@ -678,7 +784,7 @@ button.fcard-plus:focus-visible {
   padding-left: 1.4rem;
   font-size: 0.92rem;
   line-height: 1.6;
-  color: #e6e3f5;
+  color: var(--ink);
 }
 
 .story-points li::before {
@@ -689,8 +795,7 @@ button.fcard-plus:focus-visible {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 4px rgba(145, 94, 255, 0.35);
+  background: var(--ink);
 }
 
 .story-rail {
@@ -751,15 +856,15 @@ button.fcard-plus:focus-visible {
   }
 
   .story-steps button {
-    font-family: var(--mono);
+    font-family: var(--font-mono);
     font-size: 0.78rem;
-    color: var(--muted);
+    color: var(--mute);
     transition: color 0.3s;
   }
 
   .story-steps button.is-active,
   .story-steps button:hover {
-    color: #fff;
+    color: var(--ink);
   }
 
   .story-progress {
@@ -771,7 +876,7 @@ button.fcard-plus:focus-visible {
   .story-progress i {
     display: block;
     height: 100%;
-    background: var(--accent);
+    background: var(--ink);
     transform: scaleX(0);
     transform-origin: left;
   }
@@ -798,7 +903,7 @@ button.fcard-plus:focus-visible {
 }
 
 .cf-stage {
-  --cf-node: #1b1440;
+  --cf-node: var(--card);
   position: relative;
   height: 27rem;
   margin-top: 1.25rem;
@@ -817,13 +922,11 @@ button.fcard-plus:focus-visible {
   padding: 1.6rem 1.75rem;
   overflow: hidden;
   text-align: left;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+  border: 1px solid var(--line);
   border-radius: 1.25rem;
-  background:
-    radial-gradient(120% 80% at 30% 0%, rgba(145, 94, 255, 0.22), transparent 60%),
-    linear-gradient(160deg, #1e1640, #0c0a22);
-  box-shadow: 0 20px 40px -28px rgba(0, 0, 0, 0.85);
+  background: var(--card);
+  box-shadow: 0 20px 40px -28px rgba(13, 13, 13, 0.35);
   backface-visibility: hidden;
   will-change: transform;
   cursor: pointer;
@@ -837,19 +940,19 @@ button.fcard-plus:focus-visible {
   inset: 0;
   z-index: 2;
   border-radius: inherit;
-  background: #050816;
+  background: var(--paper);
   opacity: var(--dim, 0);
   pointer-events: none;
 }
 
 .cf-card.is-active {
   cursor: default;
-  border-color: rgba(201, 166, 255, 0.4);
-  box-shadow: 0 20px 40px -28px rgba(145, 94, 255, 0.35);
+  border-color: var(--ink);
+  box-shadow: 0 24px 48px -28px rgba(13, 13, 13, 0.4);
 }
 
 .cf-card:focus-visible {
-  outline: 2px solid var(--accent-soft);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -858,12 +961,12 @@ button.fcard-plus:focus-visible {
   justify-content: center;
   width: 100%;
   height: 7.5rem;
-  color: rgba(201, 166, 255, 0.75);
+  color: var(--ink-2);
   transition: color 0.4s;
 }
 
 .cf-card.is-active .cf-art {
-  color: var(--accent-soft);
+  color: var(--ink);
 }
 
 .cf-art svg {
@@ -872,7 +975,7 @@ button.fcard-plus:focus-visible {
 
 .cf-name {
   margin-top: 1.5rem;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 1.45rem;
   font-weight: 600;
   line-height: 1.2;
@@ -898,16 +1001,16 @@ button.fcard-plus:focus-visible {
   padding: 0.3rem 0.65rem;
   font-size: 0.76rem;
   font-weight: 500;
-  color: var(--muted);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--mute);
+  border: 1px solid var(--line-strong);
   border-radius: 0.5rem;
-  background: rgba(5, 8, 22, 0.45);
+  background: var(--soft);
 }
 
 .p-kind {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--accent-soft);
+  color: var(--ink-2);
 }
 
 /* --- Demos (playground) ------------------------------------------------ */
@@ -916,8 +1019,8 @@ button.fcard-plus:focus-visible {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 1.25rem;
-  background: rgba(15, 12, 38, 0.72);
-  box-shadow: 0 40px 90px -40px color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--card);
+  box-shadow: var(--lift);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
@@ -930,7 +1033,7 @@ button.fcard-plus:focus-visible {
   height: 2.6rem;
   padding: 0 1rem;
   border-bottom: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(13, 13, 13, 0.03);
 }
 
 .demo-dots {
@@ -944,17 +1047,17 @@ button.fcard-plus:focus-visible {
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--line-strong);
 }
 
 .demo-dots i:first-child {
-  background: var(--accent);
+  background: var(--ink);
 }
 
 .demo-file {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--muted);
+  color: var(--mute);
 }
 
 .demo-tabs {
@@ -975,13 +1078,13 @@ button.fcard-plus:focus-visible {
   padding: 1rem 1.1rem 0.9rem;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--mute);
   transition: color 0.3s;
 }
 
 .demo-tab:hover,
 .demo-tab.is-active {
-  color: #fff;
+  color: var(--ink);
 }
 
 .demo-tab::after {
@@ -991,7 +1094,7 @@ button.fcard-plus:focus-visible {
   right: 1rem;
   bottom: -1px;
   height: 2px;
-  background: var(--accent);
+  background: var(--ink);
   transform: scaleX(0);
   transition: transform 0.35s;
 }
@@ -1001,7 +1104,7 @@ button.fcard-plus:focus-visible {
 }
 
 .demo-tab:focus-visible {
-  outline: 2px solid var(--accent-soft);
+  outline: 2px solid var(--ink);
   outline-offset: -4px;
   border-radius: 0.5rem;
 }
@@ -1011,9 +1114,9 @@ button.fcard-plus:focus-visible {
 }
 
 .demo-tab-num {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--accent-soft);
+  color: var(--ink-2);
 }
 
 .demo-body {
@@ -1025,7 +1128,7 @@ button.fcard-plus:focus-visible {
   margin-bottom: 1.5rem;
   font-size: 0.95rem;
   line-height: 1.7;
-  color: var(--muted);
+  color: var(--mute);
 }
 
 @media (max-width: 1100px), (prefers-reduced-motion: reduce) {
@@ -1100,16 +1203,16 @@ button.fcard-plus:focus-visible {
   padding: 0.5rem 0.9rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--muted);
+  color: var(--mute);
   transition: color 0.3s, border-color 0.3s, background 0.3s;
 }
 
 .story-chips button.is-active {
-  color: #fff;
-  border-color: rgba(145, 94, 255, 0.5);
-  background: rgba(145, 94, 255, 0.15);
+  color: var(--paper);
+  border-color: var(--ink);
+  background: var(--ink);
 }
 
 @media (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
@@ -1128,7 +1231,7 @@ button.fcard-plus:focus-visible {
   display: grid;
   place-items: center;
   padding: 6rem 2rem 3rem;
-  background: rgba(5, 8, 22, 0.92);
+  background: rgba(244, 242, 238, 0.96);
   backdrop-filter: blur(14px);
   opacity: 0;
   visibility: hidden;
@@ -1156,7 +1259,7 @@ button.fcard-plus:focus-visible {
   padding: 0.4rem 0;
   font-size: 1.9rem;
   font-weight: 800;
-  color: #fff;
+  color: var(--ink);
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.4s ease, transform 0.4s ease;
@@ -1169,13 +1272,13 @@ button.fcard-plus:focus-visible {
 }
 
 .nav-sheet a .n {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--accent-soft);
+  color: var(--ink-2);
 }
 
 .nav-sheet a.is-active {
-  color: var(--accent);
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1210,10 +1313,10 @@ button.fcard-plus:focus-visible {
   padding: 0.9rem 0.5rem;
   border: 1px solid var(--line);
   border-radius: 1rem;
-  background: radial-gradient(circle at 50% 0%, rgba(145, 94, 255, 0.18), rgba(21, 16, 48, 0.6));
+  background: var(--card);
   font-size: 0.72rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--ink);
   text-align: center;
 }
 
@@ -1253,20 +1356,20 @@ button.fcard-plus:focus-visible {
   padding: 1.5rem;
   border: 1px solid var(--line);
   border-radius: 1.25rem;
-  background: rgba(21, 16, 48, 0.6);
+  background: var(--card);
   transition: border-color 0.4s, box-shadow 0.4s;
 }
 
 .sk-card.is-active {
-  border-color: rgba(145, 94, 255, 0.5);
-  box-shadow: 0 0 40px -12px rgba(145, 94, 255, 0.6);
+  border-color: var(--ink);
+  box-shadow: var(--lift);
 }
 
 .sk-title {
   margin: 0.5rem 0 1.2rem;
   font-size: 1.4rem;
   font-weight: 800;
-  color: #fff;
+  color: var(--ink);
 }
 
 /* --- Sección destacada con parallax ------------------------------------ */
@@ -1330,7 +1433,7 @@ button.fcard-plus:focus-visible {
 
 .ghost-file {
   position: absolute;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 0.8rem;
   white-space: nowrap;
   color: rgba(201, 166, 255, 0.35);
@@ -1348,7 +1451,7 @@ button.fcard-plus:focus-visible {
   font-size: clamp(2.2rem, 5vw, 4.2rem);
   font-weight: 900;
   line-height: 1.05;
-  color: #fff;
+  color: var(--ink);
 }
 
 .focus-lead {
@@ -1356,7 +1459,7 @@ button.fcard-plus:focus-visible {
   margin: 1.6rem auto 0;
   font-size: 1.05rem;
   line-height: 1.8;
-  color: var(--muted);
+  color: var(--mute);
 }
 
 @media (max-width: 700px) {

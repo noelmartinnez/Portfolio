@@ -4,18 +4,23 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f2ee" />
+    <meta
+      name="description"
+      content="Portfolio de Noel Martínez Pomares, Backend Software Engineer especializado en IA y LLMs: proyectos, experiencia y webs para clientes."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
     />
-    <title>Noel Martínez</title>
+    <title>Noel Martínez — Backend Engineer</title>
   </head>
   <body>
     <div id="root"></div>
     <!-- Si la app no llega a montarse (p. ej. un error al cargar el JS en un
-         navegador concreto), se muestra el motivo en lugar de una pantalla negra. -->
+         navegador concreto), se muestra el motivo en lugar de una pantalla en blanco. -->
     <script>
       (function () {
         var first = null;
@@ -29,10 +34,10 @@
           var root = document.getElementById("root");
           if (!root || root.childNodes.length) return;
           root.innerHTML =
-            '<div style="min-height:100vh;display:grid;place-content:center;gap:1rem;padding:2rem;text-align:center;color:#fff;font-family:sans-serif">' +
+            '<div style="min-height:100vh;display:grid;place-content:center;gap:1rem;padding:2rem;text-align:center;color:#0d0d0d;font-family:sans-serif">' +
             '<p style="font-size:1.25rem;font-weight:700">Algo ha fallado al cargar la web.</p>' +
-            '<button onclick="location.reload()" style="justify-self:center;padding:.6rem 1.4rem;border-radius:.5rem;background:#915eff;color:#fff;border:0">Recargar</button>' +
-            '<code style="font-size:.75rem;color:#aaa6c3;word-break:break-word"></code></div>';
+            '<button onclick="location.reload()" style="justify-self:center;padding:.6rem 1.4rem;border-radius:999px;background:#0d0d0d;color:#f4f2ee;border:0">Recargar</button>' +
+            '<code style="font-size:.75rem;color:#6e6c66;word-break:break-word"></code></div>';
           root.querySelector("code").textContent = first || "La aplicación no se ha iniciado.";
         }, 8000);
       })();

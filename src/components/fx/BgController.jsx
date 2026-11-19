@@ -18,7 +18,15 @@ const BgController = ({ targetRef }) => {
     });
     observer.observe(targetRef.current);
 
+    // ScrollTrigger mide antes de que carguen las fuentes web: al estar listas
+    // cambian las alturas de los textos, así que se recalcula.
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) ScrollTrigger.refresh();
+    });
+
     return () => {
+      cancelled = true;
       clearTimeout(timer);
       observer.disconnect();
     };

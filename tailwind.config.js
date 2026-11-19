@@ -5,15 +5,28 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#050816",
-        secondary: "#aaa6c3",
-        tertiary: "#151030",
-        "black-100": "#100d25",
-        "black-200": "#090325",
-        "white-100": "#f3f3f3",
+        paper: "var(--paper)",
+        card: "var(--card)",
+        ink: "var(--ink)",
+        "ink-2": "var(--ink-2)",
+        mute: "var(--mute)",
+        faint: "var(--faint)",
+        soft: "var(--soft)",
+        // Alias temporales hasta la Fase 9 (apuntan a los tokens nuevos).
+        primary: "var(--paper)",
+        secondary: "var(--mute)",
+        tertiary: "var(--soft)",
+        "black-100": "var(--soft)",
+        "black-200": "var(--soft)",
+        "white-100": "var(--ink)",
+      },
+      fontFamily: {
+        sans: "var(--font-sans)",
+        mono: "var(--font-mono)",
+        serif: "var(--font-serif)",
       },
       boxShadow: {
-        card: "0px 20px 60px -15px #211e35",
+        card: "var(--lift)",
       },
       screens: {
         xs: "450px",
