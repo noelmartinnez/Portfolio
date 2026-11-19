@@ -113,7 +113,10 @@ export const dataTranslations = {
     },
     skills: {
       languages: { category: "Languages" },
-      backend: { category: "Backend" },
+      backend: {
+        category: "Backend",
+        skills: ["Spring Boot", "Spring Cloud", "Spring Security", "Hibernate", "Camunda (BPM)", "REST APIs", "Microservices"],
+      },
       data: { category: "Data & Messaging" },
       ai: { category: "AI & LLMs" },
       devops: { category: "DevOps, Testing & RPA" },
