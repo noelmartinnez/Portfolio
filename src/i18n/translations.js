@@ -98,12 +98,14 @@ export const translations = {
       subtitle: "See it live",
       title: "Real-time Demos",
     },
-    freelance: {
-      subtitle: "Client work",
-      title: "Freelance",
-      paragraph:
-        "Alongside my main job I design and build websites for real clients, taking care of everything from the design and the copy to the deployment and the ongoing maintenance.",
-      viewSite: "Visit site",
+    webs: {
+      title: "Sites for *clients.*",
+      blurb: "Real sites for real clients: design, copy, deployment and upkeep.",
+      monitor: "// WEB MONITOR v1.0",
+      feeds: "REC // {n}/{n} FEEDS ONLINE",
+      visit: "Visit ↗",
+      desktop: "desktop",
+      mobile: "mobile",
     },
     formacion: {
       subtitle: "Where I come from",
@@ -246,12 +248,14 @@ export const translations = {
       subtitle: "Pruébalo en directo",
       title: "Demos en tiempo real",
     },
-    freelance: {
-      subtitle: "Trabajos para clientes",
-      title: "Freelance",
-      paragraph:
-        "Además de mi trabajo principal, diseño y desarrollo webs para clientes reales, encargándome de todo: desde el diseño y los textos hasta el despliegue y el mantenimiento posterior.",
-      viewSite: "Ver web",
+    webs: {
+      title: "Webs para *clientes.*",
+      blurb: "Webs reales para clientes reales: diseño, textos, despliegue y mantenimiento.",
+      monitor: "// MONITOR DE WEBS v1.0",
+      feeds: "REC // {n}/{n} FEEDS ONLINE",
+      visit: "Visitar ↗",
+      desktop: "escritorio",
+      mobile: "móvil",
     },
     formacion: {
       subtitle: "De dónde vengo",

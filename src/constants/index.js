@@ -156,6 +156,19 @@ const freelanceBase = [
   },
 ];
 
+// Clips del muro de webs (public/webs/, versionados .v1). `site` enlaza con
+// freelanceBase por id; el nombre y la URL salen de data.freelance.
+export const webClipsBase = [
+  { id: "esencia-desktop", site: "esencia", kind: "desktop", ar: 1.6 },
+  { id: "esencia-mobile", site: "esencia", kind: "mobile", ar: 0.4613 },
+  { id: "anabelperez-desktop", site: "anabelperez", kind: "desktop", ar: 1.6 },
+  { id: "anabelperez-mobile", site: "anabelperez", kind: "mobile", ar: 0.4613 },
+].map((clip) => ({
+  ...clip,
+  video: `/webs/${clip.id}.v1.mp4`,
+  poster: `/webs/${clip.id}.v1.webp`,
+}));
+
 const idiomasBase = [
   { id: "spanish" },
   {

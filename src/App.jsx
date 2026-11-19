@@ -12,7 +12,7 @@ import {
   Skills,
   Projects,
   Footer,
-  Freelance,
+  WebsWall,
   Formacion,
 } from "./components";
 import BgController from "./components/fx/BgController";
@@ -89,7 +89,9 @@ const App = () => {
         <About />
         <Skills />
         <Projects />
-        <Freelance />
+        <ErrorBoundary>
+          <WebsWall />
+        </ErrorBoundary>
         <ErrorBoundary>
           <Suspense fallback={null}>
             <Demos />

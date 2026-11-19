@@ -6,7 +6,7 @@ import Experience from "./Experience";
 import Projects from "./Projects";
 import Contact from "./Contact";
 import Footer from "./Footer";
-import Freelance from "./Freelance";
+import WebsWall from "./WebsWall";
 import Formacion from "./Formacion";
 
 export {
@@ -18,6 +18,6 @@ export {
   Projects,
   Contact,
   Footer,
-  Freelance,
+  WebsWall,
   Formacion,
 };
