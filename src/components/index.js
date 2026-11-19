@@ -3,7 +3,7 @@ import About from "./About";
 import Navbar from "./Navbar";
 import Skills from "./Skills";
 import Experience from "./Experience";
-import Works from "./Works";
+import Projects from "./Projects";
 import Contact from "./Contact";
 import Footer from "./Footer";
 import Freelance from "./Freelance";
@@ -15,7 +15,7 @@ export {
   Navbar,
   Skills,
   Experience,
-  Works,
+  Projects,
   Contact,
   Footer,
   Freelance,

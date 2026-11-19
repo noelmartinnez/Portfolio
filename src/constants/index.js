@@ -71,6 +71,7 @@ const projectsBase = [
   // Los proyectos del CV van primero.
   {
     id: "imgtwin",
+    file: "imgtwin/similarity.py",
     tags: [
       { name: "python" },
       { name: "tensorflow" },
@@ -80,6 +81,7 @@ const projectsBase = [
   },
   {
     id: "autobnb",
+    file: "autobnb/booking.java",
     tags: [
       { name: "java" },
       { name: "springboot" },
@@ -89,11 +91,13 @@ const projectsBase = [
   },
   {
     id: "connect4",
+    file: "connect4/minimax.py",
     tags: [{ name: "python" }],
     source_code_link: "https://github.com/noelmartinnez/Connect-Four-AI-with-Python",
   },
   {
     id: "starwars",
+    file: "starwars/people.page.ts",
     tags: [
       { name: "ionic" },
       { name: "angular" },
@@ -102,6 +106,7 @@ const projectsBase = [
   },
   {
     id: "mnist",
+    file: "mnist/train.py",
     tags: [
       { name: "python" },
       { name: "deeplearning" },
@@ -110,6 +115,7 @@ const projectsBase = [
   },
   {
     id: "backprop",
+    file: "backprop/mlp.py",
     tags: [
       { name: "python" },
       { name: "neuralnetworks" },

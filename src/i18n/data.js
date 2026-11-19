@@ -38,31 +38,43 @@ export const dataTranslations = {
     projects: {
       connect4: {
         name: "Connect Four AI",
+        blurb: "An AI that plays Connect Four.",
+        bullets: ["MinMax with Alpha-Beta pruning", "Classic adversarial search"],
         description:
           "An artificial intelligence algorithm that plays Connect 4 using classic adversarial search techniques. Its decision engine is based on the MinMax algorithm optimised with Alpha-Beta pruning.",
       },
       starwars: {
         name: "StarWars APP",
+        blurb: "A mobile encyclopaedia of the Star Wars universe.",
+        bullets: ["Ionic + AngularJS", "Data from a REST API", "Characters, planets, ships and films"],
         description:
           "Application developed with Ionic Framework and AngularJS that acts as an interactive encyclopaedia of the Star Wars universe. The app uses an external REST API to obtain data on characters, planets, ships and films, presented in a responsive mobile interface.",
       },
       autobnb: {
         name: "AutoBnB",
+        blurb: "Airbnb-style vehicle rental platform (final degree project, 9/10).",
+        bullets: ["Java, Spring Boot and Hibernate", "Time-slot booking", "Dynamic pricing"],
         description:
           "Vehicle rental platform (Final Degree Project, 9/10): a full-stack, Airbnb-style web app built with Java, Spring Boot and Hibernate, with listing, search and time-slot booking plus dynamic pricing.",
       },
       mnist: {
         name: "MNIST Digit Classifier",
+        blurb: "Handwritten digit classifier.",
+        bullets: ["Neural networks on MNIST", "Several architectures compared", "Intelligent Systems (UA)"],
         description:
           "Academic project for the Intelligent Systems course (Computer Engineering, University of Alicante) that trains and evaluates neural networks to classify handwritten digits from the MNIST dataset, including experiments with several architectures to compare and improve accuracy.",
       },
       backprop: {
         name: "Backpropagation from Scratch",
+        blurb: "Backpropagation implemented from scratch.",
+        bullets: ["Multilayer perceptron", "Forward propagation", "Worked examples"],
         description:
           "Project that implements a multilayer perceptron and its forward propagation phase from scratch, with worked examples that walk through how the backpropagation algorithm updates weights during supervised learning.",
       },
       imgtwin: {
         name: "ImgTwin",
+        blurb: "Finds duplicate images by similarity.",
+        bullets: ["MobileNet embeddings (TensorFlow)", "PCA compression and FAISS index", "UI to review and delete"],
         description:
           "A tool that detects duplicate images: it extracts image embeddings with MobileNet (TensorFlow), compresses them with PCA and indexes them with FAISS for fast similarity search. It includes an interface to review and delete the matches.",
       },
@@ -194,31 +206,43 @@ export const dataTranslations = {
     projects: {
       connect4: {
         name: "IA Conecta Cuatro",
+        blurb: "IA que juega al Conecta 4.",
+        bullets: ["MinMax con poda Alfa-Beta", "Búsqueda adversaria clásica"],
         description:
           "Algoritmo de inteligencia artificial que juega al Conecta 4 mediante técnicas clásicas de búsqueda adversaria. Su motor de decisión se basa en el algoritmo MinMax optimizado con poda Alfa-Beta.",
       },
       starwars: {
         name: "StarWars APP",
+        blurb: "Enciclopedia móvil del universo Star Wars.",
+        bullets: ["Ionic + AngularJS", "Datos desde una API REST", "Personajes, planetas, naves y películas"],
         description:
           "Aplicación desarrollada con Ionic Framework y AngularJS que actúa como una enciclopedia interactiva del universo de Star Wars. Usa una API REST externa para obtener datos de personajes, planetas, naves y películas, presentados en una interfaz móvil.",
       },
       autobnb: {
         name: "AutoBnB",
+        blurb: "Plataforma de alquiler de vehículos al estilo Airbnb (TFG, 9/10).",
+        bullets: ["Java, Spring Boot e Hibernate", "Reserva por franjas horarias", "Precios dinámicos"],
         description:
           "Plataforma de alquiler de vehículos (TFG, 9/10): aplicación web full-stack al estilo de Airbnb desarrollada con Java, Spring Boot e Hibernate, con publicación, búsqueda y reserva por franjas horarias y precios dinámicos.",
       },
       mnist: {
         name: "Clasificador de dígitos MNIST",
+        blurb: "Clasificador de dígitos manuscritos.",
+        bullets: ["Redes neuronales sobre MNIST", "Varias arquitecturas comparadas", "Sistemas Inteligentes (UA)"],
         description:
           "Proyecto académico de la asignatura Sistemas Inteligentes que entrena y evalúa redes neuronales para clasificar dígitos manuscritos del dataset MNIST, incluyendo experimentos con varias arquitecturas para comparar y mejorar la precisión.",
       },
       backprop: {
         name: "Backpropagation desde cero",
+        blurb: "Backpropagation implementada desde cero.",
+        bullets: ["Perceptrón multicapa", "Propagación hacia delante", "Ejemplos resueltos"],
         description:
           "Proyecto que implementa un perceptrón multicapa y su fase de propagación hacia delante desde cero, con ejemplos resueltos que explican cómo el algoritmo de backpropagation actualiza los pesos durante el aprendizaje supervisado.",
       },
       imgtwin: {
         name: "ImgTwin",
+        blurb: "Detecta imágenes duplicadas por similitud.",
+        bullets: ["Embeddings con MobileNet (TensorFlow)", "Compresión PCA e índice FAISS", "Interfaz para revisar y borrar"],
         description:
           "Herramienta de detección de imágenes duplicadas: extrae embeddings de imágenes con MobileNet (TensorFlow), los comprime con PCA y los indexa con FAISS para buscar similitudes rápidamente. Incluye una interfaz para revisar y eliminar las coincidencias.",
       },

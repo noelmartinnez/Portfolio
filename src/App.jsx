@@ -10,7 +10,7 @@ import {
   Hero,
   Navbar,
   Skills,
-  Works,
+  Projects,
   Footer,
   Freelance,
   Formacion,
@@ -88,7 +88,7 @@ const App = () => {
         <Hero />
         <About />
         <Skills />
-        <Works />
+        <Projects />
         <Freelance />
         <ErrorBoundary>
           <Suspense fallback={null}>

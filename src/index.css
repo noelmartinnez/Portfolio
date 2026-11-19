@@ -2067,6 +2067,613 @@ button.fcard-plus:focus-visible {
   }
 }
 
+/* --- Proyectos: acordeón "Things I've built" ------------------------------ */
+
+.projects {
+  padding-bottom: var(--pad-y);
+}
+
+.pa-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+
+.pa-lead {
+  max-width: 24rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--mute);
+}
+
+.pa-wrap {
+  max-width: var(--maxw);
+  margin: 3rem auto 0;
+  padding: 0 var(--gutter);
+}
+
+/* .pa es el contenedor: la tarjeta abierta ocupa el ancho restante (100cqw menos
+   las tiras cerradas), lo que permite animar flex-basis entre dos longitudes. */
+.pa {
+  display: flex;
+  gap: 16px;
+  height: clamp(440px, 64svh, 580px);
+  container-type: inline-size;
+}
+
+.pa-item {
+  position: relative;
+  flex: 0 0 76px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: flex-basis 0.7s var(--ease), box-shadow 0.5s, transform 0.4s var(--ease);
+}
+
+.pa-item.is-open {
+  flex-basis: calc(100cqw - var(--others) * 92px);
+  box-shadow: inset 0 0 0 1px var(--line), var(--lift);
+}
+
+.pa-item:not(.is-open):hover {
+  transform: translateY(-4px);
+}
+
+.pa-head {
+  display: contents;
+  font: inherit;
+}
+
+.pa-head button {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.3rem 0;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.pa-num {
+  font: 700 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+}
+
+.pa-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.pa-plus {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform 0.5s var(--ease);
+}
+
+/* Abierta: la cabecera pasa a ser la fila superior (número + línea). El título
+   sigue en el DOM, oculto a la vista, como nombre accesible del botón. */
+.pa-item.is-open .pa-head button {
+  inset: 1.5rem 1.75rem auto;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 0.9rem;
+  padding: 0;
+  cursor: default;
+  pointer-events: none;
+}
+
+.pa-item.is-open .pa-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.pa-item.is-open .pa-plus {
+  display: none;
+}
+
+.pa-item.is-open .pa-num::after {
+  content: "";
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  margin-left: 0.9rem;
+  vertical-align: middle;
+  background: var(--line-strong);
+}
+
+.pa-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 2rem;
+  width: calc(100cqw - var(--others) * 92px);
+  height: 100%;
+  padding: 4.4rem 1.75rem 1.75rem;
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+
+.pa-item.is-open .pa-body {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.pa-copy {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  opacity: 0;
+}
+
+.pa-panel {
+  opacity: 0;
+}
+
+.pa-item.is-open .pa-copy {
+  animation: pa-in 0.6s var(--ease) 0.25s both;
+}
+
+.pa-item.is-open .pa-panel {
+  animation: pa-in 0.6s var(--ease) 0.35s both;
+}
+
+@keyframes pa-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pa-meta {
+  font: 500 0.7rem/1.4 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.pa-name {
+  margin-top: 0.9rem;
+  font-size: clamp(1.9rem, 2.9vw, 3rem);
+  text-wrap: balance;
+}
+
+.pa-blurb {
+  max-width: 26rem;
+  margin-top: 1rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.pa-bullets {
+  columns: 2;
+  column-gap: 1.5rem;
+  margin-top: 1.4rem;
+  list-style: none;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.pa-bullets li {
+  position: relative;
+  break-inside: avoid;
+  margin-bottom: 0.7rem;
+  padding-left: 1rem;
+}
+
+.pa-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.pa-link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* Ventana de UI ilustrativa */
+.pa-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.pa-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.pa-dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.pa-dots i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.pa-file {
+  font: 500 0.7rem/1 var(--font-mono);
+  color: var(--mute);
+}
+
+.pa-art {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--soft);
+}
+
+.pa-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pa-tag {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.7rem;
+  font: 500 0.6rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--mute);
+}
+
+/* Animaciones de las ilustraciones: se lanzan al abrirse la tarjeta. Sin
+   animación (reduced-motion o tarjeta cerrada) se ve el estado final. */
+.art-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.art-spin,
+.art-pop,
+.art-scalex,
+.art-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.art-bar {
+  transform-origin: left center;
+}
+
+.pa-item.is-open .art-drop {
+  animation: art-drop 0.7s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.pa-item.is-open .art-draw {
+  animation: art-draw 0.8s var(--ease) both;
+}
+
+.pa-item.is-open .art-late {
+  animation-delay: 1s;
+}
+
+.pa-item.is-open .art-later {
+  animation-delay: 0.9s;
+}
+
+.pa-item.is-open .art-spin {
+  animation: art-spin 18s linear infinite;
+}
+
+.pa-item.is-open .art-twinkle {
+  animation: art-twinkle 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 300ms);
+}
+
+.pa-item.is-open .art-bounce {
+  animation: art-bounce 1.6s ease-in-out infinite;
+}
+
+.pa-item.is-open .art-cell {
+  animation: art-fade 0.4s both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.pa-item.is-open .art-px {
+  animation: art-fade 0.3s both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+.pa-item.is-open .art-bar {
+  animation: art-grow 0.7s var(--ease) both;
+  animation-delay: calc(0.4s + var(--i, 0) * 60ms);
+}
+
+.pa-item.is-open .art-line {
+  animation: art-pulse 2.2s ease-in-out infinite;
+  animation-delay: calc(var(--l, 0) * 0.5s);
+}
+
+.pa-item.is-open .art-in-l {
+  animation: art-in-l 0.8s var(--ease) both;
+}
+
+.pa-item.is-open .art-in-r {
+  animation: art-in-r 0.8s var(--ease) both;
+}
+
+.pa-item.is-open .art-scalex {
+  animation: art-scalex 0.6s var(--ease) both;
+}
+
+.pa-item.is-open .art-pop {
+  animation: art-pop 0.5s var(--ease) both;
+}
+
+@keyframes art-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-120px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes art-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes art-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes art-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes art-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes art-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes art-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes art-pulse {
+  0%,
+  100% {
+    stroke: rgba(13, 13, 13, 0.3);
+    stroke-width: 1;
+  }
+  30% {
+    stroke: #0d0d0d;
+    stroke-width: 2;
+  }
+}
+
+@keyframes art-in-l {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes art-in-r {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes art-scalex {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes art-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .pa {
+    flex-direction: column;
+    gap: 12px;
+    height: auto;
+    container-type: normal;
+  }
+
+  .pa-item,
+  .pa-item.is-open {
+    display: grid;
+    flex: none;
+    grid-template-rows: 64px 0fr;
+    transition: grid-template-rows 0.6s var(--ease), box-shadow 0.5s;
+  }
+
+  .pa-item.is-open {
+    grid-template-rows: 64px 1fr;
+  }
+
+  .pa-item:not(.is-open):hover {
+    transform: none;
+  }
+
+  .pa-head {
+    display: block;
+  }
+
+  .pa-head button,
+  .pa-item.is-open .pa-head button {
+    position: static;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 1rem;
+    width: 100%;
+    height: 64px;
+    padding: 0 1.2rem;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .pa-title,
+  .pa-item.is-open .pa-title {
+    position: static;
+    flex: 1;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 1.1rem;
+    white-space: normal;
+  }
+
+  .pa-item.is-open .pa-plus {
+    display: grid;
+    transform: rotate(45deg);
+  }
+
+  .pa-item.is-open .pa-num::after {
+    display: none;
+  }
+
+  .pa-body {
+    grid-template-columns: minmax(0, 1fr);
+    width: auto;
+    min-height: 0;
+    padding: 0 1.2rem;
+    overflow: hidden;
+  }
+
+  .pa-item.is-open .pa-body {
+    padding: 0.4rem 1.2rem 1.4rem;
+  }
+
+  .pa-name {
+    display: none;
+  }
+
+  .pa-link {
+    margin-top: 1.2rem;
+  }
+
+  .pa-panel {
+    min-height: 15rem;
+  }
+
+  .pa-bullets {
+    columns: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-item {
+    transition: none;
+  }
+
+  .pa-item.is-open .pa-copy,
+  .pa-item.is-open .pa-panel {
+    animation: none;
+    opacity: 1;
+  }
+
+  .pa-item.is-open [class*="art-"] {
+    animation: none;
+  }
+}
+
 /* --- Grano ------------------------------------------------------------- */
 
 /* Grano estático sin mix-blend-mode: una capa fija fundida sobre toda la

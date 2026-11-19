@@ -118,12 +118,11 @@ export const translations = {
       credential: "View credential",
       noCredential: "No credential",
     },
-    works: {
-      subtitle: "My work",
-      title: "Proyects",
-      p1:
-        "The following projects demonstrate my ability to solve complex problems while working with diverse technologies.",
+    projects: {
+      title: "Things I've *built.*",
+      blurb: "Personal and academic projects. The sketches are illustrations, not screenshots.",
       viewOnGithub: "View on GitHub",
+      illustrative: "ILLUSTRATIVE UI",
     },
     contact: {
       subtitle: "Get in",
@@ -267,12 +266,11 @@ export const translations = {
       credential: "Ver credencial",
       noCredential: "Sin credencial",
     },
-    works: {
-      subtitle: "Mi trabajo",
-      title: "Proyectos",
-      p1:
-        "Los siguientes proyectos demuestran mi capacidad para resolver problemas complejos trabajando con tecnologías diversas.",
+    projects: {
+      title: "Lo que he *construido.*",
+      blurb: "Proyectos personales y académicos. Las ilustraciones son bocetos, no capturas.",
       viewOnGithub: "Ver en GitHub",
+      illustrative: "UI ILUSTRATIVA",
     },
     contact: {
       subtitle: "Ponte en",
