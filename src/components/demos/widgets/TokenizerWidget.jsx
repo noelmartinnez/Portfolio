@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { tokenize, estimateCost } from "../lib/tokenizer";
 
@@ -27,8 +27,8 @@ const TokenizerWidget = ({ ui }) => {
             onClick={() => setMode(m)}
             className={`px-4 py-1.5 rounded-full text-[13px] font-medium border transition-colors ${
               mode === m
-                ? "bg-[#915eff] border-[#915eff] text-white"
-                : "border-white/15 text-secondary hover:border-[#915eff]/60"
+                ? "bg-ink border-ink text-paper"
+                : "border-[var(--line-strong)] text-mute hover:border-ink"
             } ${m === "subword" ? "max-[500px]:hidden" : ""}`}
           >
             {ui.modeLabels[m]}
@@ -41,11 +41,11 @@ const TokenizerWidget = ({ ui }) => {
         onChange={(e) => setText(e.target.value)}
         rows={2}
         maxLength={300}
-        className="w-full bg-black-100/60 border border-white/10 rounded-xl p-4 text-white text-[14px] outline-none focus:border-[#915eff]/60 resize-none"
+        className="w-full bg-card border border-[var(--line)] rounded-xl p-4 text-ink text-[14px] outline-none focus:border-ink resize-none"
       />
-      <p className="text-secondary text-[12px] -mt-2 self-end">{text.length}/300</p>
+      <p className="text-mute text-[12px] -mt-2 self-end">{text.length}/300</p>
 
-      <div className="flex flex-wrap gap-1.5 bg-black-100/40 border border-white/10 rounded-xl p-4 min-h-[64px] max-[500px]:justify-center">
+      <div className="flex flex-wrap gap-1.5 bg-soft border border-[var(--line)] rounded-xl p-4 min-h-[64px] max-[500px]:justify-center">
         <AnimatePresence mode="popLayout">
           {tokens.map((token) => (
             <motion.span
@@ -57,9 +57,9 @@ const TokenizerWidget = ({ ui }) => {
               transition={{ duration: 0.25, delay: token.id * 0.012 }}
               className="rounded-md px-2 py-1 text-[12px] font-mono border"
               style={{
-                color: `hsl(${token.hue}, 85%, 75%)`,
-                borderColor: `hsl(${token.hue}, 85%, 45%)`,
-                background: `hsla(${token.hue}, 85%, 50%, 0.12)`,
+                color: `hsl(${token.hue}, 70%, 24%)`,
+                borderColor: `hsl(${token.hue}, 55%, 62%)`,
+                background: `hsla(${token.hue}, 85%, 55%, 0.16)`,
               }}
               title={`#${token.tokenId}`}
             >
@@ -69,12 +69,12 @@ const TokenizerWidget = ({ ui }) => {
         </AnimatePresence>
       </div>
 
-      <div className="flex gap-6 text-[13px] text-secondary max-[500px]:justify-center">
+      <div className="flex gap-6 text-[13px] text-mute max-[500px]:justify-center">
         <span>
-          {ui.tokensLabel}: <strong className="text-white">{tokens.length}</strong>
+          {ui.tokensLabel}: <strong className="text-ink">{tokens.length}</strong>
         </span>
         <span>
-          {ui.costLabel}: <strong className="text-white">${cost.toFixed(5)}</strong>
+          {ui.costLabel}: <strong className="text-ink">${cost.toFixed(5)}</strong>
         </span>
       </div>
     </div>

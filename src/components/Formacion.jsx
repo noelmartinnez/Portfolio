@@ -1,7 +1,3 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { styles } from "../styles";
-import { staggerContainer } from "../utils/motion";
 import { useLanguage } from "../context/LanguageContext";
 import { useMediaQuery } from "../hooks/useResponsive";
 import { DESKTOP_MOTION } from "../utils/gsap";
@@ -28,7 +24,8 @@ const Formacion = () => {
 
   const head = (hint) => (
     <HorizontalHead
-      eyebrow={t("formacion.subtitle")}
+      index={7}
+      eyebrow={t("sections.education")}
       title={t("formacion.title")}
       text={t("fx.formacionText")}
       hint={hint}
@@ -39,7 +36,7 @@ const Formacion = () => {
     <>
       <HorizontalSection
         id="formacion"
-        bg="#050816"
+        bg="paper"
         head={head(t("fx.dragHint"))}
         compactHead={head(t("fx.swipeHint"))}
       >
@@ -56,22 +53,16 @@ const Formacion = () => {
       {!isPinned && (
         <HorizontalSection
           id="certificados"
-          bg="#050816"
+          bg="paper"
           head={certHead(t("fx.swipeHint"))}
         >
           <Certificados plain />
         </HorizontalSection>
       )}
 
-      <motion.div
-        variants={staggerContainer()}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.25 }}
-        className={`${styles.padding} max-w-7xl mx-auto`}
-      >
+      <div className="sec-wrap">
         <Idiomas />
-      </motion.div>
+      </div>
     </>
   );
 };

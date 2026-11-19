@@ -1,14 +1,15 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { detectEntities, segmentText } from "../lib/ner";
 import { anonymizeSegments } from "../lib/anonymize";
 
+// Variantes oscuras (contraste ≥ 4,5:1 sobre el fondo tintado al 10 %) para el tema claro.
 const ENTITY_COLORS = {
-  person: "#f472b6",
-  email: "#38bdf8",
-  date: "#facc15",
-  dni: "#4ade80",
-  phone: "#fb923c",
-  iban: "#a78bfa",
+  person: "#be185d",
+  email: "#0369a1",
+  date: "#a16207",
+  dni: "#15803d",
+  phone: "#c2410c",
+  iban: "#6d28d9",
 };
 
 const NerWidget = ({ ui }) => {
@@ -46,8 +47,8 @@ const NerWidget = ({ ui }) => {
             onClick={() => setMode(m)}
             className={`px-4 py-1.5 rounded-full text-[13px] font-medium border transition-colors ${
               mode === m
-                ? "bg-[#915eff] border-[#915eff] text-white"
-                : "border-white/15 text-secondary hover:border-[#915eff]/60"
+                ? "bg-ink border-ink text-paper"
+                : "border-[var(--line-strong)] text-mute hover:border-ink"
             }`}
           >
             {m === "detect" ? ui.detectLabel : ui.anonymizeLabel}
@@ -61,11 +62,11 @@ const NerWidget = ({ ui }) => {
         rows={3}
         maxLength={300}
         placeholder={ui.placeholder}
-        className="w-full bg-black-100/60 border border-white/10 rounded-xl p-4 text-white text-[14px] outline-none focus:border-[#915eff]/60 resize-none"
+        className="w-full bg-card border border-[var(--line)] rounded-xl p-4 text-ink text-[14px] outline-none focus:border-ink resize-none"
       />
-      <p className="text-secondary text-[12px] -mt-2 self-end">{text.length}/300</p>
+      <p className="text-mute text-[12px] -mt-2 self-end">{text.length}/300</p>
 
-      <p className="text-[14px] leading-[24px] text-white-100 bg-black-100/40 border border-white/10 rounded-xl p-4">
+      <p className="text-[14px] leading-[24px] text-ink bg-soft border border-[var(--line)] rounded-xl p-4">
         {segments.map((segment, i) =>
           segment.type ? (
             <span
@@ -73,8 +74,7 @@ const NerWidget = ({ ui }) => {
               className="rounded px-1 py-0.5 mx-0.5 font-medium"
               style={{
                 color: ENTITY_COLORS[segment.type],
-                background: `${ENTITY_COLORS[segment.type]}22`,
-                boxShadow: `0 0 3px ${ENTITY_COLORS[segment.type]}0d`,
+                background: `${ENTITY_COLORS[segment.type]}1a`,
               }}
             >
               {segment.text}
@@ -89,12 +89,9 @@ const NerWidget = ({ ui }) => {
         {Object.keys(ui.legend).map((type) => (
           <span
             key={type}
-            className="flex items-center gap-1.5 text-[12px] px-2.5 py-1 rounded-full border border-white/10 text-secondary"
+            className="flex items-center gap-1.5 text-[12px] px-2.5 py-1 rounded-full border border-[var(--line)] text-mute"
           >
-            <span
-              className="w-2 h-2 rounded-full"
-              style={{ background: ENTITY_COLORS[type], boxShadow: `0 0 4px ${ENTITY_COLORS[type]}80` }}
-            />
+            <span className="w-2 h-2 rounded-full" style={{ background: ENTITY_COLORS[type] }} />
             {ui.legend[type]} · {counts[type] || 0}
           </span>
         ))}

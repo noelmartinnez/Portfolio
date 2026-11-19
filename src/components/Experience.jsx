@@ -1,7 +1,7 @@
-import React, { useRef, useState } from "react";
-import { styles } from "../styles";
+import { useRef, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { gsap, useGSAP, ScrollTrigger, DESKTOP_MOTION, COMPACT_MOTION, reveal } from "../utils/gsap";
+import SectionLabel from "./fx/SectionLabel";
 import SplitHeading from "./fx/SplitHeading";
 
 const ExperiencePanel = ({ index, experience }) => (
@@ -26,7 +26,7 @@ const ExperiencePanel = ({ index, experience }) => (
               point
             ) : (
               <>
-                <strong className="text-white">{point.label}:</strong> {point.text}
+                <strong>{point.label}:</strong> {point.text}
               </>
             )}
           </li>
@@ -156,12 +156,12 @@ const Experience = () => {
   };
 
   return (
-    <section id="experience" ref={sectionRef} data-bg="#050816" className="story">
+    <section id="experience" ref={sectionRef} data-bg="paper" className="story">
       <div className="story-pin">
         <div className="story-stage">
           <div className="story-head">
-            <p className={`${styles.sectionSubText} select-none`}>{t("experience.subtitle")}</p>
-            <SplitHeading text={t("experience.title")} className="story-title select-none" />
+            <SectionLabel index={6} label={t("sections.experience")} />
+            <SplitHeading as="h2" text={t("experience.title")} className="display story-title select-none" />
           </div>
 
           <div className="story-chips">

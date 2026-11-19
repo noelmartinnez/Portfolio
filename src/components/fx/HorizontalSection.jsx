@@ -1,18 +1,20 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { gsap, useGSAP, ScrollTrigger, DESKTOP_MOTION, COMPACT_MOTION, reveal } from "../../utils/gsap";
 import { useMediaQuery } from "../../hooks/useResponsive";
 import SplitHeading from "./SplitHeading";
+import SectionLabel from "./SectionLabel";
 import { useCarousel, CarouselDots } from "./Carousel";
 
 export const HCol = ({ className = "", children }) => (
   <div className={`h-col ${className}`}>{children}</div>
 );
 
-// Cabecera estándar de una pista: eyebrow + título + texto + pista de uso.
-export const HorizontalHead = ({ eyebrow, title, text, hint }) => (
+// Cabecera estándar de una pista: etiqueta (numerada si hay `index`) + título +
+// texto + pista de uso.
+export const HorizontalHead = ({ eyebrow, index, title, text, hint }) => (
   <>
-    <p className="eyebrow">{eyebrow}</p>
-    <SplitHeading text={title} className="h-title" />
+    {index ? <SectionLabel index={index} label={eyebrow} /> : <p className="eyebrow">{eyebrow}</p>}
+    <SplitHeading text={title} className="display h-title" />
     {text && <p className="h-text">{text}</p>}
     {hint && <p className="h-hint">{hint}</p>}
   </>

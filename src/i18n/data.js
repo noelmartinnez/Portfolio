@@ -10,16 +10,16 @@ export const dataTranslations = {
         date: "March 2025 - August 2026",
         points: [
           {
-            label: "PrivacyShield · European AI anonymisation SaaS",
-            text: "Fine-tuned NER models (PyTorch, Hugging Face), reaching a 90% F1. Led the project's backend development on a microservices architecture with Java, Spring Boot, Kafka and MySQL, and integrated LLMs through Spring AI and Azure AI Foundry to detect and anonymise 20+ types of entities, both simple and complex, achieving a 99% F1. Optimised prompts by evaluating precision, recall, latency and cost, cutting inference time and cost through caching. I also prepared service versioning for deployment on Kubernetes.",
+            label: "PrivacyShield · AI anonymisation",
+            text: "Microservices backend (Java, Spring Boot, Kafka, MySQL). NER at 90 % F1 and LLMs at 99 % F1 across 20+ entity types.",
           },
           {
-            label: "Document-processing RPA",
-            text: "Built Java and MySQL microservices that sent data as XML to Node.js RPA bots which, using Selenium and Puppeteer, filled in web forms automatically. They processed ~400 documents a month, saving ~100 hours of manual work.",
+            label: "Document RPA",
+            text: "~400 documents a month processed, ~100 hours of manual work saved.",
           },
           {
-            label: "SimplyData · Intelligent Document Processing for banking",
-            text: "Built Java microservices and solutions with open-source LLMs (Qwen, Gemma) using vLLM to extract information from documents, on a production platform in the banking sector.",
+            label: "SimplyData · banking IDP",
+            text: "Extraction with open-source LLMs (Qwen, Gemma) on vLLM, in production.",
           },
         ],
       },
@@ -29,8 +29,12 @@ export const dataTranslations = {
         date: "September 2024 - March 2025",
         points: [
           {
-            label: "HUNTERS · Altia's corporate intranet",
-            text: "Built new features, improvements and fixes on Java, Spring Boot and Spring Cloud microservices, with PostgreSQL and Oracle databases where I designed schemas and optimised queries. Modelled business processes with Camunda (BPM) and raised test coverage to 85% with JUnit and Mockito. Deployed services as Docker containers on Kubernetes and maintained CI/CD pipelines with Jenkins, Harbor and Argo CD.",
+            label: "HUNTERS · corporate intranet",
+            text: "Java, Spring Boot and Spring Cloud microservices with PostgreSQL and Oracle; processes in Camunda (BPM).",
+          },
+          {
+            label: "Quality & delivery",
+            text: "85 % test coverage (JUnit, Mockito); Docker, Kubernetes, Jenkins, Harbor and Argo CD.",
           },
         ],
       },
@@ -178,16 +182,16 @@ export const dataTranslations = {
         date: "Marzo 2025 - Agosto 2026",
         points: [
           {
-            label: "PrivacyShield · SaaS europeo de anonimización con IA",
-            text: "Realicé fine-tuning de modelos NER (PyTorch, Hugging Face) hasta obtener un F1 del 90%. Lideré el desarrollo backend del proyecto, con una arquitectura de microservicios en Java, Spring Boot, Kafka y MySQL, e integré LLMs mediante Spring AI y Azure AI Foundry para detectar y anonimizar +20 tipos de entidades, tanto simples como complejas, consiguiendo un F1 del 99%. Optimicé los prompts evaluando precision, recall, latencia y coste, reduciendo tiempos y costes de inferencia mediante caché. Además, preparé el versionado de los servicios para su despliegue en Kubernetes.",
+            label: "PrivacyShield · anonimización con IA",
+            text: "Backend en microservicios (Java, Spring Boot, Kafka, MySQL). NER con F1 del 90 % y LLMs con F1 del 99 % en +20 tipos de entidad.",
           },
           {
-            label: "RPA de trámites documentales",
-            text: "Desarrollé microservicios en Java y MySQL que transmitían datos en XML a bots RPA en Node.js que, con Selenium y Puppeteer, rellenaban automáticamente los trámites web. Procesaban ~400 documentos mensuales, con un ahorro de ~100 horas de trabajo manual.",
+            label: "RPA documental",
+            text: "~400 documentos al mes procesados, ~100 h de trabajo manual ahorradas.",
           },
           {
-            label: "SimplyData · Intelligent Document Processing para banca",
-            text: "Desarrollé microservicios en Java y soluciones con LLMs open-source (Qwen, Gemma) utilizando vLLM para la extracción de información de documentos, en una plataforma en producción del sector bancario.",
+            label: "SimplyData · IDP para banca",
+            text: "Extracción con LLMs open-source (Qwen, Gemma) sobre vLLM, en producción.",
           },
         ],
       },
@@ -197,8 +201,12 @@ export const dataTranslations = {
         date: "Septiembre 2024 - Marzo 2025",
         points: [
           {
-            label: "HUNTERS · Intranet corporativa de Altia",
-            text: "Desarrollé nuevas funcionalidades, mejoras y correcciones sobre microservicios en Java, Spring Boot y Spring Cloud, con bases de datos PostgreSQL y Oracle en las que diseñé esquemas y optimicé consultas. Modelé procesos de negocio con Camunda (BPM) y aumenté la cobertura de tests hasta el 85% con JUnit y Mockito. Desplegué servicios como contenedores Docker en Kubernetes y mantuve pipelines CI/CD con Jenkins, Harbor y Argo CD.",
+            label: "HUNTERS · intranet corporativa",
+            text: "Microservicios en Java, Spring Boot y Spring Cloud con PostgreSQL y Oracle; procesos con Camunda (BPM).",
+          },
+          {
+            label: "Calidad y despliegue",
+            text: "Cobertura de tests al 85 % (JUnit, Mockito); Docker, Kubernetes, Jenkins, Harbor y Argo CD.",
           },
         ],
       },

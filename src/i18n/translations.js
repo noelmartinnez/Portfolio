@@ -88,15 +88,13 @@ export const translations = {
       ],
     },
     experience: {
-      subtitle: "What have I done so far?",
-      title: "Work Experience",
+      title: "The path so *far.*",
     },
     skills: {
       title: "What I work *with.*",
     },
     demos: {
-      subtitle: "See it live",
-      title: "Real-time Demos",
+      title: "Try it *live.*",
     },
     webs: {
       title: "Sites for *clients.*",
@@ -108,7 +106,6 @@ export const translations = {
       mobile: "mobile",
     },
     formacion: {
-      subtitle: "Where I come from",
       title: "Education & Training",
     },
     certificates: {
@@ -238,15 +235,13 @@ export const translations = {
       ],
     },
     experience: {
-      subtitle: "¿Qué he hecho hasta ahora?",
-      title: "Experiencia Laboral",
+      title: "El camino *hasta ahora.*",
     },
     skills: {
       title: "Con lo que *trabajo.*",
     },
     demos: {
-      subtitle: "Pruébalo en directo",
-      title: "Demos en tiempo real",
+      title: "Pruébalo *en directo.*",
     },
     webs: {
       title: "Webs para *clientes.*",
@@ -258,7 +253,6 @@ export const translations = {
       mobile: "móvil",
     },
     formacion: {
-      subtitle: "De dónde vengo",
       title: "Formación",
     },
     certificates: {

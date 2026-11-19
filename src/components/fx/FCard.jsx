@@ -1,13 +1,14 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useMediaQuery } from "../../hooks/useResponsive";
 import { TOUCH } from "../../utils/gsap";
 
-// Pares de gradiente (capa base / capa que se desvela) sobre la paleta morada.
+// Pares de gradiente (capa base clara / capa oscura que se desvela) en la paleta
+// hueso / negro / grises.
 const TONES = [
-  ["#1b1440", "#0c0a22", "#915eff", "#3b1d8f"],
-  ["#10183a", "#070b20", "#4f7cff", "#1e2a78"],
-  ["#211038", "#0d0718", "#c084fc", "#5b21b6"],
-  ["#141236", "#08071c", "#a78bfa", "#312e81"],
+  ["#ffffff", "#f4f2ee", "#0d0d0d", "#3a3a3a"],
+  ["#ffffff", "#e9e6e0", "#0d0d0d", "#2a2a2a"],
+  ["#fbfaf8", "#e9e6e0", "#1a1a1a", "#3a3a3a"],
+  ["#ffffff", "#f0eee9", "#0d0d0d", "#3a3a3a"],
 ];
 
 // Flecha de enlace externo. Un SVG en el color del texto en lugar del carácter

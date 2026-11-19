@@ -1,10 +1,7 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
-import { textVariant } from "../utils/motion";
 import { useLanguage } from "../context/LanguageContext";
 import DemoPanel from "./demos/DemoPanel";
+import SectionLabel from "./fx/SectionLabel";
 import SplitHeading from "./fx/SplitHeading";
 
 const Demos = () => {
@@ -12,10 +9,10 @@ const Demos = () => {
 
   return (
     <>
-      <motion.div variants={textVariant()} className="w-full text-center">
-        <p className={`${styles.sectionSubText} select-none`}>{t("demos.subtitle")}</p>
-        <SplitHeading text={t("demos.title")} className={`${styles.sectionHeadText} select-none`} />
-      </motion.div>
+      <div>
+        <SectionLabel index={5} label={t("sections.demos")} />
+        <SplitHeading as="h2" text={t("demos.title")} className="display sec-title" />
+      </div>
 
       <div className="mt-14">
         <DemoPanel demos={data.demos} />
@@ -24,4 +21,4 @@ const Demos = () => {
   );
 };
 
-export default SectionWrapper(Demos, "demos", "#050816");
+export default SectionWrapper(Demos, "demos", "paper");
