@@ -4,40 +4,60 @@
 export const dataTranslations = {
   en: {
     experiences: {
-      fundamentia: {
-        title: "Backend Software Engineer",
-        company_name: "Fundamentia Business Consulting",
-        date: "March 2025 - August 2026",
-        points: [
+      "fundamentia": {
+        "title": "Backend Software Engineer",
+        "company_name": "Fundamentia",
+        "date": "March 2025 - August 2026",
+        "location": "Elche, Valencian Community, Spain · Hybrid",
+        "groups": [
           {
-            label: "PrivacyShield · AI anonymisation",
-            text: "Microservices backend (Java, Spring Boot, Kafka, MySQL). NER at 90 % F1 and LLMs at 99 % F1 across 20+ entity types.",
+            "name": "PrivacyShield",
+            "kind": "AI document anonymisation",
+            "metrics": ["F1 99%", "20+ entities"],
+            "items": [
+              "Sole backend: microservices and REST APIs (Java, Spring Boot, Kafka, MySQL).",
+              "LLMs with Spring AI and Azure AI Foundry to detect 20+ entity types.",
+              "NER fine-tuning (PyTorch, Hugging Face) up to F1 90%; caching to cut inference cost."
+            ]
           },
           {
-            label: "Document RPA",
-            text: "~400 documents a month processed, ~100 hours of manual work saved.",
+            "name": "SimplÿData",
+            "kind": "Document processing for banking",
+            "metrics": ["In production"],
+            "items": [
+              "Java microservices in production at Spain's main banks.",
+              "Open-source LLMs (Qwen, Gemma) served with vLLM to extract data."
+            ]
           },
           {
-            label: "SimplyData · banking IDP",
-            text: "Extraction with open-source LLMs (Qwen, Gemma) on vLLM, in production.",
-          },
-        ],
+            "name": "Document RPA",
+            "kind": "Procedure automation",
+            "metrics": ["~400 docs/month", "~100 h saved"],
+            "items": [
+              "Java and Node.js bots (Selenium, Puppeteer) that fill in web procedures on their own."
+            ]
+          }
+        ]
       },
-      altia: {
-        title: "Backend & Infrastructure Engineer",
-        company_name: "Altia Consultores",
-        date: "September 2024 - March 2025",
-        points: [
+      "altia": {
+        "title": "Backend & Infrastructure Engineer",
+        "company_name": "Altia",
+        "date": "September 2024 - March 2025",
+        "location": "Alicante, Valencian Community, Spain · Hybrid",
+        "groups": [
           {
-            label: "HUNTERS · corporate intranet",
-            text: "Java, Spring Boot and Spring Cloud microservices with PostgreSQL and Oracle; processes in Camunda (BPM).",
-          },
-          {
-            label: "Quality & delivery",
-            text: "85 % test coverage (JUnit, Mockito); Docker, Kubernetes, Jenkins, Harbor and Argo CD.",
-          },
-        ],
-      },
+            "name": "HUNTERS",
+            "kind": "Corporate intranet",
+            "metrics": ["85% coverage", "L3"],
+            "items": [
+              "Microservices and REST APIs with Java, Spring Boot and Spring Cloud.",
+              "PostgreSQL and Oracle: schema design and query tuning.",
+              "Docker and Kubernetes; CI/CD with Jenkins, Harbor and Argo CD.",
+              "Tests with JUnit and Mockito · L3 incidents · BPM with Camunda."
+            ]
+          }
+        ]
+      }
     },
     projects: {
       connect4: {
@@ -113,6 +133,7 @@ export const dataTranslations = {
         description:
           "Validating skills in the configuration and administration of Jenkins, a continuous integration and continuous delivery (CI/CD) tool, to automate development and deployment processes.",
       },
+      cloud: { name: "Cloud Computing" },
     },
     educacion: {
       ua: {
@@ -124,7 +145,7 @@ export const dataTranslations = {
     },
     idiomas: {
       spanish: { name: "Spanish", level: "Native" },
-      english: { name: "English", level: "B1 · Trinity College London" },
+      english: { name: "English", level: "B1" },
       valenciano: { name: "Valencian", level: "C1" },
     },
     skills: {
@@ -154,6 +175,7 @@ export const dataTranslations = {
             phone: "Phone",
             iban: "IBAN",
           },
+          outputLabel: "OUTPUT",
           detectLabel: "Detect",
           anonymizeLabel: "Anonymize",
           placeholder: "Type or paste text with personal data…",
@@ -167,6 +189,7 @@ export const dataTranslations = {
         ui: {
           sampleText: "Backend engineers fine-tune transformers to anonymize personal data.",
           modeLabels: { word: "Word", subword: "Subword", char: "Character" },
+          outputLabel: "OUTPUT",
           tokensLabel: "Tokens",
           costLabel: "Est. cost",
         },
@@ -176,40 +199,60 @@ export const dataTranslations = {
 
   es: {
     experiences: {
-      fundamentia: {
-        title: "Backend Software Engineer",
-        company_name: "Fundamentia Business Consulting",
-        date: "Marzo 2025 - Agosto 2026",
-        points: [
+      "fundamentia": {
+        "title": "Backend Software Engineer",
+        "company_name": "Fundamentia",
+        "date": "Marzo 2025 - Agosto 2026",
+        "location": "Elche/Elx, Comunidad Valenciana, España · Híbrido",
+        "groups": [
           {
-            label: "PrivacyShield · anonimización con IA",
-            text: "Backend en microservicios (Java, Spring Boot, Kafka, MySQL). NER con F1 del 90 % y LLMs con F1 del 99 % en +20 tipos de entidad.",
+            "name": "PrivacyShield",
+            "kind": "Anonimización de documentos con IA",
+            "metrics": ["F1 99%", "20+ entidades"],
+            "items": [
+              "Único backend: microservicios y APIs REST (Java, Spring Boot, Kafka, MySQL).",
+              "LLMs con Spring AI y Azure AI Foundry para detectar más de 20 tipos de entidad.",
+              "Fine-tuning de modelos NER (PyTorch, Hugging Face) hasta F1 90%; caché para abaratar la inferencia."
+            ]
           },
           {
-            label: "RPA documental",
-            text: "~400 documentos al mes procesados, ~100 h de trabajo manual ahorradas.",
+            "name": "SimplÿData",
+            "kind": "Procesado de documentos para banca",
+            "metrics": ["En producción"],
+            "items": [
+              "Microservicios Java en producción en los principales bancos de España.",
+              "LLMs open-source (Qwen, Gemma) servidos con vLLM para extraer datos."
+            ]
           },
           {
-            label: "SimplyData · IDP para banca",
-            text: "Extracción con LLMs open-source (Qwen, Gemma) sobre vLLM, en producción.",
-          },
-        ],
+            "name": "RPA documental",
+            "kind": "Automatización de trámites",
+            "metrics": ["~400 docs/mes", "~100 h ahorradas"],
+            "items": [
+              "Java y bots en Node.js (Selenium, Puppeteer) que rellenan solos los trámites web."
+            ]
+          }
+        ]
       },
-      altia: {
-        title: "Backend & Infrastructure Engineer",
-        company_name: "Altia Consultores",
-        date: "Septiembre 2024 - Marzo 2025",
-        points: [
+      "altia": {
+        "title": "Backend & Infrastructure Engineer",
+        "company_name": "Altia",
+        "date": "Septiembre 2024 - Marzo 2025",
+        "location": "Alicante, Comunidad Valenciana, España · Híbrido",
+        "groups": [
           {
-            label: "HUNTERS · intranet corporativa",
-            text: "Microservicios en Java, Spring Boot y Spring Cloud con PostgreSQL y Oracle; procesos con Camunda (BPM).",
-          },
-          {
-            label: "Calidad y despliegue",
-            text: "Cobertura de tests al 85 % (JUnit, Mockito); Docker, Kubernetes, Jenkins, Harbor y Argo CD.",
-          },
-        ],
-      },
+            "name": "HUNTERS",
+            "kind": "Intranet corporativa",
+            "metrics": ["85% cobertura", "L3"],
+            "items": [
+              "Microservicios y APIs REST con Java, Spring Boot y Spring Cloud.",
+              "PostgreSQL y Oracle: diseño de esquemas y optimización de consultas.",
+              "Docker y Kubernetes; CI/CD con Jenkins, Harbor y Argo CD.",
+              "Tests con JUnit y Mockito · incidencias L3 · BPM con Camunda."
+            ]
+          }
+        ]
+      }
     },
     projects: {
       connect4: {
@@ -285,6 +328,7 @@ export const dataTranslations = {
         description:
           "Valida las habilidades en la configuración y administración de Jenkins, una herramienta de integración y entrega continua (CI/CD), para automatizar los procesos de desarrollo y despliegue.",
       },
+      cloud: { name: "Cloud Computing" },
     },
     educacion: {
       ua: {
@@ -296,7 +340,7 @@ export const dataTranslations = {
     },
     idiomas: {
       spanish: { name: "Español", level: "Nativo" },
-      english: { name: "Inglés", level: "B1 · Trinity College London" },
+      english: { name: "Inglés", level: "B1" },
       valenciano: { name: "Valenciano", level: "C1" },
     },
     skills: {
@@ -305,9 +349,9 @@ export const dataTranslations = {
         category: "Backend",
         skills: ["Spring Boot", "Spring Cloud", "Spring Security", "Hibernate", "Camunda (BPM)", "APIs REST", "Microservicios"],
       },
-      data: { category: "Datos & Mensajería" },
-      ai: { category: "IA & LLMs" },
-      devops: { category: "DevOps, Testing & RPA" },
+      data: { category: "Datos y mensajería" },
+      ai: { category: "IA y LLMs" },
+      devops: { category: "DevOps, pruebas y RPA" },
     },
     demos: {
       ner: {
@@ -326,6 +370,7 @@ export const dataTranslations = {
             phone: "Teléfono",
             iban: "IBAN",
           },
+          outputLabel: "SALIDA",
           detectLabel: "Detectar",
           anonymizeLabel: "Anonimizar",
           placeholder: "Escribe o pega texto con datos personales…",
@@ -339,6 +384,7 @@ export const dataTranslations = {
         ui: {
           sampleText: "Los ingenieros backend afinan transformers para anonimizar datos personales.",
           modeLabels: { word: "Palabra", subword: "Subpalabra", char: "Carácter" },
+          outputLabel: "SALIDA",
           tokensLabel: "Tokens",
           costLabel: "Coste est.",
         },

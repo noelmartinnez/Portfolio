@@ -23,12 +23,13 @@
   --pad-y: clamp(96px, 14vh, 160px);
   --nav-h: 76px;
   --lift: 0 40px 80px -40px rgba(13, 13, 13, 0.28), 0 16px 32px -20px rgba(13, 13, 13, 0.14);
-  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  /* Editorial: Newsreader (títulos y acentos), Schibsted Grotesk (texto), IBM Plex Mono (etiquetas). */
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-display: "Newsreader", Georgia, serif;
   /* solo en el muro CCTV */
   --rec: #e5382b;
-  --led: #2fbf71;
 }
 
 * {
@@ -85,21 +86,32 @@ section[id] {
   scroll-margin-top: var(--nav-h);
 }
 
+/* Los botones del hero (y la navbar) te dejan algo más abajo en estas dos secciones. */
+#contact {
+  scroll-margin-top: calc(var(--nav-h) - 3.5rem);
+}
+
+#projects {
+  scroll-margin-top: calc(var(--nav-h) - 5.5rem);
+}
+
 /* --- Clases base -------------------------------------------------------- */
 
 .display {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.92;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
 }
 
+/* Palabra de acento: la misma serifa en cursiva fina (el nombre de clase se conserva). */
 .serif-em,
 .split .sw-em {
   font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 300;
+  letter-spacing: -0.01em;
   color: var(--mute);
 }
 
@@ -178,538 +190,35 @@ section[id] {
   background: var(--card);
 }
 
-.fx-h2 {
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-  font-weight: 900;
-  line-height: 1.1;
-  color: var(--ink);
-}
-
 /* --- Titulares por palabras ------------------------------------------- */
 
 .split .sw {
   display: inline-block;
-  overflow: hidden;
   vertical-align: top;
   padding: 0.04em 0 0.14em;
   margin: -0.04em 0 -0.14em;
 }
 
+/* Máscara solo mientras se anima la entrada (SplitHeading la quita al terminar);
+   con holgura lateral y baja para no cortar «q», «j», «g» ni la cursiva. */
+.split[data-masked] .sw {
+  overflow: hidden;
+  padding: 0.04em 0.08em 0.24em;
+  margin: -0.04em -0.08em -0.24em;
+}
+
+.split .sw:has(> .sw-em) {
+  margin-left: 0.04em;
+}
+
+/* Con máscara, la palabra de acento compensa su padding igual que las demás; si no,
+   al quitar la máscara saltaba 0.08em a la izquierda. */
+.split[data-masked] .sw:has(> .sw-em) {
+  margin-left: calc(0.04em - 0.08em);
+}
+
 .split .sw-i {
   display: inline-block;
-}
-
-/* --- Pistas horizontales ---------------------------------------------- */
-
-.h-track {
-  position: relative;
-  display: flex;
-}
-
-.h-col {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.h-head {
-  width: min(26rem, 84vw);
-}
-
-.h-title {
-  margin-top: 1.2rem;
-  font-size: clamp(2.4rem, 4vw, 3.6rem);
-  font-weight: 900;
-  line-height: 1.05;
-  color: var(--ink);
-}
-
-.h-text {
-  margin-top: 1.2rem;
-  max-width: 24rem;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--mute);
-}
-
-.h-hint {
-  margin-top: 1.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--ink-2);
-}
-
-.h-divider {
-  width: min(18rem, 70vw);
-}
-
-.h-dots {
-  display: none;
-}
-
-@media (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
-  .h-head-compact {
-    display: none;
-  }
-
-  .h-section {
-    padding-block: 12vh;
-  }
-
-  .h-pin {
-    position: relative;
-    height: 100vh;
-    height: 100svh;
-    overflow: clip;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: var(--nav-h);
-  }
-
-  .h-track {
-    width: max-content;
-    align-items: center;
-    gap: 4vw;
-    padding: 0 6vw;
-  }
-
-  .h-section.is-static .h-hint {
-    display: none;
-  }
-
-  .h-divider {
-    height: 40vh;
-    padding-left: 2rem;
-    border-left: 1px solid var(--line);
-  }
-
-
-  .fcard.is-low {
-    margin-top: 14vh;
-  }
-
-  .fcard.is-high {
-    margin-bottom: 14vh;
-  }
-}
-
-@media (max-width: 1100px), (prefers-reduced-motion: reduce) {
-  .h-section {
-    padding: 6rem 0 3rem;
-  }
-
-  .h-head-compact {
-    max-width: 80rem;
-    margin: 0 auto 1rem;
-    padding: 0 1.5rem;
-  }
-
-  .h-track .h-head {
-    display: none;
-  }
-
-  .h-track {
-    gap: 1.25rem;
-    padding: 0.25rem max(1.25rem, calc(50vw - min(41vw, 12rem))) 1.5rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .h-track::-webkit-scrollbar {
-    display: none;
-  }
-
-  .h-col {
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
-  }
-
-  /* La tarjeta del centro manda: el resto se encoge desde su propio centro. */
-  .h-col .fcard {
-    transform-origin: center center;
-    will-change: transform, opacity;
-  }
-
-  /* Puntos de posición: sustituyen a la barra de progreso del escritorio. */
-  .h-dots {
-    display: flex;
-    justify-content: center;
-    gap: 0;
-    margin-top: 0.25rem;
-  }
-
-  /* Zona táctil de 24 px; el punto visible es el pseudo-elemento. */
-  .h-dots button {
-    position: relative;
-    width: 1.5rem;
-    height: 1.5rem;
-    padding: 0;
-    border: 0;
-    background: none;
-  }
-
-  .h-dots button::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--faint);
-    transform: translate(-50%, -50%);
-    transition: background 0.3s, width 0.3s;
-  }
-
-  .h-dots button.is-active::after {
-    width: 1.4rem;
-    border-radius: 999px;
-    background: var(--ink);
-  }
-
-  /* La pista de uso desaparece en cuanto se desliza por primera vez. */
-  .h-hint {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: 1rem;
-    transition: opacity 0.5s;
-  }
-
-  .h-section.is-swiped .h-hint {
-    opacity: 0;
-  }
-}
-
-/* --- Tarjetas fcard ---------------------------------------------------- */
-
-.fcard {
-  width: clamp(17rem, 22vw, 22rem);
-}
-
-.fcard.is-lg {
-  width: clamp(20rem, 32vw, 32rem);
-}
-
-.fcard-media {
-  position: relative;
-  display: block;
-  height: min(52vh, 27rem);
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 1.25rem;
-  border: 1px solid var(--line);
-  color: var(--ink);
-  box-shadow: var(--lift);
-  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.6s, border-color 0.6s;
-}
-
-.fcard-media:hover,
-.fcard-media:focus-visible {
-  transform: translateY(-6px);
-  border-color: var(--line-strong);
-  box-shadow: var(--lift);
-}
-
-.fcard-layer {
-  position: absolute;
-  inset: 0;
-}
-
-.fcard-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.15);
-}
-
-.fcard-base {
-  z-index: 1;
-  background: linear-gradient(160deg, var(--b0), var(--b1));
-}
-
-/* Capturas (webs, certificados): se ven enteras, sin zoom ni parallax. */
-.fcard.is-shot {
-  width: clamp(24rem, 36vw, 38rem);
-}
-
-.is-shot .fcard-media {
-  height: auto;
-  aspect-ratio: 16 / 10;
-}
-
-.is-shot .fcard-img {
-  object-position: top;
-  transform: none;
-}
-
-/* Con imagen, la capa base pasa a ser un velo para que el texto se lea. */
-.has-image .fcard-base {
-  background: linear-gradient(180deg, rgba(13, 13, 13, 0.05) 25%, rgba(13, 13, 13, 0.92));
-}
-
-/* Tarjeta limpia: sin texto encima, la captura se ve casi sin velo. */
-.is-plain .has-image .fcard-base {
-  background: linear-gradient(180deg, rgba(13, 13, 13, 0) 60%, rgba(13, 13, 13, 0.35));
-}
-
-.fcard-art {
-  position: absolute;
-  inset: 12% 8% 34%;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.5s, transform 0.6s;
-}
-
-.fcard-art svg {
-  width: 100%;
-  height: 100%;
-}
-
-.fcard-logo {
-  max-width: 48%;
-  max-height: 80%;
-  padding: 0.75rem;
-  object-fit: contain;
-  border-radius: 1rem;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-
-.fcard-reveal {
-  z-index: 2;
-  background: linear-gradient(160deg, var(--r0), var(--r1));
-  clip-path: inset(100% 0 0 0);
-  transition: clip-path 0.75s cubic-bezier(0.77, 0, 0.18, 1);
-}
-
-.has-image .fcard-reveal {
-  background: linear-gradient(160deg, rgba(13, 13, 13, 0.94), rgba(13, 13, 13, 0.98));
-}
-
-.fcard.is-open .fcard-reveal {
-  clip-path: inset(0 0 0 0);
-}
-
-.fcard.is-open .fcard-art {
-  opacity: 0.12;
-  transform: scale(0.94);
-}
-
-.fcard-reveal-body {
-  position: absolute;
-  top: 3.4rem;
-  left: 1.5rem;
-  right: 1.5rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 7;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.92);
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s 0.2s, transform 0.5s 0.2s;
-}
-
-.fcard.is-open .fcard-reveal-body {
-  opacity: 1;
-  transform: none;
-}
-
-.fcard-sheen {
-  position: absolute;
-  top: -20%;
-  bottom: -20%;
-  left: 0;
-  width: 45%;
-  z-index: 3;
-  pointer-events: none;
-  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.1) 50%, transparent 80%);
-  transform: translateX(-120%);
-}
-
-.fcard-glow {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(13, 13, 13, 0.06), transparent 45%);
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-
-.fcard-media:hover .fcard-glow {
-  opacity: 1;
-}
-
-/* Tarjeta solo informativa: sin efectos al pasar el ratón. */
-.fcard.is-inert .fcard-media:hover {
-  transform: none;
-  border-color: var(--line);
-  box-shadow: var(--lift);
-}
-
-.fcard.is-inert .fcard-media:hover .fcard-glow {
-  opacity: 0;
-}
-
-.fcard.is-inert .fcard-media:hover .fcard-art {
-  opacity: 1;
-  transform: none;
-}
-
-.fcard.is-inert .fcard-reveal {
-  display: none;
-}
-
-.fcard-plus {
-  position: absolute;
-  top: 1rem;
-  right: 1.2rem;
-  z-index: 4;
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  font-size: 1.1rem;
-  line-height: 1;
-  color: var(--ink);
-  transition: transform 0.5s, background 0.3s, border-color 0.3s;
-}
-
-button.fcard-plus {
-  cursor: pointer;
-}
-
-button.fcard-plus:hover,
-button.fcard-plus:focus-visible {
-  background: rgba(13, 13, 13, 0.06);
-}
-
-.has-image .fcard-plus {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-.has-image button.fcard-plus:hover,
-.has-image button.fcard-plus:focus-visible {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.fcard.is-open .fcard-plus {
-  transform: rotate(135deg);
-  background: rgba(255, 255, 255, 0.15);
-  border-color: transparent;
-  color: var(--paper);
-}
-
-.fcard-inner {
-  position: absolute;
-  left: 1.5rem;
-  right: 1.5rem;
-  bottom: 1.4rem;
-  z-index: 4;
-}
-
-.fcard-inner .sub {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--mute);
-}
-
-.has-image .fcard-inner {
-  color: #fff;
-}
-
-.has-image .fcard-inner .sub {
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.fcard-inner .big {
-  margin-top: 0.4rem;
-  font-size: clamp(1.4rem, 2vw, 1.9rem);
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-.fcard-caption {
-  display: flex;
-  min-height: 2.75rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 0.9rem;
-  font-size: 0.82rem;
-  color: var(--mute);
-}
-
-.fcard-caption .t {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.fcard-caption a.is-link {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.fcard-caption a.is-link:hover,
-.fcard-caption a.is-link:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-@media (hover: none) {
-  /* Sin ratón, el destello fijo de hover no aporta nada. */
-  .fcard-glow {
-    display: none;
-  }
-}
-
-@media (max-width: 1100px), (prefers-reduced-motion: reduce) {
-  .fcard,
-  .fcard.is-lg,
-  .fcard.is-shot {
-    width: min(82vw, 24rem);
-  }
-
-  .is-shot .fcard-media {
-    height: auto;
-  }
-
-  .fcard-media {
-    height: 22rem;
-  }
-}
-
-@media (max-width: 1100px) and (prefers-reduced-motion: no-preference) {
-  .fcard-media:hover .fcard-sheen {
-    animation: fcard-sheen 1.1s ease-out;
-  }
-}
-
-@keyframes fcard-sheen {
-  from {
-    transform: translateX(-120%);
-  }
-  to {
-    transform: translateX(260%);
-  }
 }
 
 /* --- Experiencia (story) ---------------------------------------------- */
@@ -720,9 +229,9 @@ button.fcard-plus:focus-visible {
 }
 
 .story-stage {
-  max-width: 80rem;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 7rem 1.5rem 4rem;
+  padding: 7rem var(--gutter) 4rem;
 }
 
 .story-head {
@@ -750,37 +259,23 @@ button.fcard-plus:focus-visible {
   box-shadow: inset 0 0 0 1px var(--line), var(--lift);
 }
 
+/* Logotipo transparente y recortado, sin caja: misma altura para todas las empresas. */
 .story-logo {
-  width: 4.5rem;
-  height: 4.5rem;
-  overflow: hidden;
-  border-radius: 1rem;
-}
-
-.story-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Wordmark pequeño sobre mucho blanco: se amplía dentro de la caja cuadrada. */
-.story-logo.is-wordmark img {
+  display: block;
+  width: auto;
+  height: 2.1rem;
+  max-width: 12rem;
   object-fit: contain;
-  transform: scale(1.12);
 }
 
 .story-meta h3 {
   margin-top: 1.2rem;
   font-size: clamp(1.6rem, 2.6vw, 2.5rem);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   color: var(--ink);
-}
-
-.story-company {
-  margin-top: 0.5rem;
-  font-weight: 600;
-  color: var(--mute);
 }
 
 .mono-line {
@@ -794,17 +289,89 @@ button.fcard-plus:focus-visible {
   color: var(--mute);
 }
 
+.story-where {
+  margin-top: 0.7rem;
+  font: 400 0.78rem/1.4 var(--font-mono);
+  color: var(--mute);
+}
+
+.story-groups {
+  display: grid;
+  align-content: center;
+}
+
+/* Un bloque por proyecto, separados por una línea fina. */
+.story-group {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.story-group:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.story-group:last-child {
+  padding-bottom: 0;
+}
+
+.story-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.story-group h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.story-group h4 span {
+  font: 500 0.68rem/1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* Cifras clave como etiquetas en tinta: lo primero que se lee del bloque. */
+.story-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.story-metrics li {
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 0.7rem/1 var(--font-mono);
+  white-space: nowrap;
+}
+
 .story-points {
   display: grid;
-  gap: 0.8rem;
+  gap: 0.4rem;
   list-style: none;
 }
 
 .story-points li {
   position: relative;
-  padding-left: 1.4rem;
+  padding-left: 1.1rem;
   font-size: 0.92rem;
-  line-height: 1.6;
+  line-height: 1.5;
   color: var(--ink-2);
 }
 
@@ -813,15 +380,17 @@ button.fcard-plus:focus-visible {
   color: var(--ink);
 }
 
+/* Borde y no fondo: el borde se ajusta a píxel entero y todos los guiones salen
+   igual de finos (con height: 1px a 0.68em algunos caían entre dos filas y
+   parecían en negrita). */
 .story-points li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.72em;
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 50%;
-  background: var(--ink);
+  top: 0.68em;
+  width: 0.4rem;
+  height: 0;
+  border-top: 1px solid var(--ink);
 }
 
 .story-rail {
@@ -834,7 +403,7 @@ button.fcard-plus:focus-visible {
     flex-direction: column;
     height: 100vh;
     height: 100svh;
-    padding: calc(var(--nav-h) + 1.5rem) 4rem 2rem;
+    padding: calc(var(--nav-h) + 1.5rem) var(--gutter) 2rem;
   }
 
   .story-head {
@@ -860,13 +429,38 @@ button.fcard-plus:focus-visible {
     padding: 1.5rem 3rem;
   }
 
+  .story-panel {
+    overflow: hidden;
+  }
+
+  .story-logo {
+    height: 1.9rem;
+  }
+
+  .story-meta h3 {
+    margin-top: 0.9rem;
+    font-size: clamp(1.4rem, 3.4vh, 2rem);
+  }
+
+  .story-group {
+    padding: clamp(0.6rem, 1.6vh, 1.1rem) 0;
+  }
+
+  .story-group-head {
+    margin-bottom: 0.4rem;
+  }
+
+  .story-group h4 {
+    font-size: clamp(1.05rem, 2.4vh, 1.3rem);
+  }
+
   .story-points {
-    gap: 0.6rem;
+    gap: 0.25rem;
   }
 
   .story-points li {
-    font-size: 0.88rem;
-    line-height: 1.5;
+    font-size: clamp(0.8rem, 1.8vh, 0.9rem);
+    line-height: 1.45;
   }
 
   .story-rail {
@@ -912,7 +506,7 @@ button.fcard-plus:focus-visible {
 
 /* Cabecera común de sección: etiqueta numerada + título grande. */
 .sec-head {
-  max-width: var(--maxw);
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
   margin: 0 auto;
   padding: var(--pad-y) var(--gutter) 0;
 }
@@ -996,6 +590,142 @@ button.fcard-plus:focus-visible {
 
 .cf-art svg {
   height: 100%;
+}
+
+/* --- Skills · dibujos animados ------------------------------------------
+   Bucles suaves solo en la tarjeta del centro (las de los lados quedan quietas).
+   Sin reduced-motion no se anima nada. */
+.sa :where(.sa-pulse, .sa-packet, .sa-bracket-l, .sa-bracket-r) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sa-loop {
+  stroke-dasharray: 16 84;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cf-card.is-active .sa-pulse {
+    animation: sa-pulse 1.8s var(--ease) infinite;
+  }
+
+  .cf-card.is-active .sa-flow {
+    stroke-dasharray: 3 4;
+    animation: sa-flow 0.9s linear infinite;
+  }
+
+  .cf-card.is-active .sa-dash {
+    animation: sa-dash 1.1s linear infinite;
+  }
+
+  .cf-card.is-active .sa-packet {
+    animation: sa-packet 1.5s ease-in-out infinite alternate;
+  }
+
+  .cf-card.is-active .sa-edge {
+    animation: sa-edge 1.8s ease-in-out infinite;
+  }
+
+  .cf-card.is-active .sa-loop {
+    animation: sa-loop 2.6s linear infinite;
+  }
+
+  .cf-card.is-active .sa-slash {
+    stroke-dasharray: 1;
+    animation: sa-draw 2.4s var(--ease) infinite;
+  }
+
+  .cf-card.is-active .sa-bracket-l {
+    animation: sa-nudge-l 2.4s var(--ease) infinite;
+  }
+
+  .cf-card.is-active .sa-bracket-r {
+    animation: sa-nudge-r 2.4s var(--ease) infinite;
+  }
+}
+
+@keyframes sa-pulse {
+  0%,
+  60%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.3);
+  }
+}
+
+@keyframes sa-flow {
+  to {
+    stroke-dashoffset: -7;
+  }
+}
+
+@keyframes sa-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes sa-packet {
+  from {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: translateX(7px);
+  }
+}
+
+@keyframes sa-edge {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes sa-loop {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes sa-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  35%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes sa-nudge-l {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  35%,
+  80% {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes sa-nudge-r {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  35%,
+  80% {
+    transform: translateX(4px);
+  }
 }
 
 .cf-name {
@@ -1281,19 +1011,46 @@ button.fcard-plus:focus-visible {
   position: fixed;
   z-index: 21;
   top: 16px;
-  left: var(--gutter);
+  left: max(0.75rem, calc(var(--gutter) - 0.75rem));
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--ink);
   color: var(--paper);
   transition: transform 0.5s var(--ease);
 }
 
 .nav-mark:hover {
   transform: scale(1.06);
+}
+
+/* Pirueta: al pasar el ratón el monograma da una vuelta completa sobre su eje con un
+   pequeño rebote al final; al salir deshace el giro. El hover se escucha en el enlace,
+   que NO gira: si girase él, al estrecharse por la perspectiva el puntero salía del
+   borde, el giro se deshacía y volvía a entrar (se quedaba girando sin parar). */
+.nav-mark-face {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nav-mark:hover {
+    transform: none;
+  }
+
+  .nav-mark-face {
+    transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .nav-mark:hover .nav-mark-face {
+    transform: perspective(240px) rotateY(360deg) scale(1.08);
+    transition: transform 0.95s cubic-bezier(0.34, 1.45, 0.64, 1);
+  }
 }
 
 .nav-mark svg {
@@ -1316,6 +1073,25 @@ button.fcard-plus:focus-visible {
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   box-shadow: inset 0 0 0 1px var(--line);
+  transition: background-color 0.35s var(--ease), box-shadow 0.35s var(--ease),
+    -webkit-backdrop-filter 0.35s var(--ease), backdrop-filter 0.35s var(--ease);
+}
+
+/* Arriba del todo la píldora se funde con el color del hero; al bajar vuelve el blanco. */
+header.is-top .nav-pill {
+  background: transparent;
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  box-shadow: inset 0 0 0 1px transparent;
+}
+
+header.is-top .nav-lang {
+  border-left-color: transparent;
+}
+
+/* Con el menú móvil abierto la píldora recupera su fondo. */
+header.is-top .nav-menu[aria-expanded="true"] {
+  background: var(--ink);
 }
 
 .nav-pill ul {
@@ -1352,6 +1128,7 @@ button.fcard-plus:focus-visible {
   margin-left: 0.25rem;
   padding: 0 0.85rem 0 0.7rem;
   border-left: 1px solid var(--line);
+  transition: border-color 0.35s var(--ease);
   font: 500 0.72rem/1 var(--font-mono);
   letter-spacing: 0.08em;
   color: var(--faint);
@@ -1483,12 +1260,15 @@ button.fcard-plus:focus-visible {
 
 /* --- Skills en táctil: iconos 2D y carrusel de categorías --------------- */
 
+/* overflow-x:auto también recorta en vertical: se deja holgura arriba/abajo y a los
+   lados (y se compensa con margen negativo) para que el chip que sube, se inclina y
+   proyecta sombra en el hover no se corte. */
 .tech-row {
   display: flex;
   justify-content: safe center;
   gap: 1rem;
-  margin-top: 2.5rem;
-  padding-bottom: 0.5rem;
+  margin: calc(2.5rem - 18px) -14px -26px;
+  padding: 18px 14px 26px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -1518,6 +1298,71 @@ button.fcard-plus:focus-visible {
   width: 2.6rem;
   height: 2.6rem;
   object-fit: contain;
+}
+
+/* --- Demo de anonimización: salida oscura tipo terminal ------------------- */
+
+/* Salida clara (antes negra: las etiquetas de color apenas se distinguían). Se
+   separa de la entrada blanca por el fondo crema y el borde marcado. */
+.ner-out {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1rem 1.1rem 1.1rem;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink);
+}
+
+.ner-out-label {
+  font: 500 0.62rem/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: var(--mute);
+}
+
+.ner-out p {
+  font: 400 0.9rem/1.9 var(--font-mono);
+}
+
+/* Entidad: fondo tintado suave, borde del mismo tono y texto oscurecido (≥ 4.5:1). */
+.ner-ent {
+  padding: 0.12rem 0.35rem;
+  margin: 0 0.1rem;
+  border-radius: 0.3rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--ent) 13%, white);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ent) 40%, white);
+  color: color-mix(in srgb, var(--ent) 80%, black);
+}
+
+/* Al pasar el ratón el cuadrado sube y se inclina, el icono rebota y el resto se atenúa. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tech-chip {
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s, opacity 0.4s;
+  }
+
+  .tech-chip img {
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .tech-chip:hover {
+    transform: translateY(-8px) rotate(-3deg);
+    border-color: var(--ink);
+    box-shadow: var(--lift);
+  }
+
+  .tech-chip:nth-child(even):hover {
+    transform: translateY(-8px) rotate(3deg);
+  }
+
+  .tech-chip:hover img {
+    transform: scale(1.2) rotate(-8deg);
+  }
+
+  .tech-row:has(.tech-chip:hover) .tech-chip:not(:hover) {
+    opacity: 0.5;
+  }
 }
 
 .sk-carousel {
@@ -1568,19 +1413,27 @@ button.fcard-plus:focus-visible {
 
 /* --- Hero ---------------------------------------------------------------- */
 
-/* z-index:0 + fondo propio: es el contexto de apilamiento contra el que se
-   mezcla el vídeo con mix-blend-mode: multiply (el blanco del vídeo desaparece
-   sobre el hueso). Si este fondo falta, el vídeo se ve como un rectángulo blanco. */
+/* z-index:0 + fondo propio: contexto de apilamiento para el NOEL de contorno (z-index:-1). */
 .hero {
   position: relative;
   z-index: 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
+  column-gap: clamp(2rem, 6vw, 7rem);
   min-height: 100vh;
   min-height: 100svh;
   padding: var(--nav-h) var(--gutter) 4rem;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
   background: var(--paper);
   overflow: clip;
+}
+
+/* Contenido a la anchura del resto de secciones (la sección ocupa todo el ancho). */
+@media (min-width: 1101px) {
+  .hero {
+    padding-inline: max(var(--gutter), calc((100% - var(--maxw)) / 2));
+  }
 }
 
 /* Hasta que cargan las tipografías no se pinta (el salto de fuente movía el contenido). */
@@ -1588,53 +1441,50 @@ button.fcard-plus:focus-visible {
   visibility: hidden;
 }
 
+.hero-visual {
+  --card-w: clamp(280px, 24vw, 360px);
+  position: relative;
+  z-index: 2;
+  justify-self: center;
+}
+
+.hero-visual .idc {
+  width: var(--card-w);
+}
+
+/* NOEL de pie sobre el canto izquierdo de la tarjeta, como si ese borde fuera el suelo:
+   vertical-rl + 180° hace que se lea de abajo arriba con la base de las letras hacia
+   la tarjeta. Solo contorno, para no competir con el título. Va dentro de .hero-visual,
+   así que se mueve con la tarjeta (parallax). Su largo ≈ el alto de la tarjeta
+   (alto = ancho × 7/5; NOEL mide ≈ 2.6em). */
 .hero-name {
   position: absolute;
-  left: 50%;
-  bottom: 18%;
-  z-index: -1;
-  transform: translateX(-50%);
-  font: 800 clamp(7rem, 23vw, 22rem) / 0.8 var(--font-sans);
+  top: 0;
+  bottom: 0;
+  /* Fuera de las marcas de esquina (que sobresalen 10px). */
+  right: calc(100% + 1rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 800 calc(var(--card-w) * 0.54) / 0.74 var(--font-sans);
   letter-spacing: -0.06em;
   white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1.2px rgba(13, 13, 13, 0.16);
+  /* Trazo doble pintado ANTES que el relleno (del color del fondo): el relleno tapa la
+     mitad interior del trazo y las líneas de los contornos solapados de la fuente (la
+     diagonal que se veía dentro de la «N»). Queda un contorno limpio de 1.5px. */
+  color: var(--paper);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
   pointer-events: none;
   user-select: none;
-}
-
-.hero-stage {
-  position: absolute;
-  inset: 0 0 -8% 0;
-  display: grid;
-  place-items: end center;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.8s ease 0.3s;
-}
-
-.hero.is-ready .hero-stage {
-  opacity: 1;
-}
-
-.hero-video {
-  display: block;
-  height: min(92svh, 980px);
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }
 
 .hero-copy {
   position: relative;
   z-index: 2;
   max-width: 34rem;
-}
-
-.hero-label {
-  margin-bottom: 1.6rem;
 }
 
 .hero-title {
@@ -1652,6 +1502,105 @@ button.fcard-plus:focus-visible {
   line-height: 0.95;
 }
 
+/* Fondo de puntos (HeroField): detrás de todo, aparece con la entrada del hero. */
+.hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease) 0.5s;
+}
+
+.hero.is-ready .hero-field {
+  opacity: 1;
+}
+
+/* Título tokenizado: cada token se recuadra y enseña su id encima. */
+.hero-title {
+  position: relative;
+  width: fit-content;
+  cursor: default;
+}
+
+.tok {
+  position: relative;
+  display: inline-block;
+  border-radius: 0.08em;
+  transition: background-color 0.35s, box-shadow 0.35s, margin 0.35s var(--ease);
+}
+
+.tok-id {
+  position: absolute;
+  left: 0.1em;
+  top: 0;
+  font: 500 0.72rem/1 var(--font-mono);
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-60%);
+  transition: opacity 0.3s, transform 0.3s var(--ease);
+  pointer-events: none;
+}
+
+/* La segunda línea lleva los ids debajo: encima chocarían con las cajas de la primera. */
+.hero-line.serif-em .tok-id {
+  top: auto;
+  bottom: 0;
+  transform: translateY(60%);
+}
+
+/* Resumen a la derecha de la segunda línea (debajo no cabe: está el subtítulo). */
+.hero-tokens {
+  position: absolute;
+  bottom: 1.1rem;
+  left: calc(100% + 1rem);
+  padding: 0.3rem 0.4rem;
+  border-radius: 4px;
+  background: var(--paper);
+  font: 500 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--mute);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.hero-title.is-tok .tok {
+  margin-inline: 0.035em;
+  box-shadow: inset 0 -0.05em 0 rgba(13, 13, 13, 0.55);
+  transition-delay: calc(var(--k) * 45ms);
+}
+
+/* Opacos (tonos del papel) para que los puntos del fondo no se vean a través. */
+.hero-title.is-tok .tok:nth-child(odd) {
+  background-color: #e5e2dc;
+}
+
+.hero-title.is-tok .tok:nth-child(even) {
+  background-color: #d8d5ce;
+}
+
+.hero-title.is-tok .tok-id {
+  opacity: 1;
+  transform: translateY(-115%);
+  transition-delay: calc(var(--k) * 45ms);
+}
+
+.hero-title.is-tok .hero-line.serif-em .tok-id {
+  transform: translateY(125%);
+}
+
+/* Solo tras la entrada: durante la intro el título aún es invisible. */
+.hero.is-ready .hero-title.is-tok .hero-tokens {
+  opacity: 1;
+}
+
 .hero-role {
   margin-top: 1.4rem;
   font-size: clamp(1.05rem, 1.4vw, 1.35rem);
@@ -1664,49 +1613,6 @@ button.fcard-plus:focus-visible {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 2rem;
-}
-
-.hero-scroll {
-  position: absolute;
-  z-index: 2;
-  right: var(--gutter);
-  bottom: 2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  font: 500 0.72rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  color: var(--mute);
-}
-
-.hero-scroll i {
-  position: relative;
-  display: block;
-  width: 1px;
-  height: 2.6rem;
-  overflow: hidden;
-  background: var(--line-strong);
-}
-
-.hero-scroll i::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--ink);
-  transform: translateY(-100%);
-  animation: hero-scroll 2.2s var(--ease) infinite;
-}
-
-@keyframes hero-scroll {
-  0% {
-    transform: translateY(-100%);
-  }
-  60% {
-    transform: none;
-  }
-  100% {
-    transform: translateY(100%);
-  }
 }
 
 /* Entrada escalonada: la activa la clase .is-ready cuando termina la intro. */
@@ -1722,11 +1628,24 @@ button.fcard-plus:focus-visible {
   transform: none;
 }
 
+/* La tarjeta entra con `translate` (no `transform`) para no frenar con la transición
+   el parallax de GSAP, que escribe `transform` en línea. */
+.hero .hero-visual[data-in] {
+  transform: none;
+  translate: 0 28px;
+  transition: opacity 0.9s var(--ease), translate 0.9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.hero.is-ready .hero-visual[data-in] {
+  translate: none;
+}
+
 @media (max-width: 1100px) {
   .hero {
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-content: start;
     padding: calc(var(--nav-h) + 1.5rem) var(--gutter) 0;
     text-align: center;
   }
@@ -1738,49 +1657,61 @@ button.fcard-plus:focus-visible {
     max-width: 36rem;
   }
 
-  .hero-label,
   .hero-cta {
     justify-content: center;
   }
 
-  .hero-stage {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    margin-top: 1.5rem;
-  }
-
-  .hero-video {
-    height: 62svh;
-  }
-
-  .hero-name {
-    bottom: 8%;
-    font-size: 30vw;
-  }
-
-  .hero-scroll {
+  /* En una columna no queda sitio a la derecha del título. */
+  .hero-tokens {
     display: none;
   }
+
+  .hero-visual {
+    --card-w: min(78vw, 300px);
+    width: var(--card-w);
+    /* Hueco para NOEL, que en una columna va tumbado bajo la tarjeta. */
+    margin: 2.5rem auto calc(2.5rem + 22vw);
+  }
+
+  .hero-visual .idc {
+    width: 100%;
+  }
+
+  /* En una columna no hay hueco a los lados: NOEL vuelve a horizontal, debajo. */
+  .hero-name {
+    top: calc(100% + 1.25rem);
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    display: block;
+    writing-mode: horizontal-tb;
+    transform: translateX(-50%);
+    font-size: 25vw;
+    line-height: 0.8;
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero [data-in],
-  .hero-stage {
+  .hero .hero-visual[data-in] {
     opacity: 1;
     transform: none;
+    translate: none;
     transition: none;
   }
 
-  .hero-scroll i::after {
-    animation: none;
-  }
 }
 
 /* --- Sobre mí ------------------------------------------------------------ */
 
+/* Menos aire abajo: Habilidades va pegada a Sobre mí (el hero ya deja más hueco arriba). */
 .about {
-  padding: var(--pad-y) var(--gutter);
+  padding: var(--pad-y) var(--gutter) calc(var(--pad-y) * 0.55);
+}
+
+#skills .sec-head {
+  padding-top: calc(var(--pad-y) * 0.7);
 }
 
 .about-inner {
@@ -1790,10 +1721,10 @@ button.fcard-plus:focus-visible {
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
+  grid-template-columns: 1fr minmax(0, 0.9fr) 1fr;
+  align-items: start;
   gap: clamp(2rem, 4vw, 4.5rem);
-  margin-top: 3rem;
+  margin-top: 2.5rem;
 }
 
 .about-title {
@@ -1813,11 +1744,65 @@ button.fcard-plus:focus-visible {
   color: var(--ink);
 }
 
-.about-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 2rem;
+/* Palabras del párrafo que se revelan con el scroll (ScrubText). */
+.scrub-w {
+  will-change: opacity, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrub-w {
+    will-change: auto;
+  }
+}
+
+
+.about-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.stat {
+  padding: 1.4rem 1rem 1.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stat:nth-child(even) {
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--line);
+}
+
+.stat-num {
+  font: 800 clamp(3.2rem, 5vw, 5.4rem) / 0.9 var(--font-sans);
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.stat-affix {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+.stat-label {
+  max-width: 16ch;
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--mute);
+}
+
+.about-block-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.3vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .about-facts {
@@ -1841,32 +1826,40 @@ button.fcard-plus:focus-visible {
 }
 
 .about-facts dd {
+  display: grid;
+  gap: 0.7rem;
   font-weight: 500;
   overflow-wrap: anywhere;
 }
 
-.about-mail {
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 0.2em;
+/* Una línea por dato (un idioma, un título…) con su detalle debajo en gris. */
+.about-fact-line {
+  display: grid;
+  gap: 0.15rem;
 }
 
-.about-quote {
-  margin-top: 2.5rem;
+.about-fact-main {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  line-height: 1.35;
+  color: var(--ink);
 }
 
-.about-quote-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 2.6vw, 2.8rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-
-.about-quote-lead {
-  margin-top: 1rem;
-  font-size: 0.95rem;
-  line-height: 1.6;
+.about-fact-sub {
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.35;
   color: var(--mute);
+}
+
+.about-right {
+  position: relative;
+}
+
+/* Las marcas rodean el bloque por fuera para no pisar el rótulo de arriba. */
+.about-right .cmarks {
+  --cm-inset: -14px;
 }
 
 @media (max-width: 1100px) {
@@ -1876,6 +1869,7 @@ button.fcard-plus:focus-visible {
   }
 
   .about-left,
+  .about-stats,
   .about-right {
     width: 100%;
     max-width: 38rem;
@@ -1885,6 +1879,7 @@ button.fcard-plus:focus-visible {
 /* --- Tarjeta de identificación (se voltea con CSS 3D) ---------------------- */
 
 .idc {
+  position: relative;
   width: min(100%, 320px);
   perspective: 1400px;
 }
@@ -1930,18 +1925,24 @@ button.fcard-plus:focus-visible {
   letter-spacing: 0.16em;
 }
 
+.idc-photo-wrap {
+  position: relative;
+  width: 50%;
+  margin: 0.9rem auto 0;
+}
+
 .idc-photo {
-  width: 58%;
+  display: block;
+  width: 100%;
   aspect-ratio: 19 / 23;
   height: auto;
-  margin: 1.1rem auto 0;
   border-radius: 14px;
   object-fit: cover;
   box-shadow: 0 0 0 1px var(--line);
 }
 
 .idc-name {
-  margin-top: 0.9rem;
+  margin-top: 0.75rem;
   padding: 0 1.1rem;
   text-align: center;
   font-size: 1.25rem;
@@ -1959,8 +1960,8 @@ button.fcard-plus:focus-visible {
 
 .idc-rows {
   display: grid;
-  gap: 0.5rem;
-  margin: 1rem 1.1rem 0;
+  gap: 0.4rem;
+  margin: 0.8rem 1.1rem 0;
   font: 500 0.66rem/1.2 var(--font-mono);
 }
 
@@ -1979,24 +1980,10 @@ button.fcard-plus:focus-visible {
   text-align: right;
 }
 
-.idc-stamp {
-  position: absolute;
-  right: 0.9rem;
-  bottom: 3rem;
-  width: 3.2rem;
-  height: 3.2rem;
-  border-radius: 50%;
-  opacity: 0.7;
-  transform: rotate(-14deg);
-  box-shadow:
-    inset 0 0 0 1.5px var(--faint),
-    inset 0 0 0 5px var(--card),
-    inset 0 0 0 6px var(--faint);
-}
-
 .idc-barcode {
-  height: 1.5rem;
-  margin: auto 1.1rem 1.1rem;
+  flex: none;
+  height: 1.2rem;
+  margin: auto 1.1rem 1rem;
   background: repeating-linear-gradient(
     90deg,
     var(--ink) 0 2px,
@@ -2009,54 +1996,159 @@ button.fcard-plus:focus-visible {
 }
 
 .idc-back-title {
-  margin: 1.4rem 1.1rem 0;
-  font-size: 1.7rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.idc-list {
-  display: grid;
-  gap: 0.7rem;
-  margin: 1.2rem 1.1rem 0;
-  list-style: none;
-  font-size: 0.92rem;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.idc-list li {
-  position: relative;
-  padding-left: 1.2rem;
-}
-
-.idc-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.45em;
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--ink);
-}
-
-.idc-tagline {
-  margin: auto 1.1rem 1.3rem;
+  margin: 1.6rem 1.1rem 0;
   font-family: var(--font-serif);
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.idc-back-title em {
   font-style: italic;
-  font-size: 1.35rem;
-  line-height: 1.1;
   color: var(--mute);
 }
 
-.idc-hint {
-  margin-top: 1.1rem;
-  text-align: center;
-  font: 500 0.64rem/1 var(--font-mono);
+.idc-label {
+  margin: 1.9rem 1.1rem 0;
+  font: 500 0.62rem/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: var(--mute);
+}
+
+.idc-stack {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.6rem 1.1rem 0;
+}
+
+.idc-stack-row {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.idc-stack-label {
+  font: 500 0.58rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   color: var(--mute);
+}
+
+.idc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  list-style: none;
+}
+
+.idc-chips li {
+  padding: 0.34rem 0.55rem;
+  border-radius: 999px;
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: 500 0.64rem/1 var(--font-mono);
+  white-space: nowrap;
+}
+
+.idc-now {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.75rem 1.1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.idc-now i,
+.live-dot {
+  position: relative;
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #2f9e5b;
+  box-shadow: 0 0 0 3px rgba(47, 158, 91, 0.2);
+}
+
+/* «En directo»: el punto late y suelta una onda que se expande y se apaga. */
+@media (prefers-reduced-motion: no-preference) {
+  .idc-now i,
+  .live-dot {
+    animation: live-beat 1.4s ease-in-out infinite;
+  }
+
+  .idc-now i::after,
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #2f9e5b;
+    animation: live-ring 1.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+  }
+}
+
+@keyframes live-beat {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.8);
+    opacity: 0.65;
+  }
+}
+
+@keyframes live-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* Cinta continua en el pie del reverso (como una cinta de aviso). */
+.idc-tape {
+  height: 2.2rem;
+  margin: auto 0 1.2rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.idc-tape-track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  animation: idc-tape 16s linear infinite;
+}
+
+.idc-tape-track span {
+  flex: none;
+  padding-right: 1.2rem;
+  font: 500 0.66rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+/* Solo corre cuando la tarjeta está girada y se ve el reverso. */
+.idc-in:not(.is-flipped) .idc-tape-track {
+  animation-play-state: paused;
+}
+
+@keyframes idc-tape {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .idc-in:focus-visible {
@@ -2065,6 +2157,10 @@ button.fcard-plus:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .idc-tape-track {
+    animation: none;
+  }
+
   .idc-in {
     transform: none !important;
     transition: none;
@@ -2092,29 +2188,94 @@ button.fcard-plus:focus-visible {
   }
 }
 
+/* --- Marcas de esquina (visor) -------------------------------------------- */
+
+.cmarks {
+  position: absolute;
+  inset: var(--cm-inset, 10px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cmarks i {
+  position: absolute;
+  width: var(--cm-size, 12px);
+  height: var(--cm-size, 12px);
+  border: 0 solid var(--cm-color, var(--ink));
+  opacity: 0.55;
+  transition: transform 0.5s var(--ease), opacity 0.5s var(--ease);
+}
+
+.cmarks i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.cmarks i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.cmarks i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.cmarks i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* Al pasar el ratón se abren 4px hacia fuera, como si el visor enfocara. */
+@media (hover: hover) {
+  :where(.idc, .pa-panel, .about-right):hover .cmarks i:nth-child(n) {
+    opacity: 1;
+  }
+
+  :where(.idc, .pa-panel, .about-right):hover .cmarks i:nth-child(1) {
+    transform: translate(-4px, -4px);
+  }
+
+  :where(.idc, .pa-panel, .about-right):hover .cmarks i:nth-child(2) {
+    transform: translate(4px, -4px);
+  }
+
+  :where(.idc, .pa-panel, .about-right):hover .cmarks i:nth-child(3) {
+    transform: translate(-4px, 4px);
+  }
+
+  :where(.idc, .pa-panel, .about-right):hover .cmarks i:nth-child(4) {
+    transform: translate(4px, 4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmarks i {
+    transition: none;
+  }
+}
+
+/* En la tarjeta de identificación las marcas rodean la tarjeta por fuera. */
+.idc .cmarks {
+  inset: -10px;
+}
+
 /* --- Proyectos: acordeón "Things I've built" ------------------------------ */
 
 .projects {
   padding-bottom: var(--pad-y);
 }
 
-.pa-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 3rem;
-}
-
-.pa-lead {
-  max-width: 24rem;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--mute);
-}
-
 .pa-wrap {
-  max-width: var(--maxw);
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
   margin: 3rem auto 0;
   padding: 0 var(--gutter);
 }
@@ -2376,15 +2537,6 @@ button.fcard-plus:focus-visible {
 .pa-art svg {
   width: 100%;
   height: 100%;
-}
-
-.pa-tag {
-  position: absolute;
-  right: 0.9rem;
-  bottom: 0.7rem;
-  font: 500 0.6rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  color: var(--mute);
 }
 
 /* Animaciones de las ilustraciones: se lanzan al abrirse la tarjeta. Sin
@@ -2737,13 +2889,6 @@ button.fcard-plus:focus-visible {
   gap: 1.5rem 3rem;
 }
 
-.webs-blurb {
-  max-width: 30rem;
-  margin-top: 1.4rem;
-  line-height: 1.6;
-  color: rgba(244, 242, 238, 0.72);
-}
-
 .webs-monitor {
   font: 500 0.72rem/1.8 var(--font-mono);
   letter-spacing: 0.1em;
@@ -2767,16 +2912,6 @@ button.fcard-plus:focus-visible {
   }
 }
 
-@keyframes cam-led {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.25;
-  }
-}
-
 .wall {
   --row-h: clamp(200px, 22vw, 300px);
   display: flex;
@@ -2795,7 +2930,6 @@ button.fcard-plus:focus-visible {
   border-radius: 14px;
   background: #000;
   color: #fff;
-  filter: saturate(0.7) contrast(1.1);
   transition: transform 0.5s var(--ease), filter 0.4s;
 }
 
@@ -2823,13 +2957,6 @@ button.fcard-plus:focus-visible {
   z-index: 1;
   pointer-events: none;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-}
-
-.cam-scan {
-  inset: 0;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
-  text-shadow: none;
-  transition: opacity 0.4s;
 }
 
 .cam-rec {
@@ -2879,16 +3006,6 @@ button.fcard-plus:focus-visible {
   letter-spacing: 0.06em;
 }
 
-.cam-led {
-  bottom: 0.75rem;
-  right: 0.85rem;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--led);
-  animation: cam-led 3s ease-in-out infinite;
-}
-
 .cam-cta {
   top: 50%;
   left: 50%;
@@ -2903,16 +3020,11 @@ button.fcard-plus:focus-visible {
   transition: opacity 0.4s, transform 0.4s var(--ease);
 }
 
-/* Bajo el cursor o el foco: se amplía, se ve nítido y aparece el CTA; los
+/* Bajo el cursor o el foco: se amplía y aparece el CTA; los
    hermanos se atenúan (clases puestas por React, sin depender de :has). */
 .cam.is-active {
   z-index: 2;
   transform: scale(1.08);
-  filter: none;
-}
-
-.cam.is-active .cam-scan {
-  opacity: 0;
 }
 
 .cam.is-active .cam-cta {
@@ -2958,13 +3070,142 @@ button.fcard-plus:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .webs-dot,
-  .cam-rec i,
-  .cam-led {
+  .cam-rec i {
     animation: none;
   }
 
   .cam {
     transition: none;
+  }
+}
+
+/* --- Formación: expediente en filas ---------------------------------------- */
+
+.formacion {
+  padding: var(--pad-y) var(--gutter);
+}
+
+.formacion-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+
+.formacion-title {
+  margin-top: 1.4rem;
+  font-size: clamp(2.6rem, 4.4vw, 4.6rem);
+}
+
+.exp-group {
+  margin-top: clamp(2.4rem, 4vw, 3.6rem);
+}
+
+.exp-group > h3 {
+  padding-bottom: 0.9rem;
+  font: 500 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  color: var(--mute);
+}
+
+.exp-list {
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+
+.exp-row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.8fr) 2rem;
+  align-items: baseline;
+  gap: 1.2rem;
+  padding: 1.35rem 0.8rem;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), padding 0.35s var(--ease);
+}
+
+.exp-year {
+  font: 500 0.8rem/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--mute);
+}
+
+.exp-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.exp-entity,
+.exp-detail {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.exp-detail {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.exp-arrow {
+  justify-self: end;
+  font-size: 1.1rem;
+  transition: transform 0.35s var(--ease);
+}
+
+a.exp-row:hover,
+a.exp-row:focus-visible {
+  padding-inline: 1.4rem;
+  background: var(--ink);
+  color: var(--paper);
+  outline-offset: -2px;
+}
+
+a.exp-row:hover .exp-year,
+a.exp-row:hover .exp-entity,
+a.exp-row:hover .exp-detail,
+a.exp-row:focus-visible .exp-year,
+a.exp-row:focus-visible .exp-entity,
+a.exp-row:focus-visible .exp-detail {
+  color: rgba(244, 242, 238, 0.72);
+}
+
+a.exp-row:hover .exp-arrow,
+a.exp-row:focus-visible .exp-arrow {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 800px) {
+  .exp-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 1rem;
+    padding: 1.1rem 0.4rem;
+  }
+
+  .exp-year {
+    grid-column: 1;
+  }
+
+  .exp-title {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .exp-entity {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .exp-detail {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .exp-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
   }
 }
 
@@ -2974,65 +3215,6 @@ button.fcard-plus:focus-visible {
   max-width: var(--maxw);
   margin: 0 auto;
   padding: 0 var(--gutter) var(--pad-y);
-}
-
-/* --- Idiomas ---------------------------------------------------------------- */
-
-.lang-title {
-  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-
-.lang-list {
-  margin-top: 1.5rem;
-  list-style: none;
-  border-top: 1px solid var(--line);
-}
-
-.lang-row {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(8rem, 1fr) minmax(8rem, 1.4fr) auto;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.1rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.lang-code {
-  font: 700 0.72rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
-}
-
-.lang-name {
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.lang-level {
-  font-size: 0.95rem;
-  color: var(--mute);
-}
-
-.lang-none {
-  font: 500 0.72rem/1 var(--font-mono);
-  letter-spacing: 0.08em;
-  color: var(--mute);
-}
-
-@media (max-width: 700px) {
-  .lang-row {
-    grid-template-columns: 3rem 1fr;
-    row-gap: 0.4rem;
-  }
-
-  .lang-level,
-  .lang-row .pill,
-  .lang-none {
-    grid-column: 2;
-    justify-self: start;
-  }
 }
 
 /* --- Contacto ------------------------------------------------------------- */
@@ -3069,12 +3251,19 @@ button.fcard-plus:focus-visible {
   }
 }
 
-.contact-direct {
+.contact-grid {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 2rem 4rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(3rem, 6vw, 4.5rem);
   margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+@media (min-width: 1101px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    align-items: start;
+    gap: 4rem;
+  }
 }
 
 .contact-mail-row {
@@ -3086,7 +3275,7 @@ button.fcard-plus:focus-visible {
 }
 
 .contact-mail {
-  font-size: clamp(1.3rem, 3vw, 2.6rem);
+  font-size: clamp(1.2rem, 2.6vw, 2.2rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
@@ -3114,7 +3303,32 @@ button.fcard-plus:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-top: 1.6rem;
+  margin-top: 1.8rem;
+  list-style: none;
+}
+
+/* Botón de red con su logo: el logo en tinta y, al pasar, la píldora se rellena. */
+.pill-social {
+  gap: 0.55rem;
+  padding: 0.6rem 1.05rem 0.6rem 0.9rem;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 0.35s var(--ease);
+}
+
+.pill-social svg {
+  flex: none;
+}
+
+.pill-social:hover,
+.pill-social:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pill-social:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* Sello giratorio: el texto circular gira, la flecha central no. */
@@ -3163,19 +3377,49 @@ button.fcard-plus:focus-visible {
   }
 }
 
-/* Formulario compacto: solo línea inferior */
+/* Formulario como tarjeta: campos en caja, cabecera y sello de pegatina. */
 .cform {
+  position: relative;
   display: grid;
-  gap: 1.8rem;
-  max-width: 44rem;
-  margin-top: clamp(3rem, 6vw, 5rem);
+  gap: 1.3rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border-radius: 1.5rem;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line-strong), var(--lift);
   scroll-margin-top: calc(var(--nav-h) + 2rem);
+}
+
+.cform-head h3 {
+  margin-top: 0.9rem;
+  padding-right: 6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.cform .seal {
+  position: absolute;
+  top: -2.6rem;
+  right: 1.2rem;
+  z-index: 3;
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: 50%;
+  background: var(--paper);
+  rotate: 8deg;
+}
+
+.cform .seal-core {
+  width: 3.4rem;
+  height: 3.4rem;
 }
 
 .cform-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.8rem;
+  gap: 1.3rem;
 }
 
 .cform label {
@@ -3192,19 +3436,21 @@ button.fcard-plus:focus-visible {
 .cform input,
 .cform textarea {
   width: 100%;
-  padding: 0.6rem 0;
-  border: 0;
-  border-bottom: 1px solid var(--line-strong);
-  border-radius: 0;
-  background: transparent;
-  font: 500 1.05rem/1.4 var(--font-sans);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  font: 500 1rem/1.4 var(--font-sans);
   color: var(--ink);
-  transition: border-color 0.3s;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
 }
 
 .cform input:focus,
 .cform textarea:focus {
-  border-bottom-color: var(--ink);
+  outline: none;
+  border-color: var(--ink);
+  background: var(--card);
+  box-shadow: 0 0 0 3px rgba(13, 13, 13, 0.08);
 }
 
 .cform textarea {
@@ -3216,7 +3462,7 @@ button.fcard-plus:focus-visible {
 }
 
 .cform-send {
-  justify-self: start;
+  justify-self: end;
 }
 
 .cform-send:disabled {
@@ -3225,14 +3471,6 @@ button.fcard-plus:focus-visible {
 }
 
 @media (max-width: 700px) {
-  .contact-direct {
-    grid-template-columns: 1fr;
-  }
-
-  .seal {
-    justify-self: start;
-  }
-
   .cform-row {
     grid-template-columns: 1fr;
   }
@@ -3286,41 +3524,7 @@ button.fcard-plus:focus-visible {
   }
 }
 
-/* --- Botón flotante de WhatsApp y toasts ------------------------------------ */
-
-.wa {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--paper);
-  box-shadow: var(--lift);
-  transition: transform 0.4s var(--ease), background 0.3s;
-}
-
-.wa:hover {
-  background: var(--ink-2);
-  transform: scale(1.06);
-}
-
-.wa-bubble {
-  position: absolute;
-  right: calc(100% + 12px);
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 0.5rem 0.95rem;
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--ink);
-  font-size: 0.85rem;
-  font-weight: 600;
-  white-space: nowrap;
-  box-shadow: var(--lift);
-}
+/* --- Toasts --------------------------------------------------------------- */
 
 .Toastify__toast {
   font-family: var(--font-sans);
@@ -3348,50 +3552,15 @@ button.fcard-plus:focus-visible {
 
 @media (max-width: 1100px), (prefers-reduced-motion: reduce) {
   /* Cabecera de cada pista */
-  .h-head-compact {
-    text-align: center;
-  }
 
-  .h-head-compact .eyebrow {
-    justify-content: center;
-  }
 
-  .h-head-compact .h-text,
-  .h-head-compact .h-hint {
-    margin-inline: auto;
-  }
 
-  .h-head-compact .h-text {
-    max-width: 34rem;
-    text-align: center;
-  }
 
-  .h-hint {
-    justify-content: center;
-  }
 
   /* Tarjetas */
-  .fcard-inner {
-    text-align: center;
-  }
 
-  .fcard-reveal-body {
-    max-width: 34rem;
-    margin-inline: auto;
-  }
 
-  .fcard-caption {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.2rem 0.6rem;
-    text-align: center;
-  }
 
-  .fcard-caption .y::before {
-    content: "·";
-    margin-right: 0.6rem;
-    color: var(--line);
-  }
 
   /* Experiencia: el panel no llega a los bordes en tablet. */
   .story-panel {
@@ -3431,13 +3600,4 @@ button.fcard-plus:focus-visible {
     justify-content: safe center;
   }
 
-  /* Separador de Certificados en Formación */
-  .h-divider {
-    align-items: center;
-    text-align: center;
-  }
-
-  .h-divider .eyebrow {
-    justify-content: center;
-  }
 }

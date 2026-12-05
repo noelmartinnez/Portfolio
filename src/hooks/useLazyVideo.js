@@ -6,20 +6,23 @@ const prefersStill = () =>
   Boolean(navigator.connection?.saveData);
 
 // Carga perezosa de un <video>: no pide nada hasta acercarse al viewport
-// (IntersectionObserver, 200 px de margen), lo pausa al salir de pantalla y
-// cuando la pestaña se oculta. Idempotente bajo StrictMode.
-export const useLazyVideo = (ref, src) => {
+// (IntersectionObserver, 200 px de margen) y solo se reproduce mientras `active`
+// sea true (ratón encima o foco). En reposo, y al salir de pantalla o con la
+// pestaña oculta, vuelve al primer fotograma, que coincide con el póster: así el
+// muro se queda quieto y no distrae. Idempotente bajo StrictMode.
+export const useLazyVideo = (ref, src, active = true) => {
   useEffect(() => {
     const video = ref.current;
     if (!video || !src || prefersStill()) return undefined;
 
     let visible = false;
     const sync = () => {
-      if (visible && !document.hidden) {
-        if (!video.getAttribute("src")) video.src = src;
+      if (visible && !video.getAttribute("src")) video.src = src;
+      if (visible && active && !document.hidden) {
         video.play().catch(() => {});
-      } else {
+      } else if (!video.paused || video.currentTime > 0) {
         video.pause();
+        video.currentTime = 0;
       }
     };
 
@@ -38,5 +41,5 @@ export const useLazyVideo = (ref, src) => {
       document.removeEventListener("visibilitychange", sync);
       video.pause();
     };
-  }, [ref, src]);
+  }, [ref, src, active]);
 };

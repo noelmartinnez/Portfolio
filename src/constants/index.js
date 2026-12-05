@@ -1,17 +1,13 @@
 import {
   java,
   python,
-  js,
   docker,
   spring,
   altia,
   kubernetes,
-  diploma_jenkins,
-  anthropic_ai_fluency,
   fundamentia,
   kafka,
   node,
-  UA,
   esencia,
   anabelperez,
 } from "../assets";
@@ -39,14 +35,6 @@ export const socials = {
   whatsapp: "https://wa.link/xzujgs",
 };
 
-// Vídeo del hero (versionado .v1 → caché immutable). Mientras no existan los
-// archivos, el hero se ve con el nombre de contorno y el texto, sin vídeo.
-export const HERO_VIDEO = {
-  webm: "/hero/noel.v1.webm",
-  mp4: "/hero/noel.v1.mp4",
-  poster: "/hero/noel-poster.v1.webp",
-};
-
 // Core stack shown as 3D balls (names not translated).
 const technologies = [
   { name: "Java", icon: java },
@@ -61,10 +49,9 @@ const technologies = [
 // Invariant bases (icons/images/links). Translated text lives in src/i18n/data.js
 // keyed by the same `id`; LanguageContext zips them together.
 const experiencesBase = [
-  // logoWordmark: el logo es una palabra pequeña sobre mucho blanco; se amplía
-  // dentro de la misma caja cuadrada que el resto.
-  { id: "fundamentia", icon: fundamentia, iconBg: "#ffffff", logoWordmark: true },
-  { id: "altia", icon: altia, iconBg: "#383E56" },
+  // Logotipos transparentes y recortados: se pintan sin caja, a la misma altura.
+  { id: "fundamentia", icon: fundamentia },
+  { id: "altia", icon: altia },
 ];
 
 const projectsBase = [
@@ -125,20 +112,30 @@ const projectsBase = [
 ];
 
 const certificadosBase = [
+  // Año y entidad según LinkedIn. Del más reciente al más antiguo.
   {
     id: "aifluency",
-    image: anthropic_ai_fluency,
+    year: "2026",
+    issuer: "Anthropic",
     source_code_link: "https://verify.skilljar.com/c/enfv9mgx7orz",
   },
   {
-    id: "js",
-    image: js,
-    source_code_link: "https://drive.google.com/file/d/1ToVp3kXaBW32h7LiACkwTNXomqq5mf3E/view?usp=sharing",
+    id: "jenkins",
+    year: "2024",
+    issuer: "Fundae",
+    source_code_link: "https://drive.google.com/file/d/1khS0DbdeQ73pGXkQ4x4m86L-P4C2nVIm/view?usp=sharing",
   },
   {
-    id: "jenkins",
-    image: diploma_jenkins,
-    source_code_link: "https://drive.google.com/file/d/1khS0DbdeQ73pGXkQ4x4m86L-P4C2nVIm/view?usp=sharing",
+    id: "cloud",
+    year: "2024",
+    issuer: "Google España",
+    source_code_link: "https://skillshop.exceedlms.com/student/award/qPnTsT1Jwfo9sYZjZDxNxhCf",
+  },
+  {
+    id: "js",
+    year: "2023",
+    issuer: "Edutin Academy",
+    source_code_link: "https://drive.google.com/file/d/1ToVp3kXaBW32h7LiACkwTNXomqq5mf3E/view?usp=sharing",
   },
 ];
 
@@ -173,15 +170,19 @@ const idiomasBase = [
   { id: "spanish" },
   {
     id: "english",
+    year: "2024",
+    issuer: "Trinity College London",
     source_code_link: "https://drive.google.com/file/d/1EPXq2uUIQjOEHVtYS5Qlg2KIqLFD8fXT/view?usp=sharing",
   },
   {
     id: "valenciano",
+    year: "2024",
+    issuer: "JQCV",
     source_code_link: "https://drive.google.com/file/d/1QExdkF5w5sFMJKeogAygoR8o63DvqmFM/view?usp=sharing",
   },
 ];
 
-const educacionBase = [{ id: "ua", image: UA }];
+const educacionBase = [{ id: "ua" }];
 
 // Real-time demos: invariant metadata only. Title/concept/ui text live in
 // src/i18n/data.js keyed by the same `id`; `file` is the path shown in the window bar.

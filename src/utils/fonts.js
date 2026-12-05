@@ -4,7 +4,12 @@ import { useEffect, useState } from "react";
 // muestra igualmente la página con la tipografía de reserva.
 const MAX_WAIT = 2500;
 
-const FACES = ['800 1em "Inter Tight"', 'italic 400 1em "Instrument Serif"', '500 1em "JetBrains Mono"'];
+const FACES = [
+  '500 1em "Newsreader"',
+  'italic 300 1em "Newsreader"',
+  '600 1em "Schibsted Grotesk"',
+  '500 1em "IBM Plex Mono"',
+];
 
 // true cuando las tipografías de la cabecera ya están cargadas. Sirve para no
 // pintar el hero hasta entonces: el cambio de fuente provocaba un salto de

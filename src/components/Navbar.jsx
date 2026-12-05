@@ -38,6 +38,8 @@ const NavBar = () => {
   const { t, lang, setLanguage } = useLanguage();
   const [active, setActive] = useState("");
   const [toggle, setToggle] = useState(false);
+  // Arriba del todo la píldora se funde con el fondo; al bajar vuelve a ser blanca.
+  const [atTop, setAtTop] = useState(() => window.scrollY < 24);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const bar = useRef(null);
 
@@ -107,6 +109,7 @@ const NavBar = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       if (bar.current) bar.current.style.transform = `scaleX(${progress})`;
+      setAtTop(window.scrollY < 24);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -124,11 +127,14 @@ const NavBar = () => {
   const isMobile = windowWidth <= 1100;
 
   return (
-    <header>
+    <header className={atTop ? "is-top" : ""}>
       <div ref={bar} className="nav-progress" aria-hidden="true" />
 
       <Link id="nav-mark" to="/" className="nav-mark" aria-label="Noel Martínez" onClick={goTop}>
-        <NMark />
+        {/* Gira la cara, no el enlace: el área de hover se queda fija (ver .nav-mark-face). */}
+        <span className="nav-mark-face">
+          <NMark />
+        </span>
       </Link>
 
       {isMobile ? (
@@ -173,22 +179,24 @@ const NavBar = () => {
           </div>
         </>
       ) : (
-        <nav className="nav-pill" aria-label="Principal">
-          <ul>
-            {navLinks.map((link) => (
-              <li key={link.id}>
-                <a
-                  href={`#${link.id}`}
-                  className={active === link.id ? "is-active" : ""}
-                  aria-current={active === link.id ? "true" : undefined}
-                >
-                  {t(link.titleKey)}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <LangSwitch lang={lang} setLanguage={setLanguage} t={t} />
-        </nav>
+        <>
+          <nav className="nav-pill" aria-label="Principal">
+            <ul>
+              {navLinks.map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    className={active === link.id ? "is-active" : ""}
+                    aria-current={active === link.id ? "true" : undefined}
+                  >
+                    {t(link.titleKey)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <LangSwitch lang={lang} setLanguage={setLanguage} t={t} />
+          </nav>
+        </>
       )}
     </header>
   );

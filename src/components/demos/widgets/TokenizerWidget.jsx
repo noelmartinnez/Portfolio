@@ -45,7 +45,13 @@ const TokenizerWidget = ({ ui }) => {
       />
       <p className="text-mute text-[12px] -mt-2 self-end">{text.length}/300</p>
 
-      <div className="flex flex-wrap gap-1.5 bg-soft border border-[var(--line)] rounded-xl p-4 min-h-[64px] max-[500px]:justify-center">
+      {/* Misma salida que la demo de anonimización. */}
+      <div className="ner-out min-h-[64px]">
+        <span className="ner-out-label">{ui.outputLabel}</span>
+        {/* La clave por modo desmonta de golpe los tokens del modo anterior: antes se
+            quedaban animando su salida fuera de su sitio (y de la caja). Al escribir,
+            dentro de un mismo modo, se mantiene la animación de entrada/salida. */}
+        <div key={mode} className="relative flex flex-wrap gap-1.5 max-[500px]:justify-center">
         <AnimatePresence mode="popLayout">
           {tokens.map((token) => (
             <motion.span
@@ -56,10 +62,11 @@ const TokenizerWidget = ({ ui }) => {
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.25, delay: token.id * 0.012 }}
               className="rounded-md px-2 py-1 text-[12px] font-mono border"
+              // Sobre fondo claro: texto oscuro del tono (≥ 4.5:1), tinte suave y borde medio.
               style={{
-                color: `hsl(${token.hue}, 70%, 24%)`,
-                borderColor: `hsl(${token.hue}, 55%, 62%)`,
-                background: `hsla(${token.hue}, 85%, 55%, 0.16)`,
+                color: `hsl(${token.hue}, 75%, 27%)`,
+                borderColor: `hsl(${token.hue}, 55%, 72%)`,
+                background: `hsl(${token.hue}, 80%, 94%)`,
               }}
               title={`#${token.tokenId}`}
             >
@@ -67,6 +74,7 @@ const TokenizerWidget = ({ ui }) => {
             </motion.span>
           ))}
         </AnimatePresence>
+        </div>
       </div>
 
       <div className="flex gap-6 text-[13px] text-mute max-[500px]:justify-center">

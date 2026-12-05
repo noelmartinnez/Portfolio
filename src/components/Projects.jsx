@@ -46,14 +46,9 @@ const Projects = () => {
 
   return (
     <section id="projects" ref={root} data-bg="paper" className="projects">
-      <div className="sec-head pa-top">
-        <div>
-          <SectionLabel index={3} label={t("sections.projects")} />
-          <SplitHeading as="h2" text={t("projects.title")} className="display sec-title" />
-        </div>
-        <p className="pa-lead" data-rv>
-          {t("projects.blurb")}
-        </p>
+      <div className="sec-head">
+        <SectionLabel index={3} label={t("sections.projects")} />
+        <SplitHeading as="h2" text={t("projects.title")} className="display sec-title" />
       </div>
 
       <div className="pa-wrap">
@@ -103,7 +98,7 @@ const Projects = () => {
                       {t("projects.viewOnGithub")} <span aria-hidden="true">↗</span>
                     </a>
                   </div>
-                  <ProjectPanel id={project.id} file={project.file} label={t("projects.illustrative")} />
+                  <ProjectPanel id={project.id} file={project.file} />
                 </div>
               </article>
             );

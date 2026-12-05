@@ -4,6 +4,8 @@ import { useLanguage } from "../context/LanguageContext";
 import { socials } from "../constants";
 import SectionLabel from "./fx/SectionLabel";
 import LetterJump from "./fx/LetterJump";
+import SocialIcon from "./fx/SocialIcon";
+import CornerMarks from "./fx/CornerMarks";
 
 const TOAST_OPTS = {
   position: "top-right",
@@ -128,6 +130,7 @@ const Contact = () => {
         <SectionLabel index={8} label={t("sections.contact")} />
         <LetterJump as="h2" text={t("contact.title")} className="display contact-title" />
 
+        <div className="contact-grid">
         <div className="contact-direct">
           <div>
             <p className="eyebrow">{t("contact.write")}</p>
@@ -143,25 +146,29 @@ const Contact = () => {
               </span>
             </div>
 
-            <div className="contact-links">
-              <a className="pill" href={socials.linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn <span aria-hidden="true">↗</span>
-              </a>
-              <a className="pill" href={socials.github} target="_blank" rel="noopener noreferrer">
-                GitHub <span aria-hidden="true">↗</span>
-              </a>
-              <a className="pill" href={socials.instagram} target="_blank" rel="noopener noreferrer">
-                Instagram <span aria-hidden="true">↗</span>
-              </a>
-              <a className="pill" href={socials.whatsapp} target="_blank" rel="noopener noreferrer">
-                WhatsApp <span aria-hidden="true">↗</span>
-              </a>
-              <a className="pill" href={cvUrl} target="_blank" rel="noopener noreferrer">
-                CV <span aria-hidden="true">↓</span>
-              </a>
-            </div>
+            {/* Canales directos como botones con su logo (antes WhatsApp era una tarjeta aparte). */}
+            <ul className="contact-links">
+              {[
+                { href: socials.linkedin, icon: "linkedin", label: "LinkedIn" },
+                { href: socials.github, icon: "github", label: "GitHub" },
+                { href: socials.instagram, icon: "instagram", label: "Instagram" },
+                { href: socials.whatsapp, icon: "whatsapp", label: "WhatsApp" },
+                { href: cvUrl, icon: "download", label: "CV" },
+              ].map((link) => (
+                <li key={link.icon}>
+                  <a className="pill pill-social" href={link.href} target="_blank" rel="noopener noreferrer">
+                    <SocialIcon name={link.icon} />
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
+        </div>
+
+        <form id="contact-form" ref={formRef} onSubmit={handleSubmit} className="cform">
+          <CornerMarks />
           <a className="seal" href="#contact-form" onClick={focusForm} aria-label={t("contact.sealLabel")}>
             <svg className="seal-ring" viewBox="0 0 120 120" aria-hidden="true">
               <defs>
@@ -177,9 +184,10 @@ const Contact = () => {
               ↗
             </span>
           </a>
-        </div>
-
-        <form id="contact-form" ref={formRef} onSubmit={handleSubmit} className="cform">
+          <div className="cform-head">
+            <p className="eyebrow">{t("contact.formEyebrow")}</p>
+            <h3>{t("contact.formTitle")}</h3>
+          </div>
           <div className="cform-row">
             <label>
               <span>{t("contact.nameLabel")}</span>
@@ -193,7 +201,7 @@ const Contact = () => {
           <label>
             <span>{t("contact.messageLabel")}</span>
             <textarea
-              rows={3}
+              rows={4}
               name="message"
               value={form.message}
               onChange={handleChange}
@@ -205,6 +213,7 @@ const Contact = () => {
             {loading ? t("contact.sending") : t("contact.send")} <span aria-hidden="true">↗</span>
           </button>
         </form>
+        </div>
       </div>
     </section>
   );

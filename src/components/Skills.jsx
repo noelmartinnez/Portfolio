@@ -175,7 +175,8 @@ const TechRow = () => {
         reveal(
           ref.current.querySelectorAll(".tech-chip"),
           { y: 24, autoAlpha: 0, scale: 0.9 },
-          { y: 0, autoAlpha: 1, scale: 1, duration: 0.6, ease: "power3.out", stagger: 0.06 },
+          // clearProps: si no, el transform en línea de GSAP anula el del hover.
+          { y: 0, autoAlpha: 1, scale: 1, duration: 0.6, ease: "power3.out", stagger: 0.06, clearProps: "transform" },
           { trigger: ref.current, start: "top 90%" }
         );
       });

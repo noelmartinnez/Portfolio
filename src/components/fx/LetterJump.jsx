@@ -51,7 +51,8 @@ const LetterJump = ({ as: Tag = "h2", text, className = "" }) => {
   return (
     <Tag ref={ref} className={`lj ${className}`} aria-label={plain}>
       {words.map((word, i) => (
-        <Fragment key={`${word.text}-${i}`}>
+        // Clave con el texto completo: al cambiar de idioma no se reutilizan nodos animados.
+        <Fragment key={`${plain}:${i}`}>
           <span className={`lj-w${word.em ? " serif-em" : ""}`} aria-hidden="true">
             {[...word.text].map((char, j) => (
               <span className="lj-c" key={j}>

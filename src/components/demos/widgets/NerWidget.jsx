@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { detectEntities, segmentText } from "../lib/ner";
 import { anonymizeSegments } from "../lib/anonymize";
 
-// Variantes oscuras (contraste ≥ 4,5:1 sobre el fondo tintado al 10 %) para el tema claro.
+// Colores base de cada entidad; en la salida (.ner-ent) se tintan y oscurecen con color-mix.
 const ENTITY_COLORS = {
   person: "#be185d",
   email: "#0369a1",
@@ -66,24 +66,21 @@ const NerWidget = ({ ui }) => {
       />
       <p className="text-mute text-[12px] -mt-2 self-end">{text.length}/300</p>
 
-      <p className="text-[14px] leading-[24px] text-ink bg-soft border border-[var(--line)] rounded-xl p-4">
-        {segments.map((segment, i) =>
-          segment.type ? (
-            <span
-              key={i}
-              className="rounded px-1 py-0.5 mx-0.5 font-medium"
-              style={{
-                color: ENTITY_COLORS[segment.type],
-                background: `${ENTITY_COLORS[segment.type]}1a`,
-              }}
-            >
-              {segment.text}
-            </span>
-          ) : (
-            <span key={i}>{segment.text}</span>
-          )
-        )}
-      </p>
+      {/* Salida clara con borde, distinta de la entrada (blanca). */}
+      <div className="ner-out">
+        <span className="ner-out-label">{ui.outputLabel}</span>
+        <p>
+          {segments.map((segment, i) =>
+            segment.type ? (
+              <span key={i} className="ner-ent" style={{ "--ent": ENTITY_COLORS[segment.type] }}>
+                {segment.text}
+              </span>
+            ) : (
+              <span key={i}>{segment.text}</span>
+            )
+          )}
+        </p>
+      </div>
 
       <div className="flex flex-wrap gap-2">
         {Object.keys(ui.legend).map((type) => (

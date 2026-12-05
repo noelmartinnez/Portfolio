@@ -3,12 +3,13 @@ import { useLazyVideo } from "../../hooks/useLazyVideo";
 
 const pad = (n) => String(n).padStart(2, "0");
 
-// Una «cámara» del muro CCTV: vídeo (o captura si aún no hay clip) con capa de
-// escaneo, REC, identificador, marca de tiempo y LED. El tile es un enlace a la web.
+// Una «cámara» del muro CCTV: vídeo (o captura si aún no hay clip) con REC,
+// identificador y marca de tiempo. El tile es un enlace a la web.
 // `state` = "active" (bajo el cursor/foco), "dim" (hermano atenuado) o null.
 const CamTile = ({ clip, site, index, now, hasClip, state, onEnter, onLeave, kindLabel, visitLabel }) => {
   const videoRef = useRef(null);
-  useLazyVideo(videoRef, hasClip ? clip.video : null);
+  // El clip solo corre bajo el cursor o con foco; en reposo se ve la captura fija.
+  useLazyVideo(videoRef, hasClip ? clip.video : null, state === "active");
   const name = `${site.name} · ${kindLabel}`;
   const cls = ["cam", `is-${clip.kind}`, state === "active" && "is-active", state === "dim" && "is-dim"]
     .filter(Boolean)
@@ -32,7 +33,6 @@ const CamTile = ({ clip, site, index, now, hasClip, state, onEnter, onLeave, kin
       ) : (
         <img src={site.image} alt="" loading="lazy" />
       )}
-      <span className="cam-scan" aria-hidden="true" />
       {/* Rótulos decorativos del monitor: texto generado por CSS (data-t) para que el
           nombre accesible del enlace coincida con el texto visible (nombre + «Visitar»). */}
       <span className="cam-rec" data-t="REC" aria-hidden="true">
@@ -43,7 +43,6 @@ const CamTile = ({ clip, site, index, now, hasClip, state, onEnter, onLeave, kin
         {name}
       </span>
       <span className="cam-ts" data-t={now} aria-hidden="true" />
-      <span className="cam-led" aria-hidden="true" />
       <span className="cam-cta" aria-hidden="true">
         {visitLabel}
       </span>

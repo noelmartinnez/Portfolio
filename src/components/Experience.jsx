@@ -4,35 +4,39 @@ import { gsap, useGSAP, ScrollTrigger, DESKTOP_MOTION, COMPACT_MOTION, reveal } 
 import SectionLabel from "./fx/SectionLabel";
 import SplitHeading from "./fx/SplitHeading";
 
+// Cada puesto: ficha a la izquierda (logo, cargo, fechas) y, a la derecha, un
+// bloque compacto por proyecto con su nombre, de qué va, cifras y 1–3 puntos.
 const ExperiencePanel = ({ index, experience }) => (
   <article className="story-panel">
     <div className="story-meta">
-      <div
-        className={`story-logo${experience.logoWordmark ? " is-wordmark" : ""}`}
-        style={{ background: experience.iconBg }}
-      >
-        <img src={experience.icon} alt={experience.company_name} width={56} height={56} loading="lazy" />
-      </div>
+      <img className="story-logo" src={experience.icon} alt={experience.company_name} loading="lazy" />
       <h3>{experience.title}</h3>
-      <p className="story-company">{experience.company_name}</p>
       <p className="mono-line">{experience.date}</p>
+      <p className="story-where">{experience.location}</p>
     </div>
 
-    {experience.points?.length > 0 && (
-      <ul className="story-points">
-        {experience.points.map((point, i) => (
-          <li key={`exp-${index}-p-${i}`}>
-            {typeof point === "string" ? (
-              point
-            ) : (
-              <>
-                <strong>{point.label}:</strong> {point.text}
-              </>
-            )}
-          </li>
-        ))}
-      </ul>
-    )}
+    <div className="story-groups">
+      {experience.groups.map((group, g) => (
+        <section key={`exp-${index}-g-${g}`} className="story-group">
+          <div className="story-group-head">
+            <h4>
+              {group.name}
+              <span>{group.kind}</span>
+            </h4>
+            <ul className="story-metrics">
+              {group.metrics.map((metric) => (
+                <li key={metric}>{metric}</li>
+              ))}
+            </ul>
+          </div>
+          <ul className="story-points">
+            {group.items.map((item, i) => (
+              <li key={`exp-${index}-g-${g}-${i}`}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   </article>
 );
 

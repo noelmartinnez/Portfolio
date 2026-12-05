@@ -1,8 +1,5 @@
 import cara from "./cara.webp";
 
-import js from "./js.webp";
-import diploma_jenkins from "./diploma-jenkins.webp";
-import anthropic_ai_fluency from "./anthropic-ai-fluency.webp";
 
 
 import python from "./tech/python.png";
@@ -13,9 +10,9 @@ import node from "./tech/node.png";
 import kubernetes from "./tech/kubernetes.png";
 import kafka from "./tech/kafka.png";
 
-import altia from "./company/altia.png";
-import fundamentia from "./company/fundamentia.jpeg";
-import UA from "./UA.jpg";
+// Logotipos recortados y con fondo transparente: se ven sobre la tarjeta sin caja.
+import altia from "./company/altia-wordmark.png";
+import fundamentia from "./company/fundamentia.png";
 
 import esencia from "./freelance/esencia.webp";
 import anabelperez from "./freelance/anabelperez.webp";
@@ -23,18 +20,14 @@ import anabelperez from "./freelance/anabelperez.webp";
 export {
   python,
   java,
-  js,
   spring,
   docker,
   node,
   altia,
   kubernetes,
   cara,
-  diploma_jenkins,
-  anthropic_ai_fluency,
   fundamentia,
   kafka,
-  UA,
   esencia,
   anabelperez,
 };

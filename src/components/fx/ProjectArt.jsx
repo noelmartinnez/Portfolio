@@ -167,7 +167,15 @@ const Backprop = () => {
     <svg viewBox="0 0 300 260" fill="none">
       <defs>
         <mask id="bp-mask">
-          <path className="art-draw art-late" d="M232 238 Q150 262 68 238" stroke="#fff" strokeWidth="8" pathLength="1" />
+          {/* Trazo ancho: la máscara debe cubrir también la punta de la flecha (antes la cortaba). */}
+          <path
+            className="art-draw art-late"
+            d="M232 238 Q150 262 68 238"
+            stroke="#fff"
+            strokeWidth="26"
+            strokeLinecap="round"
+            pathLength="1"
+          />
         </mask>
       </defs>
       {layers.slice(0, -1).map(([x, ys], l) =>

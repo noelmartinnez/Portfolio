@@ -1,13 +1,14 @@
 import { useRef } from "react";
 import { useLanguage } from "../context/LanguageContext";
-import { socials } from "../constants";
 import { gsap, useGSAP, ANY_MOTION, reveal } from "../utils/gsap";
+import CornerMarks from "./fx/CornerMarks";
+import ScrubText from "./fx/ScrubText";
 import SectionLabel from "./fx/SectionLabel";
 import SplitHeading from "./fx/SplitHeading";
-import FlipCard from "./fx/FlipCard";
+import StatCounter from "./fx/StatCounter";
 
 const About = () => {
-  const { t, cvUrl } = useLanguage();
+  const { t } = useLanguage();
   const root = useRef(null);
 
   // Entrada escalonada al llegar a la sección (estado inicial fijado con reveal()).
@@ -26,12 +27,6 @@ const About = () => {
     { scope: root }
   );
 
-  const facts = [
-    { label: t("about.facts.education"), value: t("about.facts.educationValue") },
-    { label: t("about.facts.role"), value: t("about.facts.roleValue") },
-    { label: t("about.facts.languages"), value: t("about.facts.languagesValue") },
-  ];
-
   return (
     <section id="about" ref={root} data-bg="paper" className="about">
       <div className="about-inner">
@@ -40,50 +35,41 @@ const About = () => {
         <div className="about-grid">
           <div className="about-left">
             <SplitHeading as="h2" text={t("about.title")} className="display about-title" />
-            <p className="about-text" data-rv>
-              {t("about.paragraph").map((token, index) =>
-                token.bold ? <strong key={index}>{token.text}</strong> : <span key={index}>{token.text}</span>
-              )}
-            </p>
-            <div className="about-actions" data-rv>
-              <a className="btn btn-ink" href={cvUrl} target="_blank" rel="noopener noreferrer">
-                {t("hero.ctaCv")} <span aria-hidden="true">↓</span>
-              </a>
-              <a className="pill" href={socials.github} target="_blank" rel="noopener noreferrer">
-                GitHub <span aria-hidden="true">↗</span>
-              </a>
-              <a className="pill" href={socials.linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn <span aria-hidden="true">↗</span>
-              </a>
+            {/* Sin data-rv: el párrafo ya se anima con el scroll (ScrubText). */}
+            <ScrubText tokens={t("about.paragraph")} className="about-text" />
+          </div>
+
+          <div className="about-stats" data-rv>
+            <h3 className="about-block-title">{t("about.statsTitle")}</h3>
+            <div className="about-stats-grid">
+              {t("about.stats").map((stat) => (
+                <StatCounter key={stat.label} {...stat} />
+              ))}
             </div>
           </div>
 
-          <div data-rv>
-            <FlipCard />
-          </div>
-
           <aside className="about-right" data-rv>
-            <p className="eyebrow">{t("about.factsTitle")}</p>
+            <CornerMarks />
+            <h3 className="about-block-title">{t("about.factsTitle")}</h3>
+            {/* Cada dato admite varias líneas (p. ej. un idioma por línea) con un subtítulo. */}
             <dl className="about-facts">
-              {facts.map((fact) => (
+              {t("about.factsList").map((fact) => (
                 <div key={fact.label}>
                   <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
+                  <dd>
+                    {fact.lines.map((line) => (
+                      <span key={line.text} className="about-fact-line">
+                        <span className="about-fact-main">
+                          {fact.live && <i className="live-dot" aria-hidden="true" />}
+                          {line.text}
+                        </span>
+                        {line.sub && <span className="about-fact-sub">{line.sub}</span>}
+                      </span>
+                    ))}
+                  </dd>
                 </div>
               ))}
-              <div>
-                <dt>{t("about.facts.email")}</dt>
-                <dd>
-                  <a href={`mailto:${socials.email}`} className="about-mail">
-                    {socials.email}
-                  </a>
-                </dd>
-              </div>
             </dl>
-            <blockquote className="about-quote">
-              <SplitHeading as="p" text={t("about.quoteTitle")} className="about-quote-title" />
-              <p className="about-quote-lead">{t("about.quoteLead")}</p>
-            </blockquote>
           </aside>
         </div>
       </div>

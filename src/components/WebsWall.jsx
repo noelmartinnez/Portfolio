@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { webClipsBase } from "../constants";
 import { useInView } from "../hooks/useInView";
+import { useMediaQuery } from "../hooks/useResponsive";
 import SectionLabel from "./fx/SectionLabel";
 import SplitHeading from "./fx/SplitHeading";
 import CamTile from "./fx/CamTile";
@@ -16,12 +17,16 @@ const probe = (url) =>
     .then((res) => res.ok && (res.headers.get("content-type") || "").startsWith("video/"))
     .catch(() => false);
 
-// Muro de vídeos tipo «surveillance» con las webs de cliente. Mientras no
-// existan los clips de public/webs/, los tiles de escritorio muestran la captura
-// y los móviles no se renderizan.
+// Pantallas de móvil: mismo punto de corte que el CSS del muro (`@media (max-width: 700px)`).
+const PHONE = "(max-width: 700px)";
+
+// Muro de vídeos tipo «surveillance» con las webs de cliente. Los clips de formato
+// escritorio se ven siempre (mientras no existan los de public/webs/, con la captura);
+// los de formato móvil solo se renderizan en pantallas de móvil y si existe el clip.
 const WebsWall = () => {
   const { t, data } = useLanguage();
   const { ref, inView, seen } = useInView("300px");
+  const isPhone = useMediaQuery(PHONE);
   const [now, setNow] = useState(stamp);
   const [active, setActive] = useState(null);
   const [available, setAvailable] = useState({});
@@ -52,7 +57,7 @@ const WebsWall = () => {
       site: data.freelance.find((item) => item.id === clip.site),
       has: Boolean(available[clip.id]),
     }))
-    .filter(({ clip, site, has }) => site && (clip.kind === "desktop" || has));
+    .filter(({ clip, site, has }) => site && (clip.kind === "desktop" || (isPhone && has)));
 
   const stateOf = (id) => (active === null ? null : active === id ? "active" : "dim");
 
@@ -61,9 +66,7 @@ const WebsWall = () => {
       <div className="webs-top">
         <div>
           <SectionLabel index={4} label={t("sections.webs")} />
-          <SplitHeading as="h2" text={t("webs.title")} className="display sec-title" />
-          <p className="webs-blurb">{t("webs.blurb")}</p>
-        </div>
+          <SplitHeading as="h2" text={t("webs.title")} className="display sec-title" />        </div>
         <div className="webs-monitor" aria-hidden="true">
           <p>{t("webs.monitor")}</p>
           <p>

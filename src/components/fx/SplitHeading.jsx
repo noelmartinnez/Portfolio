@@ -33,9 +33,13 @@ const SplitHeading = ({ as: Tag = "h2", text, className = "", accentLast = false
       if (playedRef.current) return;
       const mm = gsap.matchMedia();
       mm.add(ANY_MOTION, () => {
+        const el = ref.current;
+        // La máscara (overflow: hidden) solo existe mientras dura la animación:
+        // si se queda, recorta el borde de las palabras con letter-spacing negativo.
+        el.dataset.masked = "";
         reveal(
-          ref.current.querySelectorAll(".sw-i"),
-          { yPercent: 115, rotate: 4 },
+          el.querySelectorAll(".sw-i"),
+          { yPercent: 130, rotate: 4 },
           {
             yPercent: 0,
             rotate: 0,
@@ -46,9 +50,15 @@ const SplitHeading = ({ as: Tag = "h2", text, className = "", accentLast = false
             onStart: () => {
               playedRef.current = true;
             },
+            onComplete: () => {
+              delete el.dataset.masked;
+            },
           },
-          { trigger: ref.current, start: "top 88%" }
+          { trigger: el, start: "top 88%" }
         );
+        return () => {
+          delete el.dataset.masked;
+        };
       });
     },
     { scope: ref, dependencies: [plain], revertOnUpdate: true }
@@ -58,7 +68,9 @@ const SplitHeading = ({ as: Tag = "h2", text, className = "", accentLast = false
     <Tag ref={ref} className={`split ${className}`}>
       <span className="sr-only">{plain}</span>
       {words.map((word, i) => (
-        <React.Fragment key={`${word.text}-${i}`}>
+        // La clave lleva el texto completo: «Noel.» es igual en ES y EN y React
+        // reutilizaba el nodo, que se quedaba con el estado inicial de GSAP (oculto).
+        <React.Fragment key={`${plain}:${i}`}>
           <span className="sw" aria-hidden="true">
             <span className={`sw-i${word.em ? " sw-em" : ""}`}>{word.text}</span>
           </span>
