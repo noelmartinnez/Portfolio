@@ -7,6 +7,25 @@ import ProjectPanel from "./fx/ProjectPanel";
 
 const pad = (n) => String(n).padStart(2, "0");
 
+// Lista vertical (≤1100 px): al cerrarse el proyecto de arriba todo sube y la
+// cabecera tocada se saldría de la pantalla. Mientras dura la transición se
+// compensa el scroll para que la cabecera se quede donde estaba, bajo el dedo.
+const STACKED = "(max-width: 1100px)";
+const KEEP_MS = 750;
+
+const keepInPlace = (el) => {
+  if (!el || !window.matchMedia(STACKED).matches) return;
+  const target = el.getBoundingClientRect().top;
+  const start = performance.now();
+  const step = (now) => {
+    const drift = el.getBoundingClientRect().top - target;
+    // "instant": el html tiene scroll-behavior: smooth y el ajuste llegaría tarde.
+    if (Math.abs(drift) > 0.5) window.scrollBy({ top: drift, behavior: "instant" });
+    if (now - start < KEEP_MS) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+
 // Acordeón "Things I've built": una sola tarjeta abierta a la vez; las demás son
 // tiras verticales. En ≤1100 px pasa a lista vertical.
 const Projects = () => {
@@ -66,7 +85,11 @@ const Projects = () => {
                     }}
                     aria-expanded={isOpen}
                     aria-controls={`pa-p-${project.id}`}
-                    onClick={() => setOpen(index)}
+                    onClick={() => {
+                      if (index === open) return;
+                      keepInPlace(heads.current[index]);
+                      setOpen(index);
+                    }}
                     onKeyDown={(event) => onKeyDown(event, index)}
                   >
                     <span className="pa-num">{pad(index + 1)}</span>

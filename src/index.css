@@ -3601,3 +3601,100 @@ a.exp-row:focus-visible .exp-arrow {
   }
 
 }
+
+/* ==========================================================================
+   Móvil y tablet (≤1100 px, una columna). Solo `max-width`: nada de esto
+   llega al escritorio, ni siquiera con reduced-motion.
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  /* Cabeceras de sección: etiqueta numerada y título, centrados como el hero. */
+  .eyebrow {
+    justify-content: center;
+  }
+
+  /* El formulario es una tarjeta de campos: su rótulo sigue alineado con ellos. */
+  .cform .eyebrow {
+    justify-content: flex-start;
+  }
+
+  .sec-head,
+  .about-inner > .eyebrow,
+  .about-title,
+  .about-block-title,
+  .story-head,
+  .formacion-title,
+  .exp-group > h3,
+  .contact-title,
+  .contact-direct {
+    text-align: center;
+  }
+
+  .webs-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .webs-monitor {
+    text-align: center;
+  }
+
+  /* El párrafo de Sobre mí se lee mejor alineado a la izquierda, en bloque centrado. */
+  .about-text {
+    margin-inline: auto;
+  }
+
+  /* Menos aire entre el NOEL del hero y Sobre mí. */
+  .about {
+    padding-top: calc(var(--pad-y) * 0.6);
+  }
+
+  /* Contacto: correo, copiar y redes centrados. */
+  .contact-mail-row,
+  .contact-links {
+    justify-content: center;
+  }
+
+  /* La fila de iconos se desliza: el borde derecho se desvanece para insinuarlo. */
+  .tech-row {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+  }
+}
+
+@media (max-width: 700px) {
+  /* Muro de webs: las capturas de móvil van juntas al final, de dos en dos,
+     en vez de quedarse cada una sola a todo el ancho. */
+  .cam.is-mobile {
+    order: 1;
+    flex: 0 1 calc(50% - 8px);
+  }
+
+  .cam.is-mobile .cam-name {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+  }
+
+  .cam.is-mobile .cam-ts {
+    font-size: 0.5rem;
+  }
+
+  /* A media columna «REC» y «CAM-0X // REC//0X» se pisan: basta con REC. */
+  .cam.is-mobile .cam-id {
+    display: none;
+  }
+
+  /* El sello pisa menos el formulario. */
+  .cform .seal {
+    top: -2.2rem;
+    right: 0.6rem;
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .cform .seal-core {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}
