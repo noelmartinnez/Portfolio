@@ -3744,6 +3744,24 @@ a.exp-row:focus-visible .exp-arrow {
     justify-content: center;
   }
 
+  /* Proyectos: contenido centrado; los puntos, sin viñeta lateral. */
+  .pa-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .pa-bullets li {
+    padding-left: 0;
+  }
+
+  .pa-bullets li::before {
+    display: none;
+  }
+
+  .pa-link {
+    align-self: center;
+  }
+
   /* La fila de iconos se desliza: el borde derecho se desvanece para insinuarlo. */
   .tech-row {
     -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
@@ -3752,37 +3770,6 @@ a.exp-row:focus-visible .exp-arrow {
 }
 
 @media (max-width: 700px) {
-  /* Mismo aire entre todas las secciones (sin depender del alto de pantalla). */
-  :root {
-    --pad-y: 6rem;
-  }
-
-  /* Cada sección suma su padding al de la anterior: se ajusta cada unión para
-     que de un bloque a la etiqueta de la siguiente haya siempre --pad-y. */
-  #skills .sec-head {
-    padding-top: calc(var(--pad-y) * 0.6);
-  }
-
-  #skills {
-    padding-bottom: 0;
-  }
-
-  .projects {
-    padding-bottom: calc(var(--pad-y) - 28px);
-  }
-
-  .webs {
-    margin-bottom: calc(var(--pad-y) - 52px);
-  }
-
-  .story-stage {
-    padding-top: 0;
-  }
-
-  .formacion {
-    padding-bottom: 0;
-  }
-
   /* Tarjeta del hero más ligera: sin «IA/LLMs», vLLM ni Argo CD. */
   .idc-wide {
     display: none;
@@ -3833,3 +3820,80 @@ a.exp-row:focus-visible .exp-arrow {
     height: 2.6rem;
   }
 }
+
+/* ==========================================================================
+   Separación entre secciones: el mismo hueco en todas, en cualquier ancho.
+   Cada sección pone su hueco ARRIBA (menos lo que ya aporta lo que la rodea:
+   márgenes, rótulos, el ancla de Demos o el raíl anclado de Experiencia) y
+   nada abajo. La caja oscura de Webs cuenta como bloque: el hueco va a su borde.
+   ========================================================================== */
+
+:root {
+  --sec-gap: clamp(6rem, 4rem + 6vw, 9rem);
+  --anchor-h: 24px;
+}
+
+.hero {
+  margin-bottom: 0;
+}
+
+/* Escritorio: el hero ya deja 4rem bajo su contenido. */
+.about {
+  padding-top: calc(var(--sec-gap) - 4rem);
+  padding-bottom: 0;
+}
+
+/* Una columna: bajo la tarjeta va NOEL tumbado; su margen inferior
+   (2.5rem + 22vw) supera en 1.25rem + 2vw la caja del texto. */
+@media (max-width: 1100px) {
+  .about {
+    padding-top: calc(var(--sec-gap) - 1.25rem - 2vw);
+  }
+}
+
+/* Las esquinas de «Datos rápidos» sobresalen 14px de su bloque. */
+#skills .sec-head {
+  padding-top: calc(var(--sec-gap) + 14px);
+}
+
+.projects .sec-head {
+  padding-top: var(--sec-gap);
+}
+
+#skills,
+.projects,
+.formacion {
+  padding-bottom: 0;
+}
+
+.webs {
+  margin-top: var(--sec-gap);
+  margin-bottom: 0;
+}
+
+/* El ancla (.hash-span) de Demos ya deja su línea de alto. */
+.sec-wrap {
+  padding-top: calc(var(--sec-gap) - var(--anchor-h, 0px));
+  padding-bottom: 0;
+}
+
+/* Experiencia anclada: su rótulo queda a --nav-h + 1.5rem del borde de su escena. */
+@media (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
+  .sec-wrap {
+    padding-bottom: calc(var(--sec-gap) - var(--nav-h) - 1.5rem);
+  }
+}
+
+/* Experiencia sin anclar (táctil o reduced-motion). Anclada, su escena ocupa la
+   pantalla con su propio margen superior y el hueco lo completa Demos (abajo). */
+@media (max-width: 1100px), (prefers-reduced-motion: reduce) {
+  .story-stage {
+    padding-top: var(--sec-gap);
+  }
+}
+
+.formacion,
+.contact {
+  padding-top: var(--sec-gap);
+}
+

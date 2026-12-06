@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
+import { useMediaQuery } from "../hooks/useResponsive";
 import { gsap, useGSAP, ANY_MOTION, reveal } from "../utils/gsap";
 import SectionLabel from "./fx/SectionLabel";
 import SplitHeading from "./fx/SplitHeading";
@@ -7,10 +8,9 @@ import ProjectPanel from "./fx/ProjectPanel";
 
 const pad = (n) => String(n).padStart(2, "0");
 
-// Lista vertical (≤1100 px): al cerrarse el proyecto de arriba todo sube y la
-// cabecera tocada se saldría de la pantalla. En móvil el cambio es inmediato (sin
-// animar la altura) y el scroll se corrige UNA vez, antes de pintar: corregirlo en
-// cada frame mientras la altura se animaba hacía vibrar la página en iOS.
+// Lista vertical (≤1100 px): cada proyecto se abre y se cierra por su cuenta. Así
+// lo que queda por encima de la cabecera tocada nunca cambia y no hay que mover el
+// scroll (al cerrar el de arriba la página saltaba). En escritorio, uno abierto.
 const STACKED = "(max-width: 1100px)";
 
 // Acordeón "Things I've built": una sola tarjeta abierta a la vez; las demás son
@@ -18,20 +18,21 @@ const STACKED = "(max-width: 1100px)";
 const Projects = () => {
   const { t, data } = useLanguage();
   const projects = data.projects;
-  const [open, setOpen] = useState(0);
+  const stacked = useMediaQuery(STACKED);
+  // Índices abiertos; en escritorio cuenta solo el último.
+  const [openList, setOpenList] = useState([0]);
+  const current = openList[openList.length - 1] ?? 0;
+  const isOpenAt = (index) => (stacked ? openList.includes(index) : index === current);
   const root = useRef(null);
   const heads = useRef([]);
-  // Cabecera tocada y su posición en pantalla antes del cambio.
-  const anchor = useRef(null);
 
-  useLayoutEffect(() => {
-    const pending = anchor.current;
-    anchor.current = null;
-    if (!pending) return;
-    const drift = pending.el.getBoundingClientRect().top - pending.top;
-    // "instant": el html tiene scroll-behavior: smooth y el ajuste llegaría tarde.
-    if (Math.abs(drift) > 0.5) window.scrollBy({ top: drift, behavior: "instant" });
-  }, [open]);
+  const toggle = (index) => {
+    if (stacked) {
+      setOpenList((list) => (list.includes(index) ? list.filter((i) => i !== index) : [...list, index]));
+    } else if (index !== current) {
+      setOpenList([index]);
+    }
+  };
 
   useGSAP(
     () => {
@@ -71,7 +72,7 @@ const Projects = () => {
       <div className="pa-wrap">
         <div className="pa" data-rv style={{ "--others": projects.length - 1 }}>
           {projects.map((project, index) => {
-            const isOpen = index === open;
+            const isOpen = isOpenAt(index);
             return (
               <article key={project.id} className={`pa-item${isOpen ? " is-open" : ""}`}>
                 <h3 className="pa-head">
@@ -83,14 +84,7 @@ const Projects = () => {
                     }}
                     aria-expanded={isOpen}
                     aria-controls={`pa-p-${project.id}`}
-                    onClick={() => {
-                      if (index === open) return;
-                      const el = heads.current[index];
-                      if (el && window.matchMedia(STACKED).matches) {
-                        anchor.current = { el, top: el.getBoundingClientRect().top };
-                      }
-                      setOpen(index);
-                    }}
+                    onClick={() => toggle(index)}
                     onKeyDown={(event) => onKeyDown(event, index)}
                   >
                     <span className="pa-num">{pad(index + 1)}</span>
