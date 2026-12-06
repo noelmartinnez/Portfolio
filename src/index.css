@@ -1365,50 +1365,128 @@ header.is-top .nav-menu[aria-expanded="true"] {
   }
 }
 
-.sk-carousel {
-  margin-top: 2.5rem;
+/* Táctil: pestañas de categoría + panel de skills (ver SkillTabs). */
+.sk-tabs-wrap {
+  max-width: 36rem;
+  margin: 2.25rem auto 0;
+  padding: 0 var(--gutter);
 }
 
-.sk-track {
+.sk-tabs {
   display: flex;
-  gap: 1.25rem;
-  padding: 0.5rem max(1.25rem, calc(50vw - min(41vw, 12rem))) 1.5rem;
+  gap: 0.5rem;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0.25rem var(--gutter);
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
   scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - 2.5rem), transparent);
 }
 
-.sk-track::-webkit-scrollbar {
+.sk-tabs::-webkit-scrollbar {
   display: none;
 }
 
-.sk-col {
+.sk-tabs button {
   flex: 0 0 auto;
-  width: min(82vw, 24rem);
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--mute);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
 }
 
-.sk-card {
-  height: 100%;
-  padding: 1.5rem;
+.sk-tabs button.is-active {
+  color: var(--paper);
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.sk-tabs button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Solo el panel activo ocupa sitio: la tarjeta se ajusta a su categoría. */
+.sk-panels {
+  margin-top: 1rem;
+  padding: 1.25rem;
   border: 1px solid var(--line);
   border-radius: 1.25rem;
   background: var(--card);
-  transition: border-color 0.4s, box-shadow 0.4s;
-}
-
-.sk-card.is-active {
-  border-color: var(--ink);
   box-shadow: var(--lift);
+  touch-action: pan-y;
 }
 
-.sk-title {
-  margin: 0.5rem 0 1.2rem;
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: var(--ink);
+.sk-panel {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.sk-panel.is-active {
+  display: flex;
+}
+
+.sk-panel .flex-wrap {
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sk-panel.is-active {
+    animation: sk-in 0.35s var(--ease);
+  }
+}
+
+@keyframes sk-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Pista de deslizar bajo la fila de iconos (solo táctil, ver más abajo). */
+.swipe-hint {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .swipe-hint {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.4rem;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--mute);
+    transition: opacity 0.4s;
+  }
+
+  .swipe-hint.is-done {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .swipe-hint span {
+    animation: swipe-nudge 1.6s var(--ease) infinite;
+  }
+}
+
+@keyframes swipe-nudge {
+  0%,
+  100% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
 }
 
 /* --- Hero ---------------------------------------------------------------- */
@@ -2755,7 +2833,8 @@ header.is-top .nav-menu[aria-expanded="true"] {
     display: grid;
     flex: none;
     grid-template-rows: 64px 0fr;
-    transition: grid-template-rows 0.6s var(--ease), box-shadow 0.5s;
+    /* Sin animar la altura: ver Projects.jsx (la corrección del scroll es única). */
+    transition: box-shadow 0.5s;
   }
 
   .pa-item.is-open {
@@ -3047,24 +3126,40 @@ header.is-top .nav-menu[aria-expanded="true"] {
     height: auto;
   }
 
-  .cam.is-mobile {
-    flex: 1 1 calc(50% - 8px);
-    height: auto;
-  }
-
   .webs-monitor {
     text-align: left;
   }
 }
 
-/* Sin ratón no hay hover: el toque abre la web. */
+/* Sin ratón no hay hover: el primer toque activa la cámara (vídeo + «Visitar»)
+   y el segundo abre la web. En reposo, un botón de play indica que se puede tocar. */
 @media (hover: none) {
   .cam.is-active {
     transform: none;
+    box-shadow: 0 0 0 2px var(--paper);
   }
 
-  .cam-cta {
-    display: none;
+  .cam::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background:
+      no-repeat 56% 50% / 1rem
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath d='M0 0l10 6-10 6z' fill='%23fff'/%3E%3C/svg%3E"),
+      rgba(13, 13, 13, 0.55);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .cam.is-active::before {
+    opacity: 0;
   }
 }
 
@@ -3588,14 +3683,6 @@ a.exp-row:focus-visible .exp-arrow {
   }
 
   /* Skills */
-  .sk-card {
-    text-align: center;
-  }
-
-  .sk-card .flex-wrap {
-    justify-content: center;
-  }
-
   .tech-row {
     justify-content: safe center;
   }
@@ -3619,6 +3706,7 @@ a.exp-row:focus-visible .exp-arrow {
   }
 
   .sec-head,
+  .demos-head,
   .about-inner > .eyebrow,
   .about-title,
   .about-block-title,
@@ -3664,25 +3752,72 @@ a.exp-row:focus-visible .exp-arrow {
 }
 
 @media (max-width: 700px) {
-  /* Muro de webs: las capturas de móvil van juntas al final, de dos en dos,
-     en vez de quedarse cada una sola a todo el ancho. */
-  .cam.is-mobile {
-    order: 1;
-    flex: 0 1 calc(50% - 8px);
+  /* Mismo aire entre todas las secciones (sin depender del alto de pantalla). */
+  :root {
+    --pad-y: 6rem;
   }
 
-  .cam.is-mobile .cam-name {
-    font-size: 0.6rem;
-    letter-spacing: 0.06em;
+  /* Cada sección suma su padding al de la anterior: se ajusta cada unión para
+     que de un bloque a la etiqueta de la siguiente haya siempre --pad-y. */
+  #skills .sec-head {
+    padding-top: calc(var(--pad-y) * 0.6);
   }
 
-  .cam.is-mobile .cam-ts {
-    font-size: 0.5rem;
+  #skills {
+    padding-bottom: 0;
   }
 
-  /* A media columna «REC» y «CAM-0X // REC//0X» se pisan: basta con REC. */
-  .cam.is-mobile .cam-id {
+  .projects {
+    padding-bottom: calc(var(--pad-y) - 28px);
+  }
+
+  .webs {
+    margin-bottom: calc(var(--pad-y) - 52px);
+  }
+
+  .story-stage {
+    padding-top: 0;
+  }
+
+  .formacion {
+    padding-bottom: 0;
+  }
+
+  /* Tarjeta del hero más ligera: sin «IA/LLMs», vLLM ni Argo CD. */
+  .idc-wide {
     display: none;
+  }
+
+  .idc-now {
+    justify-content: center;
+  }
+
+  /* Sobre mí: párrafo y cifras centrados; un poco más de aire antes de los datos rápidos. */
+  .about-text {
+    text-align: center;
+  }
+
+  .about-grid {
+    row-gap: 3rem;
+  }
+
+  .stat,
+  .stat:nth-child(even) {
+    padding-inline: 0.75rem;
+    text-align: center;
+  }
+
+  .stat-label {
+    margin-inline: auto;
+  }
+
+  /* Experiencia: la comunidad autónoma sobra en móvil. */
+  .story-region {
+    display: none;
+  }
+
+  .cform-send {
+    justify-self: center;
   }
 
   /* El sello pisa menos el formulario. */

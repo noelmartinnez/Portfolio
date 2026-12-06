@@ -10,7 +10,7 @@ const Demos = () => {
 
   return (
     <>
-      <div>
+      <div className="demos-head">
         <SectionLabel index={5} label={t("sections.demos")} />
         <SplitHeading as="h2" text={t("demos.title")} className="display sec-title" />
       </div>

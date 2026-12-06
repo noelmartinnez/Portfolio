@@ -9,6 +9,8 @@ const STACK = [
   { id: "ai", items: ["Spring AI", "Azure AI Foundry", "vLLM"] },
   { id: "infra", items: ["Docker", "Kubernetes", "Argo CD"] },
 ];
+// En móvil la ficha va más ligera: estas se ocultan con CSS (.idc-wide).
+const WIDE_ONLY = new Set(["vLLM", "Argo CD"]);
 
 // Debe coincidir con la transición de .idc-in (1.05s).
 const FLIP_MS = 1050;
@@ -107,7 +109,10 @@ const FlipCard = () => {
             </div>
             <div>
               <dt>{card.deptLabel}</dt>
-              <dd>{card.dept}</dd>
+              <dd>
+                {card.dept}
+                <span className="idc-wide"> · {card.deptExtra}</span>
+              </dd>
             </div>
             <div>
               <dt>{card.expLabel}</dt>
@@ -132,7 +137,9 @@ const FlipCard = () => {
                 <span className="idc-stack-label">{card.stackGroups[group.id]}</span>
                 <ul className="idc-chips">
                   {group.items.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item} className={WIDE_ONLY.has(item) ? "idc-wide" : undefined}>
+                      {item}
+                    </li>
                   ))}
                 </ul>
               </div>

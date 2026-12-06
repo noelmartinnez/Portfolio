@@ -73,7 +73,9 @@ export const translations = {
         idLabel: "NUMBER",
         id: "NMP-2020",
         deptLabel: "SPECIALTY",
-        dept: "Java · Spring Boot · AI/LLMs",
+        dept: "Java · Spring Boot",
+        // Solo en pantallas anchas (en móvil la tarjeta va más ligera).
+        deptExtra: "AI/LLMs",
         expLabel: "LOCATION",
         exp: "Elche, Spain",
         role: "Backend Software Engineer",
@@ -224,7 +226,9 @@ export const translations = {
         idLabel: "NÚMERO",
         id: "NMP-2020",
         deptLabel: "ESPECIALIDAD",
-        dept: "Java · Spring Boot · IA/LLMs",
+        dept: "Java · Spring Boot",
+        // Solo en pantallas anchas (en móvil la tarjeta va más ligera).
+        deptExtra: "IA/LLMs",
         expLabel: "UBICACIÓN",
         exp: "Elche, España",
         role: "Backend Software Engineer",

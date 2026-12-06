@@ -4,6 +4,20 @@ import { gsap, useGSAP, ScrollTrigger, DESKTOP_MOTION, COMPACT_MOTION, reveal } 
 import SectionLabel from "./fx/SectionLabel";
 import SplitHeading from "./fx/SplitHeading";
 
+// La comunidad autónoma sobra en móvil: va en un span que el CSS oculta (.story-region).
+const REGION = /, (?:Comunidad Valenciana|Valencian Community)/;
+const splitRegion = (location) => {
+  const match = location.match(REGION);
+  if (!match) return location;
+  return (
+    <>
+      {location.slice(0, match.index)}
+      <span className="story-region">{match[0]}</span>
+      {location.slice(match.index + match[0].length)}
+    </>
+  );
+};
+
 // Cada puesto: ficha a la izquierda (logo, cargo, fechas) y, a la derecha, un
 // bloque compacto por proyecto con su nombre, de qué va, cifras y 1–3 puntos.
 const ExperiencePanel = ({ index, experience }) => (
@@ -12,7 +26,7 @@ const ExperiencePanel = ({ index, experience }) => (
       <img className="story-logo" src={experience.icon} alt={experience.company_name} loading="lazy" />
       <h3>{experience.title}</h3>
       <p className="mono-line">{experience.date}</p>
-      <p className="story-where">{experience.location}</p>
+      <p className="story-where">{splitRegion(experience.location)}</p>
     </div>
 
     <div className="story-groups">

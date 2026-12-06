@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { webClipsBase } from "../constants";
 import { useInView } from "../hooks/useInView";
-import { useMediaQuery } from "../hooks/useResponsive";
 import SectionLabel from "./fx/SectionLabel";
 import SplitHeading from "./fx/SplitHeading";
 import CamTile from "./fx/CamTile";
@@ -17,16 +16,15 @@ const probe = (url) =>
     .then((res) => res.ok && (res.headers.get("content-type") || "").startsWith("video/"))
     .catch(() => false);
 
-// Pantallas de móvil: mismo punto de corte que el CSS del muro (`@media (max-width: 700px)`).
-const PHONE = "(max-width: 700px)";
+// Muro de vídeos tipo «surveillance» con las webs de cliente. Solo los clips de formato
+// escritorio, en todas las pantallas (mientras no exista el clip, con la captura).
+// Con ratón el clip corre al pasar por encima; en táctil, el primer toque lo activa
+// (vídeo + «Visitar») y el segundo abre la web.
+const CLIPS = webClipsBase.filter((clip) => clip.kind === "desktop");
 
-// Muro de vídeos tipo «surveillance» con las webs de cliente. Los clips de formato
-// escritorio se ven siempre (mientras no existan los de public/webs/, con la captura);
-// los de formato móvil solo se renderizan en pantallas de móvil y si existe el clip.
 const WebsWall = () => {
   const { t, data } = useLanguage();
   const { ref, inView, seen } = useInView("300px");
-  const isPhone = useMediaQuery(PHONE);
   const [now, setNow] = useState(stamp);
   const [active, setActive] = useState(null);
   const [available, setAvailable] = useState({});
@@ -35,7 +33,7 @@ const WebsWall = () => {
   useEffect(() => {
     if (!seen) return undefined;
     let cancelled = false;
-    Promise.all(webClipsBase.map((clip) => probe(clip.video).then((ok) => [clip.id, ok]))).then((pairs) => {
+    Promise.all(CLIPS.map((clip) => probe(clip.video).then((ok) => [clip.id, ok]))).then((pairs) => {
       if (!cancelled) setAvailable(Object.fromEntries(pairs));
     });
     return () => {
@@ -51,13 +49,22 @@ const WebsWall = () => {
     return () => clearInterval(timer);
   }, [inView]);
 
-  const tiles = webClipsBase
-    .map((clip) => ({
-      clip,
-      site: data.freelance.find((item) => item.id === clip.site),
-      has: Boolean(available[clip.id]),
-    }))
-    .filter(({ clip, site, has }) => site && (clip.kind === "desktop" || (isPhone && has)));
+  // Táctil: tocar fuera de la cámara activa la desactiva.
+  useEffect(() => {
+    if (active === null) return undefined;
+    const onDown = (event) => {
+      if (event.pointerType === "mouse") return;
+      if (!event.target.closest?.(".cam.is-active")) setActive(null);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [active]);
+
+  const tiles = CLIPS.map((clip) => ({
+    clip,
+    site: data.freelance.find((item) => item.id === clip.site),
+    has: Boolean(available[clip.id]),
+  })).filter(({ site }) => site);
 
   const stateOf = (id) => (active === null ? null : active === id ? "active" : "dim");
 
@@ -66,7 +73,8 @@ const WebsWall = () => {
       <div className="webs-top">
         <div>
           <SectionLabel index={4} label={t("sections.webs")} />
-          <SplitHeading as="h2" text={t("webs.title")} className="display sec-title" />        </div>
+          <SplitHeading as="h2" text={t("webs.title")} className="display sec-title" />
+        </div>
         <div className="webs-monitor" aria-hidden="true">
           <p>{t("webs.monitor")}</p>
           <p>

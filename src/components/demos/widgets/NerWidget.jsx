@@ -62,7 +62,7 @@ const NerWidget = ({ ui }) => {
         rows={3}
         maxLength={300}
         placeholder={ui.placeholder}
-        className="w-full bg-card border border-[var(--line)] rounded-xl p-4 text-ink text-[14px] outline-none focus:border-ink resize-none"
+        className="w-full bg-card border border-[var(--line)] rounded-xl p-4 text-ink text-[16px] outline-none focus:border-ink resize-none"
       />
       <p className="text-mute text-[12px] -mt-2 self-end">{text.length}/300</p>
 

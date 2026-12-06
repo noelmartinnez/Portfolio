@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { gsap, useGSAP, ANY_MOTION, reveal } from "../utils/gsap";
 import SectionLabel from "./fx/SectionLabel";
@@ -8,23 +8,10 @@ import ProjectPanel from "./fx/ProjectPanel";
 const pad = (n) => String(n).padStart(2, "0");
 
 // Lista vertical (≤1100 px): al cerrarse el proyecto de arriba todo sube y la
-// cabecera tocada se saldría de la pantalla. Mientras dura la transición se
-// compensa el scroll para que la cabecera se quede donde estaba, bajo el dedo.
+// cabecera tocada se saldría de la pantalla. En móvil el cambio es inmediato (sin
+// animar la altura) y el scroll se corrige UNA vez, antes de pintar: corregirlo en
+// cada frame mientras la altura se animaba hacía vibrar la página en iOS.
 const STACKED = "(max-width: 1100px)";
-const KEEP_MS = 750;
-
-const keepInPlace = (el) => {
-  if (!el || !window.matchMedia(STACKED).matches) return;
-  const target = el.getBoundingClientRect().top;
-  const start = performance.now();
-  const step = (now) => {
-    const drift = el.getBoundingClientRect().top - target;
-    // "instant": el html tiene scroll-behavior: smooth y el ajuste llegaría tarde.
-    if (Math.abs(drift) > 0.5) window.scrollBy({ top: drift, behavior: "instant" });
-    if (now - start < KEEP_MS) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-};
 
 // Acordeón "Things I've built": una sola tarjeta abierta a la vez; las demás son
 // tiras verticales. En ≤1100 px pasa a lista vertical.
@@ -34,6 +21,17 @@ const Projects = () => {
   const [open, setOpen] = useState(0);
   const root = useRef(null);
   const heads = useRef([]);
+  // Cabecera tocada y su posición en pantalla antes del cambio.
+  const anchor = useRef(null);
+
+  useLayoutEffect(() => {
+    const pending = anchor.current;
+    anchor.current = null;
+    if (!pending) return;
+    const drift = pending.el.getBoundingClientRect().top - pending.top;
+    // "instant": el html tiene scroll-behavior: smooth y el ajuste llegaría tarde.
+    if (Math.abs(drift) > 0.5) window.scrollBy({ top: drift, behavior: "instant" });
+  }, [open]);
 
   useGSAP(
     () => {
@@ -87,7 +85,10 @@ const Projects = () => {
                     aria-controls={`pa-p-${project.id}`}
                     onClick={() => {
                       if (index === open) return;
-                      keepInPlace(heads.current[index]);
+                      const el = heads.current[index];
+                      if (el && window.matchMedia(STACKED).matches) {
+                        anchor.current = { el, top: el.getBoundingClientRect().top };
+                      }
                       setOpen(index);
                     }}
                     onKeyDown={(event) => onKeyDown(event, index)}

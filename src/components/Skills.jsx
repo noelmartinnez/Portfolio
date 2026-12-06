@@ -5,7 +5,6 @@ import { useMediaQuery } from "../hooks/useResponsive";
 import { gsap, useGSAP, DESKTOP_MOTION, ANY_MOTION, reveal } from "../utils/gsap";
 import SectionLabel from "./fx/SectionLabel";
 import SplitHeading from "./fx/SplitHeading";
-import { useCarousel, CarouselDots } from "./fx/Carousel";
 import SkillArt from "./fx/SkillArt";
 
 const SkillPills = ({ skills }) => (
@@ -140,33 +139,89 @@ const SkillsCoverflow = ({ groups }) => {
   );
 };
 
-// Táctil: las categorías se recorren deslizando, con la del centro destacada,
-// como eco del menú anclado del escritorio.
-const SkillCarousel = ({ groups }) => {
-  const trackRef = useRef(null);
-  const carousel = useCarousel({ trackRef, itemSelector: ".sk-col", enabled: true, deps: [groups] });
+// Táctil: pestañas de categoría (se deslizan si no caben) y un panel con sus skills,
+// ajustado a la categoría activa. También se cambia de categoría deslizando el panel.
+const SWIPE_PX = 50;
+
+const SkillTabs = ({ groups }) => {
+  const [active, setActive] = useState(0);
+  const tabsRef = useRef(null);
+  const touchX = useRef(null);
+  const count = groups.length;
+
+  const select = (index, focus = false) => {
+    const next = (index + count) % count;
+    setActive(next);
+    const tabs = tabsRef.current;
+    const tab = tabs?.children[next];
+    if (!tab) return;
+    tabs.scrollTo({ left: tab.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2, behavior: "smooth" });
+    if (focus) tab.focus({ preventScroll: true });
+  };
+
+  const onKeyDown = (event) => {
+    const moves = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: count - 1 };
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+    select(moves[event.key], true);
+  };
 
   return (
-    <div className="sk-carousel">
-      <div ref={trackRef} className="sk-track">
+    <div className="sk-tabs-wrap">
+      <div ref={tabsRef} className="sk-tabs" role="tablist" onKeyDown={onKeyDown}>
         {groups.map((group, index) => (
-          <div className="sk-col" key={group.id}>
-            <article className={`sk-card${index === carousel.active ? " is-active" : ""}`}>
-              <span className="p-kind">/{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="sk-title">{group.category}</h3>
-              <SkillPills skills={group.skills} />
-            </article>
+          <button
+            key={group.id}
+            type="button"
+            role="tab"
+            id={`sk-t-${group.id}`}
+            aria-selected={index === active}
+            aria-controls={`sk-p-${group.id}`}
+            tabIndex={index === active ? 0 : -1}
+            className={index === active ? "is-active" : undefined}
+            onClick={() => select(index)}
+          >
+            {group.category}
+          </button>
+        ))}
+      </div>
+
+      <div
+        className="sk-panels"
+        onTouchStart={(event) => {
+          touchX.current = event.touches[0].clientX;
+        }}
+        onTouchEnd={(event) => {
+          if (touchX.current === null) return;
+          const dx = event.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) > SWIPE_PX) select(active + (dx < 0 ? 1 : -1));
+        }}
+      >
+        {groups.map((group, index) => (
+          <div
+            key={group.id}
+            role="tabpanel"
+            id={`sk-p-${group.id}`}
+            aria-labelledby={`sk-t-${group.id}`}
+            className={`sk-panel${index === active ? " is-active" : ""}`}
+          >
+            <span className="p-kind">
+              /{String(index + 1).padStart(2, "0")} — {String(count).padStart(2, "0")}
+            </span>
+            <SkillPills skills={group.skills} />
           </div>
         ))}
       </div>
-      <CarouselDots {...carousel} />
     </div>
   );
 };
 
 // Fila de iconos en 2D (sin WebGL), en escritorio y en táctil.
+// En táctil la fila se desliza: una flecha ⟷ lo indica hasta el primer deslizamiento.
 const TechRow = () => {
   const ref = useRef(null);
+  const [swiped, setSwiped] = useState(false);
 
   useGSAP(
     () => {
@@ -185,14 +240,19 @@ const TechRow = () => {
   );
 
   return (
-    <div ref={ref} className="tech-row">
-      {technologies.map((technology) => (
-        <div key={technology.name} className="tech-chip">
-          <img src={technology.icon} alt="" width={48} height={48} loading="lazy" />
-          <span>{technology.name}</span>
-        </div>
-      ))}
-    </div>
+    <>
+      <div ref={ref} className="tech-row" onScroll={() => !swiped && setSwiped(true)}>
+        {technologies.map((technology) => (
+          <div key={technology.name} className="tech-chip">
+            <img src={technology.icon} alt="" width={48} height={48} loading="lazy" />
+            <span>{technology.name}</span>
+          </div>
+        ))}
+      </div>
+      <p className={`swipe-hint${swiped ? " is-done" : ""}`} aria-hidden="true">
+        <span>⟷</span>
+      </p>
+    </>
   );
 };
 
@@ -208,7 +268,7 @@ const Skills = () => {
         <TechRow />
       </div>
 
-      {isPinned ? <SkillsCoverflow groups={data.skills} /> : <SkillCarousel groups={data.skills} />}
+      {isPinned ? <SkillsCoverflow groups={data.skills} /> : <SkillTabs groups={data.skills} />}
     </section>
   );
 };
